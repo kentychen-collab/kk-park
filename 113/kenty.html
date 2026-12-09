@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14:46:14｜澎湖 IRONMAN 226 完賽紀錄與影片剪輯過程</title>
+<meta name="description" content="2026.04.12 澎湖 IRONMAN 226 完賽 14:46:14。完賽成績、賽程時間軸、剪好的完稿影片與剪輯過程解說。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--bg2:#101010;--card:#151515;--line:#262626;--ink:#F5F5F0;--muted:#A3A39B;--lime:#D4F000;--lime-ink:#0A0A0A;--warn:#F2A24B;--gut:clamp(18px,4vw,56px);--max:1280px;--r:18px;--rb:8px;--ease:cubic-bezier(.22,1,.36,1);
+ --f-head:"Anton","Bebas Neue","Oswald","HelveticaNeue-CondensedBold","Helvetica Neue","Arial Narrow","Noto Sans TC",sans-serif;
+ --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--lime)}
+img,video{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.mono{font-family:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace}
+.head{font-family:var(--f-head);font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-head);font-size:26px;letter-spacing:.04em}
+.logo svg{width:30px;height:30px;fill:var(--lime)}
+.links{display:flex;gap:clamp(14px,2.6vw,38px);margin:0 auto;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.06em;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.on{color:var(--lime);border-color:var(--lime)}
+.bib{font-size:12px;font-weight:700;letter-spacing:.14em;border:1.5px solid var(--lime);color:var(--lime);border-radius:99px;padding:3px 12px;white-space:nowrap}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .band{position:absolute;right:-6%;top:-10%;width:46%;height:130%;background:var(--lime);transform:skewX(-18deg);z-index:0}
+.hero .dots{position:absolute;right:8%;top:6%;width:300px;height:300px;background:radial-gradient(circle,rgba(212,240,0,.55) 1.4px,transparent 2px) 0 0/16px 16px;opacity:.5;z-index:0;mask-image:radial-gradient(circle,#000 30%,transparent 72%);-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 72%)}
+.hero .grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;min-height:640px;padding-top:56px;padding-bottom:64px}
+.eyebrow-l{display:inline-block;font-size:13px;letter-spacing:.32em;font-weight:500;text-transform:uppercase}
+.eyebrow-l::after{content:"";display:block;width:48px;height:3px;background:var(--lime);margin-top:12px}
+.hero h1{margin:22px 0 22px;font-size:clamp(52px,7.2vw,104px);line-height:.95}
+.hero h1 span{display:block}
+.hero h1 .lime{color:var(--lime);font-size:1.62em;line-height:.95}
+.hero .lede{font-size:clamp(16px,1.6vw,19px);max-width:30em;margin:0 0 28px;color:#D9D9D2}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:var(--rb);font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #3A3A3A;color:var(--ink);background:transparent;transition:transform .25s var(--ease),background .25s}
+.btn.pri{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.btn:hover{transform:translateY(-2px);border-color:var(--lime)}
+.trust{display:flex;align-items:center;gap:14px;font-size:14px;color:#D9D9D2}
+.trust .av{display:flex}
+.trust .av i{width:42px;height:42px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font:700 14px var(--f-body);font-style:normal;color:#fff}
+.trust .av i:first-child{margin-left:0}
+.trust .av .a{background:#2A6FB0}.trust .av .b{background:#F2500F}.trust .av .c{background:#2E7D4F}.trust .av .d{background:var(--lime);color:var(--lime-ink);font-size:18px}
+.trust b{color:var(--lime);font-weight:700}
+.photo{position:relative;height:100%;min-height:560px}
+.photo .ph{position:absolute;inset:0 -4% 0 6%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);background:#000}
+.photo .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.badge{position:absolute;right:0;top:6%;text-align:right;color:var(--ink);z-index:2;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.badge small{display:block;font-size:12px;letter-spacing:.18em;font-weight:700}
+.badge b{display:block;font-family:var(--f-head);font-style:italic;font-size:44px;line-height:1;color:var(--lime);font-weight:400}
+/* features strip */
+.strip{border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .it{display:flex;align-items:center;gap:16px;padding:30px 20px;border-left:1px solid var(--line)}
+.strip .it:first-child{border-left:0;padding-left:0}
+.strip svg{width:42px;height:42px;flex:none;stroke:var(--lime);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.strip b{display:block;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.strip span{font-size:14px;color:var(--muted)}
+/* sections */
+section{padding:clamp(56px,9vw,112px) 0;border-bottom:1px solid var(--line)}
+.sec-n{font-size:13px;letter-spacing:.3em;color:var(--lime);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.sec-n::after{content:"";width:40px;height:2px;background:var(--lime)}
+h2{margin:0 0 16px;font-size:clamp(38px,5.4vw,72px);line-height:1}
+h2 .it{display:block;font-style:italic;color:var(--lime);position:relative;width:max-content;max-width:100%}
+h2 .it::after{content:"";display:block;height:8px;margin-top:6px;background:var(--lime);clip-path:polygon(0 60%,30% 20%,100% 0,100% 40%,35% 100%,0 100%);opacity:.9;width:min(100%,6em)}
+.sub{color:var(--muted);max-width:40em;margin:0 0 36px}
+.sub.nb{margin-bottom:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* result */
+.res-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pc3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc{border-radius:var(--r);overflow:hidden;background:var(--lime);color:var(--lime-ink);display:flex;flex-direction:column}
+.pc .im{aspect-ratio:3/4.1;overflow:hidden;background:#000}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .ft{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.pc .ic{width:42px;height:42px;border-radius:50%;background:var(--lime-ink);display:grid;place-items:center;flex:none}
+.pc .ic svg{width:22px;height:22px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+.pc span{font-size:13px;opacity:.75;display:block}.pc strong{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:48px;border-radius:99px;overflow:hidden;margin:32px 0 18px;border:1px solid var(--line)}
+.bar div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;min-width:0;overflow:hidden;white-space:nowrap}
+.bar .s{background:#2A6FB0}.bar .t{background:#55524B}.bar .b{background:#F2500F}.bar .r{background:#2E7D4F}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini .card{padding:18px 20px}
+.mini small{color:var(--muted);font-size:12px;letter-spacing:.14em;font-weight:700}
+.mini strong{display:block;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.mini .fin{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.mini .fin small{color:rgba(10,10,10,.65)}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+/* timeline */
+#timeline{position:relative;isolation:isolate;overflow:hidden}#timeline::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,10,10,.86),rgba(10,10,10,.8) 40%,rgba(10,10,10,.92)),url(media/photos/p04_bike.jpg) center 35%/cover no-repeat}
+.tl-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,72px)}
+.tl-grid .stick{position:sticky;top:104px;align-self:start}
+.tl{position:relative;margin:0;padding:0 0 0 38px;list-style:none}
+.tl::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 36px;opacity:.4;transition:opacity .4s}
+.tl li.on{opacity:1}
+.tl li::before{content:"";position:absolute;left:-38px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid #555;transition:.3s}
+.tl li.on::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 6px rgba(212,240,0,.18)}
+.tl .tm{font-weight:900;font-size:clamp(26px,3.2vw,36px);line-height:1.2;font-variant-numeric:tabular-nums}
+.tl li.on .tm{color:var(--lime)}
+.tl h3{margin:2px 0 4px;font-size:18px}
+.tl p{margin:0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;padding:1px 8px;border-radius:99px;border:1.5px solid var(--warn);color:var(--warn);vertical-align:middle;margin-left:8px}
+/* films */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{font:inherit;font-weight:700;font-size:14px;border:1.5px solid #3A3A3A;background:transparent;color:var(--ink);border-radius:99px;padding:8px 18px;cursor:pointer}
+.tabs button:hover{border-color:var(--lime)}
+.tabs button[aria-selected="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.vpanel{display:none;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.vpanel.on{display:grid}
+.vpanel.portrait{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+.player{background:#000;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:10px 10px 0 rgba(212,240,0,.9)}
+.player video{width:100%;height:auto;background:#000}
+.vpanel.portrait .player{max-width:340px}
+.vmeta h3{font-size:28px;margin:0 0 10px;line-height:1.25}
+.vmeta .tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.pill{font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;background:#222;color:var(--ink)}
+.pill.ok{background:var(--lime);color:var(--lime-ink)}
+.pill.wip{background:transparent;border:1.5px solid var(--warn);color:var(--warn)}
+.vmeta p{margin:0 0 12px;color:#D0D0C8}
+.vmeta ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:15px}
+.vmeta li::marker{color:var(--lime)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{padding:22px;display:flex;flex-direction:column;gap:8px}
+.step .no{font-family:var(--f-head);font-size:34px;line-height:1;color:var(--lime)}
+.step h3{margin:0;font-size:18px}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+.step.hl{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.step.hl .no{color:var(--lime-ink)}.step.hl p{color:rgba(10,10,10,.75)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.fig{padding:14px;margin:0}
+.fig .im{border-radius:12px;overflow:hidden;background:#000;display:grid;place-items:center;aspect-ratio:4/3}
+.fig .im img{max-height:100%;width:auto;object-fit:contain}
+.fig .im.full img{width:100%;height:100%;object-fit:cover}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:12px}
+.fig figcaption b{color:var(--ink);display:block;font-size:15px}
+/* table/details */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.14em;color:var(--lime)}
+td:first-child{font-weight:900;white-space:nowrap;color:var(--lime)}
+.tbl{overflow-x:auto;padding:6px 10px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--lime);font-weight:400}
+details[open] summary::after{content:"–"}
+details .a{padding:0 0 22px;color:var(--muted);max-width:46em}
+details .a p{margin:0 0 8px}
+footer{padding:40px 0 64px;color:var(--muted);font-size:14px}
+footer .links2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+footer .links2 a{border:1.5px solid #3A3A3A;border-radius:99px;padding:4px 14px;text-decoration:none;font-weight:700;font-size:13px;color:var(--ink)}
+footer .links2 a:hover{border-color:var(--lime);color:var(--lime)}
+
+
+/* avatar watermark (bottom-right) */
+.wm{position:fixed;right:clamp(10px,2vw,28px);bottom:clamp(10px,2vw,24px);z-index:60;display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;padding:0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.wm .pic{position:relative;width:clamp(78px,8.4vw,116px);aspect-ratio:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));transform-origin:50% 100%}
+.wm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.7) translateY(10px);transition:opacity .25s,transform .35s var(--ease)}
+.wm img.on{opacity:1;transform:none;}
+@keyframes wmb{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(-3deg)}50%{transform:translateY(0)}75%{transform:translateY(-4px) rotate(3deg)}}
+.wm .tag2{margin-top:-6px;position:relative;font-size:11px;font-weight:900;letter-spacing:.14em;background:var(--purple,#6D3FD0);color:#fff;border:1.5px solid var(--lime);border-radius:99px;padding:2px 10px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.wm:hover .pic{transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.wm img.on{animation:none}}
+
+/* photos + avatars */
+.fchips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.fchips button{font:inherit;font-weight:700;font-size:14px;border:1.5px solid #3A3A3A;background:transparent;color:var(--ink);border-radius:99px;padding:7px 18px;cursor:pointer}
+.fchips button:hover{border-color:var(--lime)}
+.fchips button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.gal{columns:3 280px;column-gap:14px}
+.gal figure{margin:0 0 14px;break-inside:avoid;position:relative;border-radius:14px;overflow:hidden;background:#111;cursor:zoom-in;border:1px solid var(--line)}
+.gal figure.hide{display:none}
+.gal img{width:100%;height:auto;transition:transform .5s var(--ease)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:900;letter-spacing:.1em;background:var(--lime);color:var(--lime-ink);padding:2px 10px;border-radius:99px}
+.credit{font-size:13px;color:var(--muted);margin-top:18px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}
+.lb img{max-width:min(96vw,1400px);max-height:88vh;border-radius:10px;box-shadow:0 0 0 2px var(--lime)}
+.lb button{position:absolute;border:0;background:var(--lime);color:var(--lime-ink);font:900 22px var(--f-body);width:48px;height:48px;border-radius:50%;cursor:pointer}
+.lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%}.lb .nx{right:18px;top:50%}
+.lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
+.av-sec{background:linear-gradient(180deg,rgba(109,63,208,.18),transparent 70%)}
+.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.av{padding:18px 14px 14px;text-align:center;background:radial-gradient(circle at 50% 38%,rgba(109,63,208,.5),rgba(21,21,21,1) 72%)}
+.av img{width:100%;max-width:230px;aspect-ratio:1;object-fit:contain;margin:0 auto}
+.av b{display:block;font-size:16px;margin-top:6px}
+.av .lk{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.av .lk a{font-size:12px;font-weight:700;text-decoration:none;color:var(--ink);border:1.5px solid #3A3A3A;border-radius:99px;padding:2px 12px}
+.av .lk a:hover{border-color:var(--lime);color:var(--lime)}
+@media (max-width:980px){.avg{grid-template-columns:repeat(2,1fr)}}
+/* purple marquee + ring */
+:root{--purple:#6D3FD0}
+.marq{overflow:hidden;background:var(--purple);color:#fff;border-bottom:1px solid var(--line);white-space:nowrap;transform:rotate(-1.2deg);margin:-6px -2% 0;position:relative;z-index:3;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.marq .tr{display:inline-block;padding:14px 0;animation:mq 38s linear infinite;font-family:var(--f-head);text-transform:uppercase;font-size:clamp(20px,2.4vw,30px);letter-spacing:.06em}
+.marq .tr span{display:inline-block}
+.marq i{font-style:normal;color:var(--lime);margin:0 clamp(16px,2.4vw,30px)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ring{position:absolute;left:-2%;bottom:7%;width:clamp(160px,17vw,224px);aspect-ratio:1;z-index:3}
+.ring svg{width:100%;height:100%;animation:spin 22s linear infinite;overflow:visible}
+.ring text{font-family:var(--f-body);font-weight:900;font-size:14.6px;letter-spacing:.1em;fill:#fff;text-transform:uppercase}
+.ring .core{position:absolute;inset:22%;border-radius:50%;background:var(--purple);display:grid;place-items:center;border:2px solid var(--lime)}
+.ring .core svg{width:46%;height:46%;animation:none;fill:var(--lime)}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(10,10,10,.82);border:1px solid #333}
+.ring svg.t{position:absolute;inset:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring svg,.marq .tr{animation:none}}
+@media (max-width:980px){.ring{left:auto;right:4%;bottom:4%}}
+@media (max-width:980px){
+ .hero .grid,.tl-grid,.vpanel,.vpanel.portrait,.res-grid{grid-template-columns:1fr}
+ .hero .grid{min-height:0;padding-top:40px}
+ .hero .band{width:70%;right:-30%}
+ .photo{min-height:420px;height:420px}
+ .tl-grid .stick{position:static}
+ .strip .wrap{grid-template-columns:repeat(2,1fr)}
+ .strip .it:nth-child(3){border-left:0;padding-left:0}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .figs{grid-template-columns:1fr}
+ .links{display:none}.bib{margin-left:auto}
+}
+@media (max-width:620px){.pc3{grid-template-columns:1fr}.pc .im{aspect-ratio:4/3}.steps{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="章節"><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 1 6 18h8l-3 13 15-19h-9z"/></svg>KENTY 226</a>
+ <div class="links">
+  <a href="#top" class="on">首頁</a><a href="#result">成績</a><a href="#timeline">賽程</a><a href="#films">完稿影片</a><a href="#photos">賽中相片</a><a href="#avatars">大頭照</a><a href="#process">剪輯過程</a><a href="#versions">版本</a><a href="#notes">說明</a>
+ </div>
+ <span class="bib">BIB 1083</span>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="band" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
+ <div class="wrap grid">
+  <div>
+   <span class="eyebrow-l">IRONMAN Taiwan · 澎湖 · 2026.04.12</span>
+   <h1 class="head"><span>Penghu 226</span><span class="lime">14:46:14</span></h1>
+   <p class="lede">3.8 km 游泳、180 km 單車、42.2 km 跑步，一個 14 小時的故事。完賽成績、一路上的時間軸、剪好的完稿影片，和影片怎麼一版一版剪出來。</p>
+   <div class="btns"><a class="btn pri" href="#films">看完稿影片 <span aria-hidden="true">→</span></a><a class="btn" href="#process">看剪輯過程</a></div>
+   <div class="trust"><div class="av"><i class="a">S</i><i class="b">B</i><i class="c">R</i><i class="d">+</i></div><div>三項合計 <b>226 km</b><br>號碼布 1083</div></div>
+  </div>
+  <div class="photo">
+   <div class="ph"><img src="media/card_finish.jpg" alt="衝線畫面，舉起雙手，終點拱門上時鐘顯示完賽時間" width="720" height="960"></div>
+   <div class="ring" aria-hidden="true"><svg class="t" viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rp" textLength="486" lengthAdjust="spacing">游泳 3.8 ✦ 單車 180 ✦ 跑步 42.2 ✦ 一直被提醒敲鐘 ✦ </textPath></text></svg><div class="core"><svg viewBox="0 0 32 32"><path d="M20 1 6 18h8l-3 13 15-19h-9z"/></svg></div></div>
+   <div class="badge"><small>OFFICIAL FINISH</small><b>14:46:14</b></div>
+  </div>
+ </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="tr"><span>14:46:14<i>✦</i>一直被提醒敲鐘<i>✦</i>Swim 3.8 km<i>✦</i>Bike 180 km<i>✦</i>Run 42.2 km<i>✦</i>澎湖 Ironman 226<i>✦</i>BIB 1083<i>✦</i></span><span>14:46:14<i>✦</i>一直被提醒敲鐘<i>✦</i>Swim 3.8 km<i>✦</i>Bike 180 km<i>✦</i>Run 42.2 km<i>✦</i>澎湖 Ironman 226<i>✦</i>BIB 1083<i>✦</i></span><span>14:46:14<i>✦</i>一直被提醒敲鐘<i>✦</i>Swim 3.8 km<i>✦</i>Bike 180 km<i>✦</i>Run 42.2 km<i>✦</i>澎湖 Ironman 226<i>✦</i>BIB 1083<i>✦</i></span><span>14:46:14<i>✦</i>一直被提醒敲鐘<i>✦</i>Swim 3.8 km<i>✦</i>Bike 180 km<i>✦</i>Run 42.2 km<i>✦</i>澎湖 Ironman 226<i>✦</i>BIB 1083<i>✦</i></span></div></div>
+
+<div class="strip"><div class="wrap">
+ <div class="it"><svg viewBox="0 0 48 48"><path d="M4 30c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3"/><path d="M4 38c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3"/><circle cx="30" cy="14" r="4"/><path d="M12 22l9-4 6 4"/></svg><div><b>Swim</b><span>3.8 km · 1:31:48</span></div></div>
+ <div class="it"><svg viewBox="0 0 48 48"><circle cx="11" cy="31" r="8"/><circle cx="37" cy="31" r="8"/><path d="M11 31l8-14h12l6 14M19 17l6 14M16 12h6"/></svg><div><b>Bike</b><span>180 km · 7:01:00</span></div></div>
+ <div class="it"><svg viewBox="0 0 48 48"><circle cx="30" cy="9" r="4"/><path d="M26 16l-6 8 8 6-2 10M26 16l8 6 6 2M20 24l-8 4"/></svg><div><b>Run</b><span>42.2 km · 5:44:55</span></div></div>
+ <div class="it"><svg viewBox="0 0 48 48"><path d="M12 6v38M12 8h26l-5 8 5 8H12"/></svg><div><b>Finish</b><span>226 km · 14:46:14</span></div></div>
+</div></div>
+
+<main>
+<section id="result"><div class="wrap">
+ <div class="res-grid">
+  <div>
+   <div class="sec-n reveal">01 · RESULT</div>
+   <h2 class="head reveal">Three sports<span class="it">one finish line</span></h2>
+   <p class="sub reveal">三個項目、兩次轉換，加起來是 14 小時 46 分。下面的數字都是官方成績卡上的分段時間。</p>
+   <a class="btn reveal" href="#timeline">看賽程時間軸 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="pc3">
+   <article class="pc reveal"><div class="im"><img src="media/card_swim.jpg" alt="游泳上岸" loading="lazy"></div><div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 15c2 0 2-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2M2 20c2 0 2-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2"/><circle cx="15" cy="6" r="2"/></svg></div><div><b>Swim</b><strong>1:31:48</strong><span>游泳 3.8 km</span></div></div></article>
+   <article class="pc reveal"><div class="im"><img src="media/card_bike.jpg" alt="騎車近拍" loading="lazy"></div><div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16l4-7h6l4 7M9 9l3 7"/></svg></div><div><b>Bike</b><strong>7:01:00</strong><span>自行車 180 km</span></div></div></article>
+   <article class="pc reveal"><div class="im"><img src="media/card_run.jpg" alt="跑步，雙手高舉" loading="lazy"></div><div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="M13 8l-3 4 4 3-1 5M13 8l4 3 3 1M10 12l-4 2"/></svg></div><div><b>Run</b><strong>5:44:55</strong><span>跑步 42.2 km</span></div></div></article>
+  </div>
+ </div>
+ <div class="bar reveal" role="img" aria-label="各段用時比例：游泳 1:31:48、T1 0:16:20、騎車 7:01:00、T2 0:12:13、跑步 5:44:55">
+  <div class="s" style="flex:5508">游泳</div><div class="t" style="flex:980"></div><div class="b" style="flex:25260">自行車</div><div class="t" style="flex:733"></div><div class="r" style="flex:20695">跑步</div>
+ </div>
+ <div class="mini">
+  <div class="card reveal"><small>T1 · 第一轉換</small><strong class="mono">0:16:20</strong></div>
+  <div class="card reveal"><small>T2 · 第二轉換</small><strong class="mono">0:12:13</strong></div>
+  <div class="card fin reveal"><small>OFFICIAL FINISH</small><strong class="mono">14:46:14</strong></div>
+ </div>
+ <p class="note reveal">長條寬度依各段用時等比例。分段相加與官方完賽時間差約 2 秒，屬秒數進位；影片與本頁一律採官方數字。終點敲鐘的畫面，字幕是現場素材自己帶的那句「一直被提醒敲鐘」。</p>
+</div></section>
+
+<section id="timeline"><div class="wrap tl-grid">
+ <div class="stick">
+  <div class="sec-n reveal">02 · TIMELINE</div>
+  <h2 class="head reveal">Beach to<span class="it">the bell</span></h2>
+  <p class="sub nb reveal">時間為賽事經過時間（官方分段）。標「推估」的是我用 Strava 資料推出來的，不是現場確認的事實。</p>
+ </div>
+ <ol class="tl">
+  <li><div class="tm mono">06:00</div><h3>賽前・起跑區</h3><p>上午 6:00 的起跑區，等著下水。iPhone 實拍畫面。</p></li>
+  <li><div class="tm mono">1:31:48</div><h3>游泳 3.8 km</h3><p>嵵裡沙灘，逆時針兩圈；上岸走進轉換區。</p></li>
+  <li><div class="tm mono">0:16:20</div><h3>T1 換裝</h3><p>換好裝備、牽車，往上車拱門走。</p></li>
+  <li><div class="tm mono">7:01:00</div><h3>自行車 180 km</h3><p>嵵裡 → 跨海大橋 → 西嶼 → 尖山發電廠 → 馬公。跨海大橋會經過兩趟。</p></li>
+  <li><div class="tm mono">≈160.7 km<span class="tag">推估</span></div><h3>後輪沒氣</h3><p>停車打氣。位置由 Strava 騎乘資料推估：下午 2:12 前後速度歸零、時間出現約 4 分鐘缺口。</p></li>
+  <li><div class="tm mono">0:12:13</div><h3>T2</h3><p>下車、換跑鞋，開始跑。</p></li>
+  <li><div class="tm mono">5:44:55</div><h3>跑步 42.2 km</h3><p>馬公市區多圈折返，天色一路轉暗，最後是夜跑。</p></li>
+  <li><div class="tm mono">14:46:14</div><h3>衝線・敲鐘</h3><p>第三漁港國際廣場終點，舉手衝線，然後敲鐘。</p></li>
+ </ol>
+</div></section>
+
+<section id="films"><div class="wrap">
+ <div class="sec-n reveal">03 · FILMS</div>
+ <h2 class="head reveal">Six cuts<span class="it">so far</span></h2>
+ <p class="sub reveal">目前剪好的六支。網頁版為 720p 壓縮預覽；標「預覽」的版本還在調整，標「正片」的已核准。</p>
+ <div class="tabs reveal" role="tablist">
+  <button role="tab" aria-selected="true" data-v="v0">三個月的練習</button>
+  <button role="tab" aria-selected="false" data-v="v1">賽前篇</button>
+  <button role="tab" aria-selected="false" data-v="v2">賽中 v5.2</button>
+  <button role="tab" aria-selected="false" data-v="v3">手機剪輯版 v2</button>
+  <button role="tab" aria-selected="false" data-v="v4">9:16 Reels</button>
+  <button role="tab" aria-selected="false" data-v="v5">第一支短影音</button>
+ </div>
+
+ <div class="vpanel portrait on" id="v0">
+  <div class="player"><video controls preload="none" playsinline poster="media/ch0_training.jpg" data-src="media/ch0_training.mp4"></video></div>
+  <div class="vmeta"><h3>三個月的練習</h3><div class="tags"><span class="pill">Ch.0</span><span class="pill">9:16</span><span class="pill">0:57</span><span class="pill wip">預覽</span></div>
+   <p>四段式紀錄片的第一章：備賽期的日常縮影。沒有旁白、沒有配樂，只留現場的環境聲。</p>
+   <ul><li>14 支訓練素材，節奏由環境音帶著走</li><li>只有 5 張極簡字卡</li><li>字卡為程式生成的暫版，素材取捨待確認</li></ul></div>
+ </div>
+ <div class="vpanel portrait" id="v1">
+  <div class="player"><video controls preload="none" playsinline poster="media/ch1_prerace.jpg" data-src="media/ch1_prerace.mp4"></video></div>
+  <div class="vmeta"><h3>澎湖・賽前篇</h3><div class="tags"><span class="pill">Ch.1</span><span class="pill">9:16</span><span class="pill">1:57</span><span class="pill wip">預覽</span></div>
+   <p>2026.04.10–04.11：抵達澎湖到備戰，收在賽前夜，不含正式比賽。</p>
+   <ul><li>交付格式 9:16 直式</li><li>預覽版，尚在調整</li></ul></div>
+ </div>
+ <div class="vpanel" id="v2">
+  <div class="player"><video controls preload="none" playsinline poster="media/ch2_race_v52.jpg" data-src="media/ch2_race_v52.mp4"></video></div>
+  <div class="vmeta"><h3>賽中・闖關動態版 v5.2</h3><div class="tags"><span class="pill">Ch.2</span><span class="pill">16:9</span><span class="pill">1:34</span><span class="pill wip">預覽</span></div>
+   <p>比賽當天的完整時序。每個賽段結束跳一張「闖關完成」卡，底部五個圈圈依序填滿：游泳、T1、騎車、跑步、衝線。</p>
+   <ul><li>騎車路線用簡化地圖，紅點連續行進</li><li>160.7 km 後輪沒氣，地圖飛出標示位置</li><li>跑步段用簡化地圖講解路線</li><li>所有卡片上的數字都是官方成績</li></ul></div>
+ </div>
+ <div class="vpanel" id="v3">
+  <div class="player"><video controls preload="none" playsinline poster="media/ch2_phone_v2.jpg" data-src="media/ch2_phone_v2.mp4"></video></div>
+  <div class="vmeta"><h3>賽中・手機剪輯版 v2</h3><div class="tags"><span class="pill">Ch.2 變體</span><span class="pill">16:9</span><span class="pill">2:11</span><span class="pill wip">預覽</span></div>
+   <p>用手機拍的素材為主的另一個版本，加上修色與闖關數字。</p>
+   <ul><li>108–113 秒那段 Insta360 畫面偏紅，已盡量降紅，但無法完全還原</li><li>要根治需要原始檔，目前沒有</li></ul></div>
+ </div>
+ <div class="vpanel portrait" id="v4">
+  <div class="player"><video controls preload="none" playsinline poster="media/reels916.jpg" data-src="media/reels916.mp4"></video></div>
+  <div class="vmeta"><h3>9:16 Reels 初剪 v1.1</h3><div class="tags"><span class="pill">Reels</span><span class="pill">9:16</span><span class="pill">0:40</span><span class="pill wip">預覽</span></div>
+   <p>先給結果：開場就是 14:46:14 與敲鐘，接著從起跑區跑完整場，最後回到敲鐘。</p>
+   <ul><li>10 個鏡頭、結尾卡 2.5 秒</li><li>沒有配樂，上架 IG 時再選音樂</li><li>後輪沒氣位置為推估，字卡寫「約 160.7 km」</li></ul></div>
+ </div>
+ <div class="vpanel" id="v5">
+  <div class="player"><video controls preload="none" playsinline poster="media/first_short.jpg" data-src="media/first_short.mp4"></video></div>
+  <div class="vmeta"><h3>澎湖第一支短影音</h3><div class="tags"><span class="pill">賽前</span><span class="pill">16:9</span><span class="pill">1:12</span><span class="pill ok">正片 · 2026-07-31 核准</span></div>
+   <p>賽前心理與轉換區準備。繁體中文字幕、保留現場聲，加輕快配樂。</p>
+   <ul><li>7 個鏡頭，混合橫式與直式素材</li><li>此頁放的是 720p 壓縮預覽，正片為 1080p</li></ul></div>
+ </div>
+</div></section>
+
+<section id="photos"><div class="wrap">
+ <div class="sec-n reveal">04 · PHOTOS</div>
+ <h2 class="head reveal">On the course<span class="it">race day</span></h2>
+ <p class="sub reveal">比賽當天的照片：賽中四段（游泳、單車、跑步、終點），加上賽前、賽後與朋友的合照。點圖可放大，用左右鍵切換。</p>
+ <div class="fchips reveal" role="group" aria-label="相片分類">
+  <button aria-pressed="true" data-f="all">全部</button><button aria-pressed="false" data-f="swim">游泳</button><button aria-pressed="false" data-f="bike">單車</button><button aria-pressed="false" data-f="run">跑步</button><button aria-pressed="false" data-f="finish">終點</button><button aria-pressed="false" data-f="pre">賽前</button><button aria-pressed="false" data-f="post">賽後・合照</button>
+ </div>
+ <div class="gal" id="gal"><figure data-c="swim" class="reveal"><img src="media/photos/p01_swim.jpg" alt="賽中相片：游泳" loading="lazy"><figcaption>游泳</figcaption></figure><figure data-c="swim" class="reveal"><img src="media/photos/p02_swim.jpg" alt="賽中相片：游泳" loading="lazy"><figcaption>游泳</figcaption></figure><figure data-c="bike" class="reveal"><img src="media/photos/p03_bike.jpg" alt="賽中相片：單車" loading="lazy"><figcaption>單車</figcaption></figure><figure data-c="bike" class="reveal"><img src="media/photos/p04_bike.jpg" alt="賽中相片：單車" loading="lazy"><figcaption>單車</figcaption></figure><figure data-c="bike" class="reveal"><img src="media/photos/p05_bike.jpg" alt="賽中相片：單車" loading="lazy"><figcaption>單車</figcaption></figure><figure data-c="bike" class="reveal"><img src="media/photos/p06_bike.jpg" alt="賽中相片：單車" loading="lazy"><figcaption>單車</figcaption></figure><figure data-c="run" class="reveal"><img src="media/photos/p07_run.jpg" alt="賽中相片：跑步" loading="lazy"><figcaption>跑步</figcaption></figure><figure data-c="run" class="reveal"><img src="media/photos/p08_run.jpg" alt="賽中相片：跑步" loading="lazy"><figcaption>跑步</figcaption></figure><figure data-c="run" class="reveal"><img src="media/photos/p09_run.jpg" alt="賽中相片：跑步" loading="lazy"><figcaption>跑步</figcaption></figure><figure data-c="run" class="reveal"><img src="media/photos/p10_run.jpg" alt="賽中相片：跑步" loading="lazy"><figcaption>跑步</figcaption></figure><figure data-c="finish" class="reveal"><img src="media/photos/p11_finish.jpg" alt="賽中相片：終點" loading="lazy"><figcaption>終點</figcaption></figure><figure data-c="bike" class="reveal"><img src="media/photos/p12_bike.jpg" alt="賽中相片：單車" loading="lazy"><figcaption>單車</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q01_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q02_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q03_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q04_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q05_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q06_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q07_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q08_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q09_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q10_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q11_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="pre" class="reveal"><img src="media/photos/q12_pre.jpg" alt="賽前相片與合照" loading="lazy"><figcaption>賽前</figcaption></figure><figure data-c="post" class="reveal"><img src="media/photos/q13_post.jpg" alt="賽後相片與合照" loading="lazy"><figcaption>賽後</figcaption></figure><figure data-c="post" class="reveal"><img src="media/photos/q14_post.jpg" alt="賽後相片與合照" loading="lazy"><figcaption>賽後</figcaption></figure><figure data-c="post" class="reveal"><img src="media/photos/q15_post.jpg" alt="賽後相片與合照" loading="lazy"><figcaption>賽後</figcaption></figure><figure data-c="post" class="reveal"><img src="media/photos/q16_post.jpg" alt="賽後相片與合照" loading="lazy"><figcaption>賽後</figcaption></figure></div>
+ <p class="credit">相片來源：賽事官方攝影（畫面角落的小標為攝影單位浮水印）與現場朋友拍攝的合照。網頁版為縮小的預覽檔。</p>
+</div></section>
+
+<section id="avatars" class="av-sec"><div class="wrap">
+ <div class="sec-n reveal">05 · AVATAR</div>
+ <h2 class="head reveal">One face<span class="it">eight moods</span></h2>
+ <p class="sub reveal">我的個人大頭照表情貼：人物不動，旁邊的星星、愛心、驚嘆號各自跳動。每一張都能下載動態 WebP 和透明背景的靜態 PNG。右下角的浮水印就是它們輪流上場。</p>
+ <div class="avg"><div class="card av reveal"><img src="media/avatar/a1.webp" alt="大頭照：加油" loading="lazy"><b>加油</b><div class="lk"><a href="大頭照/大頭照-01_加油_動態.webp" download>動態 WebP</a><a href="大頭照/大頭照-01_加油.png" download>靜態 PNG</a></div></div><div class="card av reveal"><img src="media/avatar/a2.webp" alt="大頭照：比讚" loading="lazy"><b>比讚</b><div class="lk"><a href="大頭照/大頭照-02_比讚_動態.webp" download>動態 WebP</a><a href="大頭照/大頭照-02_比讚.png" download>靜態 PNG</a></div></div><div class="card av reveal"><img src="media/avatar/a3.webp" alt="大頭照：大笑" loading="lazy"><b>大笑</b><div class="lk"><a href="大頭照/大頭照-03_大笑_動態.webp" download>動態 WebP</a><a href="大頭照/大頭照-03_大笑.png" download>靜態 PNG</a></div></div><div class="card av reveal"><img src="media/avatar/a4.webp" alt="大頭照：驚喜" loading="lazy"><b>驚喜</b><div class="lk"><a href="大頭照/大頭照-04_驚喜_動態.webp" download>動態 WebP</a><a href="大頭照/大頭照-04_驚喜.png" download>靜態 PNG</a></div></div><div class="card av reveal"><img src="media/avatar/a5.webp" alt="大頭照：比心" loading="lazy"><b>比心</b><div class="lk"><a href="大頭照/大頭照-05_比心_動態.webp" download>動態 WebP</a><a href="大頭照/大頭照-05_比心.png" download>靜態 PNG</a></div></div><div class="card av reveal"><img src="media/avatar/a6.webp" alt="大頭照：驚訝" loading="lazy"><b>驚訝</b><div class="lk"><a href="大頭照/大頭照-06_驚訝_動態.webp" download>動態 WebP</a><a href="大頭照/大頭照-06_驚訝.png" download>靜態 PNG</a></div></div><div class="card av reveal"><img src="media/avatar/a7.webp" alt="大頭照：有力" loading="lazy"><b>有力</b><div class="lk"><a href="大頭照/大頭照-07_有力_動態.webp" download>動態 WebP</a><a href="大頭照/大頭照-07_有力.png" download>靜態 PNG</a></div></div><div class="card av reveal"><img src="media/avatar/a8.webp" alt="大頭照：出發" loading="lazy"><b>出發</b><div class="lk"><a href="大頭照/大頭照-08_出發_動態.webp" download>動態 WebP</a><a href="大頭照/大頭照-08_出發.png" download>靜態 PNG</a></div></div></div>
+</div></section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="相片放大"><button class="x" aria-label="關閉">×</button><button class="pv" aria-label="上一張">‹</button><img alt=""><button class="nx" aria-label="下一張">›</button><div class="cap"></div></div>
+
+<section id="process"><div class="wrap">
+ <div class="sec-n reveal">06 · PROCESS</div>
+ <h2 class="head reveal">Fifteen versions<span class="it">one story</span></h2>
+ <p class="sub reveal">賽中這支從 v1 剪到 v5.2。下面是每一步在解決什麼問題。</p>
+ <div class="steps">
+  <div class="card step reveal"><span class="no">01</span><h3>盤點素材</h3><p>63 支影片、共 32.7 分。抽 63 張代表幀，依畫面分到各賽段。</p></div>
+  <div class="card step reveal"><span class="no">02</span><h3>修正時序</h3><p>發現「游泳-X」檔其實是多賽段集錦，舊版把跑步畫面放進騎車段。v3 照實際畫面重排。</p></div>
+  <div class="card step reveal"><span class="no">03</span><h3>闖關字卡</h3><p>v4 加入賽段完成卡與底部五圈進度，讓長賽事一眼看出走到哪。</p></div>
+  <div class="card step hl reveal"><span class="no">04</span><h3>數字改官方</h3><p>v4.1 起，字卡與片尾一律用官方成績，不用推算的時間。</p></div>
+  <div class="card step reveal"><span class="no">05</span><h3>騎車地圖</h3><p>Strava GPS 對位到簡化的 180K 資訊圖表，白點照實際位置動。v5.1 改成跟著影片節奏連續行進。</p></div>
+  <div class="card step reveal"><span class="no">06</span><h3>標出爆胎</h3><p>v4.7 加「後輪沒氣」：地圖飛出置中，標示約 160.7 km。位置是推估。</p></div>
+  <div class="card step reveal"><span class="no">07</span><h3>跑步簡化地圖</h3><p>v5.2。跑步 GPS 是多圈折返，疊在路線圖上會糊成一團，所以改成人工描點的示意路線。</p></div>
+  <div class="card step hl reveal"><span class="no">08</span><h3>9:16 Reels</h3><p>先畫分鏡與封面定稿，再剪初剪；橋上畫面換成看得到人的鏡頭。</p></div>
+ </div>
+ <div class="figs">
+  <figure class="card fig reveal"><div class="im"><img src="media/map180.png" alt="簡化的澎湖 180K 騎車路線圖" loading="lazy"></div><figcaption><b>騎車：簡化路線圖</b>去背後疊在影片上，紅點是 GPS 對位出的位置，平均誤差約 0.9 px。</figcaption></figure>
+  <figure class="card fig reveal"><div class="im"><img src="media/run_route.png" alt="跑步簡化路線，白色線條" loading="lazy" style="padding:12px"></div><figcaption><b>跑步：人工描點路線</b>25 個路徑點、依弧長等速移動，圓點沿著它跑。</figcaption></figure>
+  <figure class="card fig reveal"><div class="im full"><img src="media/storyboard.jpg" alt="9:16 Reels 十格分鏡" loading="lazy"></div><figcaption><b>Reels 分鏡</b>十格、數字位置避開臉，最後一版是核准的版本。</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="versions"><div class="wrap">
+ <div class="sec-n reveal">07 · VERSIONS</div>
+ <h2 class="head reveal">What changed<span class="it">each time</span></h2>
+ <p class="sub reveal">挑重點的版本；中間的 v4.x、v5.0 等細修沒有全部列出。</p>
+ <div class="card tbl reveal"><table>
+  <thead><tr><th>版本</th><th>長度</th><th>這一版的重點</th></tr></thead>
+  <tbody>
+   <tr><td>v3</td><td class="mono">56.4 s</td><td>賽程重剪：游泳 → T1 → 騎車 → 跑步 → 衝線；左上賽事時間、右上 Strava 地圖。</td></tr>
+   <tr><td>v4</td><td class="mono">66.2 s</td><td>闖關動態：賽段完成卡、五圈進度、自行車出發動畫、敲鐘收尾。</td></tr>
+   <tr><td>v4.1</td><td class="mono">66.2 s</td><td>時間數字改窄體粗字；字卡與片尾一律官方數字；敲鐘大字壓在人物身後。</td></tr>
+   <tr><td>v4.7</td><td class="mono">87.7 s</td><td>游泳卡前加上岸鏡頭；新增 160.7 km 後輪沒氣地圖。</td></tr>
+   <tr><td>v4.8</td><td class="mono">87.7 s</td><td>騎車地圖改用簡化資訊圖表，GPS 仿射對位。</td></tr>
+   <tr><td>v5.1</td><td class="mono">—</td><td>紅點改成跟著影片節奏連續行進，不再依真實經過時間。</td></tr>
+   <tr><td>v5.2</td><td class="mono">94.0 s</td><td>跑步段說明換成簡化地圖。<b>目前最新。</b></td></tr>
+   <tr><td>手機版 v2</td><td class="mono">130.6 s</td><td>修色與闖關數字；108–113 秒偏紅段只能降紅。</td></tr>
+   <tr><td>Reels v1.1</td><td class="mono">39.9 s</td><td>9:16 初剪，補後輪沒氣地圖，無配樂。</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section id="notes"><div class="wrap">
+ <div class="sec-n reveal">08 · NOTES</div>
+ <h2 class="head reveal">What we know<span class="it">and what we don't</span></h2>
+ <p class="sub reveal">這部片的原則是不捏造沒拍到的事，所以把不確定的地方直接寫出來。</p>
+ <div class="reveal">
+  <details open><summary>片中的時間是實測還是推估？</summary><div class="a"><p>各賽段成績與完賽時間是官方數字。但多數鏡頭「發生在比賽第幾小時」是我依畫面與 Strava 推估的；只有 iPhone 實拍畫面與用 GPS 對上的鏡頭有實測依據。這點事先跟 Kenty 確認過。</p></div></details>
+  <details><summary>160.7 km 後輪沒氣的位置準嗎？</summary><div class="a"><p>不一定。Strava 騎乘資料裡，約下午 2:12（經過 22334 秒）速度歸零、時間缺口約 4 分鐘，我據此推成爆胎停車處。另一個候選是 169.0–169.4 km 附近慢速約 12 km/h 的一段。尚未由本人確認，所以影片與本頁都寫「約」。</p></div></details>
+  <details><summary>手機剪輯版為什麼有一段偏紅？</summary><div class="a"><p>108–113 秒的 Insta360 畫面本身就是紅色截波，用調色只能降低，無法還原。拿到原始檔才能真正處理。</p></div></details>
+  <details><summary>為什麼用簡化地圖，不直接放 GPS 軌跡？</summary><div class="a"><p>騎車的 GPS 軌跡可以對位到簡化圖上。但跑步是在市區多圈折返，疊上去全部重疊，看不出路線，所以跑步改用人工描點的示意路線。</p></div></details>
+  <details><summary>這頁的影片是正片嗎？</summary><div class="a"><p>不是。這裡放的都是 720p 壓縮預覽，方便在網頁上直接看；只有「第一支短影音」的正片已核准，且正片是 1080p。</p></div></details>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div>澎湖 IRONMAN 226 · 2026.04.12 · BIB 1083 · 影片與文字：Kenty · 網頁版影片為 720p 壓縮預覽</div>
+ <div class="links2"><a href="../index.html">專案總覽</a><a href="../專案進度總覽.html">專案進度總覽</a><a href="../工作流程總覽.html">工作流程總覽</a><a href="#top">回到頂端 ↑</a></div>
+</div></footer>
+
+<button class="wm" id="wm" type="button" aria-label="Kenty 大頭照，點一下換表情"><span class="pic"><img class="on" src="media/avatar/a1.webp" alt=""><img src="media/avatar/a2.webp" alt=""><img src="media/avatar/a3.webp" alt=""><img src="media/avatar/a4.webp" alt=""><img src="media/avatar/a5.webp" alt=""><img src="media/avatar/a6.webp" alt=""><img src="media/avatar/a7.webp" alt=""><img src="media/avatar/a8.webp" alt=""></span><span class="tag2">KENTY · 1083</span></button>
+<script>
+(function(){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+ var items=[].slice.call(document.querySelectorAll('.tl li'));
+ function tl(){var mid=innerHeight*.62;items.forEach(function(li){li.classList.toggle('on',li.getBoundingClientRect().top<mid)})}
+ addEventListener('scroll',tl,{passive:true});addEventListener('resize',tl);tl();
+ var links=[].slice.call(document.querySelectorAll('.links a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+ function nav(){var y=scrollY+130,cur=0;secs.forEach(function(sx,i){if(sx&&sx.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+ addEventListener('scroll',nav,{passive:true});nav();
+ var tabs=document.querySelectorAll('.tabs button'),panels=document.querySelectorAll('.vpanel');
+ function open(id){
+  tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.v===id))});
+  panels.forEach(function(p){var on=p.id===id;p.classList.toggle('on',on);var v=p.querySelector('video');if(!on&&v)v.pause();if(on&&v&&!v.src&&v.dataset.src){v.src=v.dataset.src;v.preload='metadata'}});
+ }
+ tabs.forEach(function(b){b.addEventListener('click',function(){open(b.dataset.v)})});
+ open('v0');
+ document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})})});
+ (function(){var w=document.getElementById('wm'),im=[].slice.call(w.querySelectorAll('img')),n=0,t;
+  function go(k){im[n].classList.remove('on');n=k%im.length;im[n].classList.add('on')}
+  function loop(){clearInterval(t);t=setInterval(function(){go(n+1)},3800)}
+  w.addEventListener('click',function(){go(n+1);loop()});loop();
+  addEventListener('scroll',function(){var h=document.documentElement;if(scrollY/(h.scrollHeight-innerHeight)>.985)go(4)},{passive:true});})();
+ (function(){
+  var figs=[].slice.call(document.querySelectorAll('#gal figure')),chips=document.querySelectorAll('.fchips button'),lb=document.getElementById('lb'),li=lb.querySelector('img'),cap=lb.querySelector('.cap'),cur=0;
+  function vis(){return figs.filter(function(f){return !f.classList.contains('hide')})}
+  chips.forEach(function(b){b.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});var k=b.dataset.f;figs.forEach(function(f){f.classList.toggle('hide',k!=='all'&&f.dataset.c!==k)})})});
+  function show(i){var v=vis();cur=(i+v.length)%v.length;var f=v[cur];li.src=f.querySelector('img').src;cap.textContent=f.querySelector('figcaption').textContent+'　'+(cur+1)+' / '+v.length}
+  figs.forEach(function(f){f.addEventListener('click',function(){var v=vis();lb.classList.add('on');show(v.indexOf(f))})});
+  function close(){lb.classList.remove('on')}
+  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(){show(cur-1)};lb.querySelector('.nx').onclick=function(){show(cur+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+ })();
+})();
+</script>
+</body>
+</html>
