@@ -172,12 +172,51 @@
             text-shadow: 0 3px 0 rgba(24, 24, 24, 0.22);
         }
         .big-cd-tile--days .big-cd-num { color: #FFE14D; }
-        .big-cd-unit { margin-top: 6px; font-size: 10px; font-weight: 900; letter-spacing: 0.1em; white-space: nowrap; opacity: 0.85; }
+        .big-cd-unit { margin-top: 6px; font-size: 14px; font-weight: 900; letter-spacing: 0.1em; white-space: nowrap; opacity: 0.85; }
         .big-cd-tile--days .big-cd-unit { color: #FFE14D; opacity: 1; }
         .big-cd-pulse { animation: bigCdPulse 1s steps(2, start) infinite; }
         @keyframes bigCdPulse { 50% { opacity: 0.25; } }
-        @media (min-width: 640px) { .big-cd-unit { font-size: 12px; } }
+        
         @media (prefers-reduced-motion: reduce) { .big-cd-pulse { animation: none; } }
+
+        /* 訓練項目標籤：滿版底色＋白字，一眼看出今天練什麼 */
+        .type-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: 0.04em;
+            color: #FFFFFF;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        /* 列印：只印完整 15 週課表 */
+        #print-area { display: none; }
+        @media print {
+            @page { size: A4 portrait; margin: 11mm; }
+            html, body { background: #FFFFFF !important; }
+            body > *:not(#print-area) { display: none !important; }
+            #print-area { display: block !important; color: #181818; font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+            #print-area * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .pr-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid #181818; padding-bottom: 6px; margin-bottom: 8px; }
+            .pr-head h1 { font-size: 18px; font-weight: 900; margin: 0; }
+            .pr-head p { font-size: 9.5px; font-weight: 700; margin: 2px 0 0; color: #55524E; }
+            .pr-legend { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+            .pr-phase { font-size: 11px; font-weight: 900; background: #181818; color: #FFFFFF; padding: 3px 8px; border-radius: 6px; margin: 10px 0 6px; break-after: avoid; }
+            .pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+            .pr-week { border: 1.5px solid #181818; border-radius: 8px; overflow: hidden; break-inside: avoid; }
+            .pr-week-h { display: flex; justify-content: space-between; gap: 6px; background: #F5F3EE; border-bottom: 1.5px solid #181818; padding: 4px 7px; font-size: 10px; font-weight: 900; }
+            .pr-week-h span:last-child { font-weight: 700; color: #55524E; white-space: nowrap; }
+            .pr-row { display: grid; grid-template-columns: 11px 60px 1fr; gap: 5px; align-items: start; padding: 3px 7px; border-bottom: 0.5px solid #D9D5CC; font-size: 8.5px; line-height: 1.35; }
+            .pr-row:last-child { border-bottom: 0; }
+            .pr-box { width: 9px; height: 9px; border: 1.2px solid #181818; border-radius: 2px; margin-top: 1px; font-size: 8px; line-height: 7px; text-align: center; font-weight: 900; }
+            .pr-day { font-weight: 900; }
+            .pr-row .type-chip { font-size: 7.5px; padding: 1px 5px; margin-right: 2px; }
+        }
 
         /* 壓在相片上的文字陰影 */
         .photo-text-shadow { text-shadow: 0 2px 0 rgba(24,24,24,.55), 0 0 12px rgba(24,24,24,.45); }
@@ -200,7 +239,7 @@
         <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between mb-6 sm:mb-10">
             <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center font-display font-bold text-sm">226</span>
-                <div class="hidden sm:flex items-center gap-5 text-xs font-bold tracking-wider uppercase opacity-90">
+                <div class="hidden sm:flex items-center gap-5 text-sm font-bold tracking-wider uppercase opacity-90">
                     <a href="#pacing-section" class="hover:underline">配速拆解</a>
                     <a href="#schedule-section" class="hover:underline">本週行事曆</a>
                     <a href="#checklist-section" class="hover:underline">補給與裝備</a>
@@ -209,10 +248,10 @@
 
             <!-- 膠囊雙拼倒數按鈕 (參考圖一 get started | free) -->
             <a href="#schedule-section" class="spring-hover inline-flex items-center bg-white text-ink rounded-full p-1 pl-4 shadow-[0_4px_0_#181818] border-2 border-ink">
-                <span class="text-xs sm:text-sm font-black tracking-tight mr-2.5">
+                <span class="text-sm font-black tracking-tight mr-2.5">
                     剩餘 <span id="hero-days" class="text-coral text-base sm:text-lg font-display">109</span> 天
                 </span>
-                <span class="bg-coral text-white text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-full">
+                <span class="bg-coral text-white text-sm font-extrabold px-3 py-1 rounded-full">
                     2027.03.27
                 </span>
             </a>
@@ -223,7 +262,7 @@
             
             <!-- 左側：參考圖一超大圓潤粗體標題 + 膠囊互動 + 拼圖徽章 -->
             <div class="lg:col-span-6 space-y-5">
-                <div class="inline-flex items-center gap-2 bg-ink text-white text-xs font-bold px-3.5 py-1.5 rounded-full">
+                <div class="inline-flex items-center gap-2 bg-ink text-white text-sm font-bold px-3.5 py-1.5 rounded-full">
                     <span>✳ TAITUNG PUYUMA TRIATHLON</span>
                 </div>
 
@@ -240,34 +279,25 @@
                 <div class="flex flex-wrap items-center gap-4 pt-1">
                     <a href="#pacing-section" class="spring-hover inline-flex items-center bg-white text-ink rounded-full p-1.5 pl-5 border-2 border-ink shadow-[0_5px_0_#181818]">
                         <span class="font-display font-bold text-sm sm:text-base mr-3">啟動 Sub 12:30 配速</span>
-                        <span class="bg-berry text-white text-xs font-black px-3.5 py-1.5 rounded-full uppercase">GO!</span>
+                        <span class="bg-berry text-white text-sm font-black px-3.5 py-1.5 rounded-full uppercase">GO!</span>
                     </a>
 
-                    <div class="flex gap-4 text-xs font-bold">
+                    <div class="flex gap-4 text-sm font-bold">
                         <div>
-                            <div class="text-white/75 text-[10px] uppercase">備戰週期</div>
+                            <div class="text-white/75 text-sm uppercase">備戰週期</div>
                             <div id="hero-weeks" class="text-sm font-black">15.5 WEEKS</div>
                         </div>
                         <div class="w-px bg-white/30"></div>
                         <div>
-                            <div class="text-white/75 text-[10px] uppercase">起跑倒數</div>
+                            <div class="text-white/75 text-sm uppercase">起跑倒數</div>
                             <div id="hero-clock" class="text-sm font-black tabular-nums">--:--:--</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 參考圖一的對話框五星徽章與三項拼圖縮圖 -->
-                <div class="pt-4 flex items-center gap-3">
-                    <div class="relative bg-coral-dark border-2 border-white rounded-2xl px-4 py-2 text-xs font-black tracking-widest shadow-md">
-                        ★★★★★ SUB 12:30 GOAL
-                        <div class="absolute -bottom-2 left-6 w-3.5 h-3.5 bg-coral-dark border-r-2 border-b-2 border-white transform rotate-45"></div>
-                    </div>
-                    <span class="text-xs font-bold text-white/90">✦ 3.8K 游 • 180K 騎 • 42.2K 跑</span>
-                </div>
-
                 <!-- 開賽倒數大字 -->
                 <div class="pt-5" role="timer" aria-label="普悠瑪 226 開賽倒數">
-                    <div class="flex items-center gap-2 text-[11px] sm:text-xs font-black tracking-widest uppercase text-white/90 mb-2.5">
+                    <div class="flex items-center gap-2 text-sm font-black tracking-widest uppercase text-white/90 mb-2.5">
                         <span class="w-2 h-2 rounded-full bg-white big-cd-pulse"></span>
                         <span id="big-cd-label">距離 2027.03.27 06:00 鳴槍</span>
                     </div>
@@ -293,32 +323,32 @@
                         <!-- 海報左欄：奶白紙張底色 + 巨型濃縮字體 (參考圖二左側) -->
                         <div class="col-span-5 bg-cream p-4 sm:p-5 pt-8 flex flex-col justify-between relative z-10 border-r-2 border-ink">
                             <div>
-                                <div class="text-xs sm:text-sm font-black tracking-tight flex items-center gap-1">
+                                <div class="text-sm font-black tracking-tight flex items-center gap-1">
                                     <span>✳</span> IRONWOMAN
                                 </div>
                                 <div class="font-poster text-5xl sm:text-6xl text-berry leading-[0.88] tracking-tight mt-1">
                                     SARAH<br>LIN
                                 </div>
-                                <div class="text-[11px] sm:text-xs font-black italic uppercase tracking-wider mt-1.5 text-ink">
+                                <div class="text-sm font-black italic uppercase tracking-wider mt-1.5 text-ink">
                                     PUYUMA 226 CHALLENGER
                                 </div>
                                 
                                 <!-- 大引號與熱血宣言 -->
                                 <div class="font-poster text-4xl text-berry leading-none mt-3">“</div>
-                                <p class="text-[11px] sm:text-xs font-bold leading-snug text-ink/90 -mt-2">
+                                <p class="text-sm font-bold leading-snug text-ink/90 -mt-2">
                                     陪騎 162K 也不喊累的鐵人女力，2027 臺東活水湖見！
                                 </p>
                             </div>
 
                             <!-- 斜向標籤與巨大數字 (參考圖二 10.25 GEN 7) -->
                             <div class="mt-4 space-y-2">
-                                <div class="-mx-5 bg-berry text-white text-[10px] sm:text-xs font-black px-4 py-1 transform -rotate-3 shadow-xs">
+                                <div class="-mx-5 bg-berry text-white text-sm font-black px-4 py-1 transform -rotate-3 shadow-xs">
                                     • SUB 12:30 PROJECT
                                 </div>
                                 <div class="pt-1">
                                     <div class="font-poster text-2xl sm:text-3xl leading-none text-ink">03.27</div>
                                     <div class="flex items-baseline gap-1 mt-0.5">
-                                        <span class="font-poster text-xs sm:text-sm text-ink">GOAL</span>
+                                        <span class="font-poster text-sm text-ink">GOAL</span>
                                         <span class="font-poster text-4xl sm:text-5xl text-berry leading-none">12:30</span>
                                     </div>
                                 </div>
@@ -339,9 +369,9 @@
                             <div class="relative z-10 w-full flex flex-col items-center mb-2">
                                 <div class="font-poster text-2xl sm:text-3xl text-white tracking-wide photo-text-shadow">SARAH #226</div>
                                 <div class="flex flex-wrap justify-center gap-2 mt-2">
-                                    <span class="px-2.5 py-1 rounded-full bg-white border-2 border-ink text-ink text-[11px] font-black shadow-[0_3px_0_#181818]">🏊‍♀️ 3.8K</span>
-                                    <span class="px-2.5 py-1 rounded-full bg-ink border-2 border-ink text-white text-[11px] font-black shadow-[0_3px_0_#181818]">🚴‍♀️ 180K</span>
-                                    <span class="px-2.5 py-1 rounded-full bg-white border-2 border-ink text-ink text-[11px] font-black shadow-[0_3px_0_#181818]">🏃‍♀️ 42.2K</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-white border-2 border-ink text-ink text-sm font-black shadow-[0_3px_0_#181818]">🏊‍♀️ 3.8K</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-ink border-2 border-ink text-white text-sm font-black shadow-[0_3px_0_#181818]">🚴‍♀️ 180K</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-white border-2 border-ink text-ink text-sm font-black shadow-[0_3px_0_#181818]">🏃‍♀️ 42.2K</span>
                                 </div>
                             </div>
                         </div>
@@ -351,7 +381,7 @@
                     <div class="relative h-14 bg-berry border-t-2 border-ink overflow-hidden select-none">
                         <!-- 緞帶 1 (微往上斜) -->
                         <div class="absolute inset-x-[-10%] top-1 bg-berry border-y border-white/80 py-0.5 transform -rotate-2 shadow-md">
-                            <div class="animate-marquee-left text-[11px] font-black tracking-wider text-white uppercase">
+                            <div class="animate-marquee-left text-sm font-black tracking-wider text-white uppercase">
                                 <span class="mx-2">• SUB 12:30</span>
                                 <span class="mx-2 text-outline-white">PUYUMA 226</span>
                                 <span class="mx-2">• SARAH LIN</span>
@@ -364,7 +394,7 @@
                         </div>
                         <!-- 緞帶 2 (微往下斜) -->
                         <div class="absolute inset-x-[-10%] bottom-1 bg-coral border-y border-white/80 py-0.5 transform rotate-2 shadow-md">
-                            <div class="animate-marquee-right text-[11px] font-black tracking-wider text-white uppercase">
+                            <div class="animate-marquee-right text-sm font-black tracking-wider text-white uppercase">
                                 <span class="mx-2 text-outline-white">TAITUNG 2027.03.27</span>
                                 <span class="mx-2">• GO SARAH GO</span>
                                 <span class="mx-2 text-outline-white">NO LIMITS</span>
@@ -388,12 +418,12 @@
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
-                <div class="text-xs font-black uppercase tracking-widest text-coral mb-1">RACE BREAKDOWN & STRATEGY</div>
+                <div class="text-sm font-black uppercase tracking-widest text-coral mb-1">RACE BREAKDOWN & STRATEGY</div>
                 <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight">
                     who is conquering<br class="sm:hidden"> puyuma 226?
                 </h2>
             </div>
-            <p class="text-xs sm:text-sm font-bold text-ink-muted max-w-sm">
+            <p class="text-sm font-bold text-ink-muted max-w-sm">
                 以 2026 CT 226 成績 13:04:56 為基準拆解的時間分配（含 T1 7分 + T2 4分 = 11分鐘轉換區）
             </p>
         </div>
@@ -407,13 +437,13 @@
                 <div class="absolute -top-12 left-6 w-28 h-28 puzzle-shape-1 bg-cream border-[3px] border-ink shadow-[0_4px_0_#181818] overflow-hidden animate-float-1">
                     <img src="images/web-sara-swim.jpg" alt="IRONMAN 澎湖游泳段的開放水域划手" loading="lazy" class="w-full h-full object-cover">
                 </div>
-                <div class="absolute top-4 right-5 bg-ink text-white text-xs font-black px-3 py-1 rounded-full">
+                <div class="absolute top-4 right-5 bg-ink text-white text-sm font-black px-3 py-1 rounded-full">
                     目標 01:30:00
                 </div>
 
-                <h3 class="font-display font-bold text-2xl mb-1 mt-2">活水湖游泳 <span class="text-xs font-black align-middle bg-white/20 px-2 py-0.5 rounded-full">3.8 KM</span></h3>
-                <div class="text-xs font-bold text-white/80 mb-3">均速 2:22 / 100m • 兩圈折返</div>
-                <p class="text-xs sm:text-sm text-white/95 leading-relaxed">
+                <h3 class="font-display font-bold text-2xl mb-1 mt-2">活水湖游泳 <span class="text-sm font-black align-middle bg-white/20 px-2 py-0.5 rounded-full">3.8 KM</span></h3>
+                <div class="text-sm font-bold text-white/80 mb-3">均速 2:22 / 100m • 兩圈折返</div>
+                <p class="text-sm text-white/95 leading-relaxed">
                     人工湖水質清澈平靜無浪。起跑切忌暴衝，第一圈順游熱身、找腳跟游節省體力，第二圈維持穩定長划水，保留雙腿肌力給自行車！
                 </p>
             </div>
@@ -424,13 +454,13 @@
                 <div class="absolute -top-12 left-6 w-28 h-28 puzzle-shape-2 bg-cream border-[3px] border-ink shadow-[0_4px_0_#181818] overflow-hidden animate-float-2">
                     <img src="images/web-sara-bike.webp" alt="Sarah 在 IRONMAN 澎湖單車段過彎" loading="lazy" class="w-full h-full object-cover object-[50%_8%]">
                 </div>
-                <div class="absolute top-4 right-5 bg-white text-ink border-2 border-ink text-xs font-black px-3 py-1 rounded-full">
+                <div class="absolute top-4 right-5 bg-white text-ink border-2 border-ink text-sm font-black px-3 py-1 rounded-full">
                     強項 06:10:00
                 </div>
 
-                <h3 class="font-display font-bold text-2xl mb-1 mt-2">台 11 線海線單車 <span class="text-xs font-black align-middle bg-white/20 px-2 py-0.5 rounded-full">180 KM</span></h3>
-                <div class="text-xs font-bold text-white/80 mb-3">均速 29.2 km/h • 八嗡嗡折返兩趟</div>
-                <p class="text-xs sm:text-sm text-white/95 leading-relaxed">
+                <h3 class="font-display font-bold text-2xl mb-1 mt-2">台 11 線海線單車 <span class="text-sm font-black align-middle bg-white/20 px-2 py-0.5 rounded-full">180 KM</span></h3>
+                <div class="text-sm font-bold text-white/80 mb-3">均速 29.2 km/h • 八嗡嗡折返兩趟</div>
+                <p class="text-sm text-white/95 leading-relaxed">
                     莎拉的主場優勢！去程順風切勿超速燒乾大腿；回程迎東北季風與緩坡，趴休息把穩定功率輸出，每小時嚴格執行 60–80g 碳水補給。
                 </p>
             </div>
@@ -441,13 +471,13 @@
                 <div class="absolute -top-12 left-6 w-28 h-28 puzzle-shape-3 bg-cream border-[3px] border-ink shadow-[0_4px_0_#181818] overflow-hidden animate-float-3">
                     <img src="images/web-sara-run.webp" alt="Sarah 路跑段特寫" loading="lazy" class="w-full h-full object-cover object-top">
                 </div>
-                <div class="absolute top-4 right-5 bg-ink text-white text-xs font-black px-3 py-1 rounded-full">
+                <div class="absolute top-4 right-5 bg-ink text-white text-sm font-black px-3 py-1 rounded-full">
                     目標 04:39:00
                 </div>
 
-                <h3 class="font-display font-bold text-2xl mb-1 mt-2">馬亨亨大道全馬 <span class="text-xs font-black align-middle bg-white/20 px-2 py-0.5 rounded-full">42.2 KM</span></h3>
-                <div class="text-xs font-bold text-white/80 mb-3">均速 6:37 / km • 多趟折返</div>
-                <p class="text-xs sm:text-sm text-white/95 leading-relaxed">
+                <h3 class="font-display font-bold text-2xl mb-1 mt-2">馬亨亨大道全馬 <span class="text-sm font-black align-middle bg-white/20 px-2 py-0.5 rounded-full">42.2 KM</span></h3>
+                <div class="text-sm font-bold text-white/80 mb-3">均速 6:37 / km • 多趟折返</div>
+                <p class="text-sm text-white/95 leading-relaxed">
                     午後林蔭較少且體感溫度高。前 10K 務必壓住配速避免爆心率，每 2.5K 補給站淋水降溫、補充鹽錠與可樂，穩守步頻帥氣衝線！
                 </p>
             </div>
@@ -463,10 +493,10 @@
             
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
-                    <div class="text-xs font-black uppercase tracking-widest text-white/80 mb-1">INTERACTIVE PACING SIMULATOR</div>
+                    <div class="text-sm font-black uppercase tracking-widest text-white/80 mb-1">INTERACTIVE PACING SIMULATOR</div>
                     <h2 class="font-display font-bold text-3xl sm:text-5xl">sub 12:30 pacing</h2>
                 </div>
-                <button onclick="resetPacing()" class="spring-hover self-start sm:self-auto bg-white text-ink border-2 border-ink rounded-full px-4 py-2 text-xs font-black shadow-[0_4px_0_#181818]">
+                <button onclick="resetPacing()" class="spring-hover self-start sm:self-auto bg-white text-ink border-2 border-ink rounded-full px-4 py-2 text-sm font-black shadow-[0_4px_0_#181818]">
                     ↺ 恢復預設 12:30 黃金配速
                 </button>
             </div>
@@ -475,8 +505,8 @@
             <figure class="relative rounded-[2.25rem] overflow-hidden border-[3px] border-ink shadow-[0_8px_0_#181818] mb-8">
                 <img src="images/web-sara-bike-photo.jpg" alt="Sarah 在 IRONMAN 澎湖單車段壓車過彎" loading="lazy" class="w-full aspect-[4/3] sm:aspect-[16/9] object-cover object-[35%_60%]">
                 <figcaption class="absolute left-4 bottom-4 sm:left-6 sm:bottom-5 flex flex-wrap items-center gap-2">
-                    <span class="bg-white text-ink border-2 border-ink rounded-full px-3.5 py-1 text-xs font-black shadow-[0_3px_0_#181818]">🚴‍♀️ 180K 是莎拉的主場</span>
-                    <span class="bg-ink text-white rounded-full px-3 py-1 text-[11px] font-bold">2026.04.12 IRONMAN 澎湖</span>
+                    <span class="bg-white text-ink border-2 border-ink rounded-full px-3.5 py-1 text-sm font-black shadow-[0_3px_0_#181818]">🚴‍♀️ 180K 是莎拉的主場</span>
+                    <span class="bg-ink text-white rounded-full px-3 py-1 text-sm font-bold">2026.04.12 IRONMAN 澎湖</span>
                 </figcaption>
             </figure>
 
@@ -484,15 +514,15 @@
             <div class="bg-white text-ink rounded-[2.25rem] p-6 sm:p-8 border-[3px] border-ink shadow-[0_8px_0_#181818] mb-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
                     <div>
-                        <span class="inline-block bg-ink text-white text-[11px] font-black px-3 py-1 rounded-full mb-2">BASELINE • 2026 CT 226</span>
+                        <span class="inline-block bg-ink text-white text-sm font-black px-3 py-1 rounded-full mb-2">BASELINE • 2026 CT 226</span>
                         <h3 class="font-display font-bold text-2xl sm:text-3xl leading-tight">13:04:56 → <span class="text-berry">12:30:00</span>，要省 34 分 56 秒</h3>
                     </div>
-                    <button onclick="loadCT()" class="spring-hover self-start sm:self-auto bg-cream text-ink border-2 border-ink rounded-full px-4 py-2 text-xs font-black shadow-[0_4px_0_#181818]">把 CT 成績代入模擬器 ↓</button>
+                    <button onclick="loadCT()" class="spring-hover self-start sm:self-auto bg-cream text-ink border-2 border-ink rounded-full px-4 py-2 text-sm font-black shadow-[0_4px_0_#181818]">把 CT 成績代入模擬器 ↓</button>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-3 lg:order-2 bg-cream rounded-2xl border-[3px] border-ink shadow-[0_5px_0_#181818] p-4">
-                    <div class="text-[11px] font-black uppercase tracking-wider text-ink-muted mb-2">2026 CT 226 大會紀錄</div>
-                    <dl class="text-xs sm:text-sm">
+                    <div class="text-sm font-black uppercase tracking-wider text-ink-muted mb-2">2026 CT 226 大會紀錄</div>
+                    <dl class="text-sm">
                         <div class="flex justify-between gap-3 py-1 border-b border-ink/10"><dt class="font-bold text-ink-muted">姓名</dt><dd class="font-black text-right">林妤珊</dd></div>
                         <div class="flex justify-between gap-3 py-1 border-b border-ink/10"><dt class="font-bold text-ink-muted">編號</dt><dd class="font-black text-right">1501</dd></div>
                         <div class="flex justify-between gap-3 py-1 border-b border-ink/10"><dt class="font-bold text-ink-muted">項目</dt><dd class="font-black text-right">226km 個人組</dd></div>
@@ -506,9 +536,9 @@
                     </dl>
                 </div>
                 <div class="lg:col-span-9 lg:order-1 overflow-x-auto">
-                    <table class="w-full text-left text-xs sm:text-sm">
+                    <table class="w-full text-left text-sm">
                         <thead>
-                            <tr class="border-b-2 border-ink text-[11px] uppercase tracking-wider text-ink-muted">
+                            <tr class="border-b-2 border-ink text-sm uppercase tracking-wider text-ink-muted">
                                 <th class="py-2 pr-2 font-black">項目</th>
                                 <th class="py-2 px-2 font-black">2026 CT</th>
                                 <th class="py-2 px-2 font-black">2027 目標</th>
@@ -563,7 +593,7 @@
                     </table>
                 </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 text-xs font-bold">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 text-sm font-bold">
                     <div class="bg-coral text-white rounded-2xl p-3.5 border-2 border-ink">
                         <div class="font-display text-xl leading-none mb-1">−15:54</div>
                         轉換區。T1 加 T2 從 26:54 壓到 11 分，將近總差距的一半，不靠體能。
@@ -586,8 +616,8 @@
                 <div class="lg:col-span-5 bg-white text-ink rounded-[2.25rem] p-6 sm:p-8 border-[3px] border-ink shadow-[0_8px_0_#181818] flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-black uppercase tracking-wider text-ink-muted">ESTIMATED FINISH TIME</span>
-                            <span id="pacing-badge-pill" class="bg-coral text-white text-xs font-black px-3 py-1 rounded-full">
+                            <span class="text-sm font-black uppercase tracking-wider text-ink-muted">ESTIMATED FINISH TIME</span>
+                            <span id="pacing-badge-pill" class="bg-coral text-white text-sm font-black px-3 py-1 rounded-full">
                                 🎯 完美達標
                             </span>
                         </div>
@@ -597,7 +627,7 @@
                             12:30:00
                         </div>
 
-                        <div id="pacing-status-box" class="p-3.5 rounded-2xl bg-cream border-2 border-ink text-xs sm:text-sm font-bold leading-relaxed">
+                        <div id="pacing-status-box" class="p-3.5 rounded-2xl bg-cream border-2 border-ink text-sm font-bold leading-relaxed">
                             ✨ 剛好壓線 Sub 12:30！各單項體力分配非常均衡，安全完賽機率極高。
                         </div>
 
@@ -623,8 +653,8 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t-2 border-cream-warm flex items-center justify-between">
-                        <span class="text-xs font-black text-ink-muted">與 12:30 目標差距</span>
-                        <span id="pacing-diff-pill" class="bg-ink text-white text-xs font-black px-3.5 py-1.5 rounded-full tabular-nums">
+                        <span class="text-sm font-black text-ink-muted">與 12:30 目標差距</span>
+                        <span id="pacing-diff-pill" class="bg-ink text-white text-sm font-black px-3.5 py-1.5 rounded-full tabular-nums">
                             00:00
                         </span>
                     </div>
@@ -634,7 +664,7 @@
                 <div class="lg:col-span-7 relative bg-coral-dark/50 rounded-[2.25rem] p-6 sm:p-8 border-[3px] border-white flex flex-col justify-between">
                     
                     <!-- 參考圖一右上角對話框小徽章 -->
-                    <div class="absolute -top-4 right-8 bg-white text-ink border-2 border-ink rounded-full px-4 py-1 text-xs font-black shadow-[0_3px_0_#181818]">
+                    <div class="absolute -top-4 right-8 bg-white text-ink border-2 border-ink rounded-full px-4 py-1 text-sm font-black shadow-[0_3px_0_#181818]">
                         •••• 拖動滑桿微調配速
                     </div>
 
@@ -643,7 +673,7 @@
                         <div>
                             <div class="flex justify-between items-center text-sm font-black mb-1.5">
                                 <span>🏊‍♀️ 游泳 3.8 km</span>
-                                <span id="swim-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-xs tabular-nums">01:25:00</span>
+                                <span id="swim-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">01:25:00</span>
                             </div>
                             <input type="range" id="swim-slider" class="pop-slider" min="65" max="115" value="90" step="1" oninput="updatePacing()">
                         </div>
@@ -651,16 +681,16 @@
                         <!-- 2. T1 & T2 滑桿並排 -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <div class="flex justify-between items-center text-xs sm:text-sm font-black mb-1.5">
+                                <div class="flex justify-between items-center text-sm font-black mb-1.5">
                                     <span>🔄 T1 轉換 (游→騎)</span>
-                                    <span id="t1-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-xs tabular-nums">00:06:00</span>
+                                    <span id="t1-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">00:06:00</span>
                                 </div>
                                 <input type="range" id="t1-slider" class="pop-slider" min="3" max="20" value="7" step="1" oninput="updatePacing()">
                             </div>
                             <div>
-                                <div class="flex justify-between items-center text-xs sm:text-sm font-black mb-1.5">
+                                <div class="flex justify-between items-center text-sm font-black mb-1.5">
                                     <span>🔄 T2 轉換 (騎→跑)</span>
-                                    <span id="t2-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-xs tabular-nums">00:04:00</span>
+                                    <span id="t2-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">00:04:00</span>
                                 </div>
                                 <input type="range" id="t2-slider" class="pop-slider" min="2" max="12" value="4" step="1" oninput="updatePacing()">
                             </div>
@@ -670,7 +700,7 @@
                         <div>
                             <div class="flex justify-between items-center text-sm font-black mb-1.5">
                                 <span>🚴‍♀️ 自行車 180 km（莎拉強項！）</span>
-                                <span id="bike-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-xs tabular-nums">06:15:00</span>
+                                <span id="bike-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">06:15:00</span>
                             </div>
                             <input type="range" id="bike-slider" class="pop-slider" min="330" max="430" value="370" step="1" oninput="updatePacing()">
                         </div>
@@ -679,13 +709,13 @@
                         <div>
                             <div class="flex justify-between items-center text-sm font-black mb-1.5">
                                 <span>🏃‍♀️ 路跑全馬 42.2 km</span>
-                                <span id="run-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-xs tabular-nums">04:40:00</span>
+                                <span id="run-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">04:40:00</span>
                             </div>
                             <input type="range" id="run-slider" class="pop-slider" min="230" max="340" value="279" step="1" oninput="updatePacing()">
                         </div>
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-white/30 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-white/90">
+                    <div class="mt-6 pt-4 border-t border-white/30 flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-white/90">
                         <span>💡 攻略提示：轉換區每省 1 分鐘，就等於全馬每公里可以慢 1.4 秒。若單車騎進 06:00，路跑就有 04:49 的空間！</span>
                     </div>
                 </div>
@@ -701,24 +731,27 @@
         
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <div>
-                <div class="text-xs font-black uppercase tracking-widest text-coral mb-1">15-WEEK PERIODIZED TRAINING PLAN</div>
+                <div class="text-sm font-black uppercase tracking-widest text-coral mb-1">15-WEEK PERIODIZED TRAINING PLAN</div>
                 <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight">
                     special program<br>for sarah 226
                 </h2>
             </div>
         </div>
 
-        <!-- 本週行事曆：依今天日期自動定位，可前後切換、可直接打卡 -->
+        <!-- 本週行事曆：依今天日期自動定位，可前後切換（只顯示；打卡在下方完整課表） -->
         <div class="mb-10">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
                 <div>
-                    <div class="text-xs font-black uppercase tracking-widest text-coral mb-1">THIS WEEK CALENDAR</div>
+                    <div class="text-sm font-black uppercase tracking-widest text-coral mb-1">THIS WEEK CALENDAR</div>
                     <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink leading-tight">本週行事曆</h3>
                 </div>
-                <button type="button" onclick="goThisWeek()" class="spring-hover self-start sm:self-auto bg-white text-ink border-2 border-ink rounded-full px-4 py-2 text-xs font-black shadow-[0_4px_0_#181818]">📍 回到今天</button>
+                <button type="button" onclick="goThisWeek()" class="spring-hover self-start sm:self-auto bg-white text-ink border-2 border-ink rounded-full px-4 py-2 text-sm font-black shadow-[0_4px_0_#181818]">📍 回到今天</button>
             </div>
 
             <!-- W1–W15 週次按鈕（附起始日） -->
+            <!-- 訓練項目圖例 -->
+            <div id="type-legend" class="flex flex-wrap items-center gap-1.5 mb-3"></div>
+
             <div id="week-btn-row" class="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-3 mb-3"></div>
 
             <!-- 七天週表 -->
@@ -727,14 +760,17 @@
 
         <div class="flex items-end justify-between gap-3 mb-4">
             <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink leading-tight">15 週完整課表</h3>
-            <span class="text-xs font-bold text-ink-muted">依階段瀏覽，打卡與上方行事曆同步</span>
+            <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
+                <button type="button" onclick="printSchedule()" class="spring-hover bg-white text-ink border-2 border-ink rounded-full px-4 py-2 text-sm font-black shadow-[0_4px_0_#181818]">🖨️ 列印 / 存成 PDF</button>
+                <button type="button" id="full-schedule-btn" onclick="toggleFullSchedule()" aria-expanded="false" aria-controls="full-schedule" class="spring-hover bg-white text-ink border-2 border-ink rounded-full px-4 py-2 text-sm font-black shadow-[0_4px_0_#181818]">展開課表 ▾</button>
+            </div>
         </div>
 
         <!-- 課表完成度：總完成度＋每週完成率 -->
         <div class="bg-white rounded-[1.75rem] p-5 border-[3px] border-ink shadow-[0_5px_0_#181818] mb-6">
             <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 mb-4">
                 <div class="flex items-baseline justify-between sm:block shrink-0">
-                    <div class="text-xs font-black text-ink-muted">課表總完成度</div>
+                    <div class="text-sm font-black text-ink-muted">課表總完成度</div>
                     <div id="progress-text" class="font-display font-bold text-xl text-berry tabular-nums">0% (0/105)</div>
                 </div>
                 <div class="w-full sm:w-auto sm:flex-1 h-3.5 shrink-0 bg-cream rounded-full border-2 border-ink overflow-hidden">
@@ -742,29 +778,31 @@
                 </div>
             </div>
             <div class="flex items-center justify-between mb-2">
-                <div class="text-xs font-black text-ink-muted">每週完成率</div>
-                <div class="text-[11px] font-bold text-ink-muted">點任一週跳到該週</div>
+                <div class="text-sm font-black text-ink-muted">每週完成率</div>
+                <div class="text-sm font-bold text-ink-muted">點任一週跳到該週</div>
             </div>
             <div id="week-progress" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-[repeat(15,minmax(0,1fr))] gap-2"></div>
         </div>
 
+        <!-- 完整課表本體：預設收合，按「展開課表」才顯示 -->
+        <div id="full-schedule" class="hidden">
         <!-- 四大階段切換膠囊按鈕 -->
         <div class="flex overflow-x-auto no-scrollbar gap-3 pb-4 mb-6">
             <button onclick="switchPhase(1)" id="tab-phase-1" class="phase-btn spring-hover shrink-0 px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-coral text-white shadow-[0_4px_0_#181818]">
                 <div class="font-display font-bold text-sm">Phase 1｜W1–W4</div>
-                <div class="text-[11px] font-bold opacity-90">12/09–01/05 • 有氧打底</div>
+                <div class="text-sm font-bold opacity-90">12/09–01/05 • 有氧打底</div>
             </button>
             <button onclick="switchPhase(2)" id="tab-phase-2" class="phase-btn spring-hover shrink-0 px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-white text-ink shadow-[0_4px_0_#181818]">
                 <div class="font-display font-bold text-sm">Phase 2｜W5–W9</div>
-                <div class="text-[11px] font-bold text-ink-muted">01/06–02/09 • 耐力強化</div>
+                <div class="text-sm font-bold text-ink-muted">01/06–02/09 • 耐力強化</div>
             </button>
             <button onclick="switchPhase(3)" id="tab-phase-3" class="phase-btn spring-hover shrink-0 px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-white text-ink shadow-[0_4px_0_#181818]">
                 <div class="font-display font-bold text-sm">Phase 3｜W10–W13</div>
-                <div class="text-[11px] font-bold text-ink-muted">02/10–03/09 • 巔峰磚式</div>
+                <div class="text-sm font-bold text-ink-muted">02/10–03/09 • 巔峰磚式</div>
             </button>
             <button onclick="switchPhase(4)" id="tab-phase-4" class="phase-btn spring-hover shrink-0 px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-white text-ink shadow-[0_4px_0_#181818]">
                 <div class="font-display font-bold text-sm">Phase 4｜W14–W15</div>
-                <div class="text-[11px] font-bold text-ink-muted">03/10–03/27 • 賽前減量</div>
+                <div class="text-sm font-bold text-ink-muted">03/10–03/27 • 賽前減量</div>
             </button>
         </div>
 
@@ -777,6 +815,11 @@
         <div id="weeks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- JS 動態生成 -->
         </div>
+        <div class="mt-6 text-center">
+            <button type="button" onclick="toggleFullSchedule(false); document.getElementById('full-schedule-btn').scrollIntoView({ behavior: 'smooth', block: 'center' });" class="text-sm font-black text-ink-muted hover:text-ink underline">收合完整課表 ▴</button>
+        </div>
+        </div>
+        <p id="full-schedule-hint" class="text-sm font-bold text-ink-muted">完整課表已收合。要打卡或看其他階段，請按「展開課表」，在課表裡勾選；上方行事曆會同步顯示完成狀態。</p>
     </section>
 
     <!-- =========================================================
@@ -785,22 +828,40 @@
     <section id="checklist-section" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 sm:pb-20">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-                <div class="text-xs font-black uppercase tracking-widest text-coral mb-1">FUEL PLAN &amp; GEAR CHECK</div>
+                <div class="text-sm font-black uppercase tracking-widest text-coral mb-1">FUEL PLAN &amp; GEAR CHECK</div>
                 <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight">226 補給策略<br class="sm:hidden"> ＋ 裝備整理</h2>
             </div>
-            <p class="text-xs sm:text-sm font-bold text-ink-muted max-w-sm">補給量是依目標配速估的起點，請在 W5 之後的長課實測腸胃，再定案。</p>
+            <p class="text-sm font-bold text-ink-muted max-w-sm">補給量是依目標配速估的起點，請在 W5 之後的長課實測腸胃，再定案。</p>
         </div>
 
+        <!-- 分頁列：點分頁展開該頁，再點一次或按收合就收起來 -->
+        <div class="flex flex-wrap items-center gap-3 mb-5" role="tablist">
+            <button type="button" id="fg-tab-fuel" role="tab" aria-selected="false" aria-controls="fuel-section" onclick="openFuelGear('fuel')" class="fg-tab spring-hover px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-white text-ink shadow-[0_4px_0_#181818]">
+                <div class="font-display font-bold text-sm">⚡ 補給策略</div>
+                <div class="fg-tab-sub text-sm font-bold text-ink-muted">時間表・每小時攝取量</div>
+            </button>
+            <button type="button" id="fg-tab-gear" role="tab" aria-selected="false" aria-controls="gear-section" onclick="openFuelGear('gear')" class="fg-tab spring-hover px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-white text-ink shadow-[0_4px_0_#181818]">
+                <div class="font-display font-bold text-sm">🎒 裝備整理 <span id="gear-count-tab" class="tabular-nums">0/26</span></div>
+                <div class="fg-tab-sub text-sm font-bold text-ink-muted">六個分袋打卡清單</div>
+            </button>
+            <button type="button" id="fg-tab-sticker" role="tab" aria-selected="false" aria-controls="sticker-section" onclick="openFuelGear('sticker')" class="fg-tab spring-hover px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-white text-ink shadow-[0_4px_0_#181818]">
+                <div class="font-display font-bold text-sm">😄 貼圖區</div>
+                <div class="fg-tab-sub text-sm font-bold text-ink-muted">莎拉動態貼圖 8 款</div>
+            </button>
+            <button type="button" id="fg-close" onclick="openFuelGear(null)" class="hidden ml-auto text-sm font-black text-ink-muted hover:text-ink underline">收合 ▴</button>
+        </div>
+        <p id="fg-hint" class="text-sm font-bold text-ink-muted">已收合。點上面的分頁展開要看的那一頁。</p>
+
         <!-- 補給策略 -->
-        <div id="fuel-section" class="bg-white rounded-[2.25rem] border-[3px] border-ink shadow-[0_8px_0_#181818] p-6 sm:p-8 mb-8">
+        <div id="fuel-section" role="tabpanel" class="hidden bg-white rounded-[2.25rem] border-[3px] border-ink shadow-[0_8px_0_#181818] p-6 sm:p-8">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
-                    <span class="inline-block bg-berry text-white text-[11px] font-black px-3 py-1 rounded-full mb-2">⚡ NUTRITION STRATEGY</span>
+                    <span class="inline-block bg-berry text-white text-sm font-black px-3 py-1 rounded-full mb-2">⚡ NUTRITION STRATEGY</span>
                     <h3 class="font-display font-bold text-2xl sm:text-3xl">226 補給時間表</h3>
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6 text-xs font-bold">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6 text-sm font-bold">
                 <div class="bg-berry text-white rounded-2xl p-3.5 border-2 border-ink">
                     <div class="font-display font-bold text-2xl leading-none mb-1">60–80g</div>單車每小時碳水，整場的核心補給窗
                 </div>
@@ -816,9 +877,9 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs sm:text-sm">
+                <table class="w-full text-left text-sm">
                     <thead>
-                        <tr class="border-b-2 border-ink text-[11px] uppercase tracking-wider text-ink-muted">
+                        <tr class="border-b-2 border-ink text-sm uppercase tracking-wider text-ink-muted">
                             <th class="py-2 pr-3 font-black">時段</th>
                             <th class="py-2 px-3 font-black">吃喝什麼</th>
                             <th class="py-2 pl-3 font-black hidden md:table-cell">重點</th>
@@ -826,66 +887,109 @@
                     </thead>
                     <tbody>
                             <tr class="border-b border-cream-warm align-top ">
-                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">賽前 3 小時</div><div class="text-[11px] font-bold text-ink-muted tabular-nums">約 03:00</div></td>
+                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">賽前 3 小時</div><div class="text-sm font-bold text-ink-muted tabular-nums">約 03:00</div></td>
                                 <td class="py-3 px-3 font-black ">早餐<div class="md:hidden font-medium text-ink-muted mt-1">白飯糰、吐司加果醬、香蕉。低纖、低油，吃平常練長課前吃過的東西。</div></td>
                                 <td class="py-3 pl-3 font-medium text-ink-muted hidden md:table-cell">白飯糰、吐司加果醬、香蕉。低纖、低油，吃平常練長課前吃過的東西。</td>
                             </tr>
                             <tr class="border-b border-cream-warm align-top ">
-                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">鳴槍前 15 分</div><div class="text-[11px] font-bold text-ink-muted tabular-nums">05:45</div></td>
+                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">鳴槍前 15 分</div><div class="text-sm font-bold text-ink-muted tabular-nums">05:45</div></td>
                                 <td class="py-3 px-3 font-black ">1 包能量膠＋幾口水<div class="md:hidden font-medium text-ink-muted mt-1">不要空腹下水，也不要灌水。</div></td>
                                 <td class="py-3 pl-3 font-medium text-ink-muted hidden md:table-cell">不要空腹下水，也不要灌水。</td>
                             </tr>
                             <tr class="border-b border-cream-warm align-top ">
-                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">游泳 3.8K</div><div class="text-[11px] font-bold text-ink-muted tabular-nums">目標 1:30</div></td>
+                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">游泳 3.8K</div><div class="text-sm font-bold text-ink-muted tabular-nums">目標 1:30</div></td>
                                 <td class="py-3 px-3 font-black ">不補給<div class="md:hidden font-medium text-ink-muted mt-1">專心換氣節奏，上岸前 100 公尺加大踢水喚醒雙腿。</div></td>
                                 <td class="py-3 pl-3 font-medium text-ink-muted hidden md:table-cell">專心換氣節奏，上岸前 100 公尺加大踢水喚醒雙腿。</td>
                             </tr>
                             <tr class="border-b border-cream-warm align-top ">
-                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">T1</div><div class="text-[11px] font-bold text-ink-muted tabular-nums">目標 7 分</div></td>
+                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">T1</div><div class="text-sm font-bold text-ink-muted tabular-nums">目標 7 分</div></td>
                                 <td class="py-3 px-3 font-black ">200ml 電解質水＋1 顆鹽錠<div class="md:hidden font-medium text-ink-muted mt-1">邊走邊喝，不要停下來吃。</div></td>
                                 <td class="py-3 pl-3 font-medium text-ink-muted hidden md:table-cell">邊走邊喝，不要停下來吃。</td>
                             </tr>
                             <tr class="border-b border-cream-warm align-top bg-berry/5">
-                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">單車 180K</div><div class="text-[11px] font-bold text-ink-muted tabular-nums">目標 6:10</div></td>
+                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">單車 180K</div><div class="text-sm font-bold text-ink-muted tabular-nums">目標 6:10</div></td>
                                 <td class="py-3 px-3 font-black text-berry">每小時 60–80g 碳水、500–750ml 水、1–2 顆鹽錠<div class="md:hidden font-medium text-ink-muted mt-1">每 30 分鐘 1 包膠，搭配水壺碳水飲。上車前 15 分鐘只喝水，下車前 20 分鐘不吃固體。</div></td>
                                 <td class="py-3 pl-3 font-medium text-ink-muted hidden md:table-cell">每 30 分鐘 1 包膠，搭配水壺碳水飲。上車前 15 分鐘只喝水，下車前 20 分鐘不吃固體。</td>
                             </tr>
                             <tr class="border-b border-cream-warm align-top ">
-                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">T2</div><div class="text-[11px] font-bold text-ink-muted tabular-nums">目標 4 分</div></td>
+                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">T2</div><div class="text-sm font-bold text-ink-muted tabular-nums">目標 4 分</div></td>
                                 <td class="py-3 px-3 font-black ">幾口水<div class="md:hidden font-medium text-ink-muted mt-1">把 T2 袋裡的 8 包膠和鹽錠帶上路。</div></td>
                                 <td class="py-3 pl-3 font-medium text-ink-muted hidden md:table-cell">把 T2 袋裡的 8 包膠和鹽錠帶上路。</td>
                             </tr>
                             <tr class="border-b border-cream-warm align-top ">
-                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">路跑 42.2K</div><div class="text-[11px] font-bold text-ink-muted tabular-nums">目標 4:39</div></td>
+                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">路跑 42.2K</div><div class="text-sm font-bold text-ink-muted tabular-nums">目標 4:39</div></td>
                                 <td class="py-3 px-3 font-black ">每 35 分鐘 1 包膠，每站喝水或運動飲料<div class="md:hidden font-medium text-ink-muted mt-1">後半程改咖啡因膠。每站淋水降溫，胃不舒服就改喝可樂、放慢一站。</div></td>
                                 <td class="py-3 pl-3 font-medium text-ink-muted hidden md:table-cell">後半程改咖啡因膠。每站淋水降溫，胃不舒服就改喝可樂、放慢一站。</td>
                             </tr>
                             <tr class="border-b border-cream-warm align-top ">
-                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">完賽後 30 分</div><div class="text-[11px] font-bold text-ink-muted tabular-nums"></div></td>
+                                <td class="py-3 pr-3 whitespace-nowrap"><div class="font-black">完賽後 30 分</div><div class="text-sm font-bold text-ink-muted tabular-nums"></div></td>
                                 <td class="py-3 px-3 font-black ">碳水＋蛋白質<div class="md:hidden font-medium text-ink-muted mt-1">恢復飲或正餐都可以，先補水。</div></td>
                                 <td class="py-3 pl-3 font-medium text-ink-muted hidden md:table-cell">恢復飲或正餐都可以，先補水。</td>
                             </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="text-[11px] font-bold text-ink-muted mt-4">＊ 能量膠數量以每包約 22g 碳水估算，實際依你用的品牌換算；多帶 2 包備用。比賽日不試新東西。</p>
+            <p class="text-sm font-bold text-ink-muted mt-4">＊ 能量膠數量以每包約 22g 碳水估算，實際依你用的品牌換算；多帶 2 包備用。比賽日不試新東西。</p>
         </div>
 
         <!-- 裝備整理區 -->
-        <div id="gear-section" class="bg-white rounded-[2.25rem] border-[3px] border-ink shadow-[0_8px_0_#181818] p-6 sm:p-8">
+        <div id="gear-section" role="tabpanel" class="hidden bg-white rounded-[2.25rem] border-[3px] border-ink shadow-[0_8px_0_#181818] p-6 sm:p-8">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b-2 border-cream">
                 <div>
-                    <span class="inline-block bg-ink text-white text-[11px] font-black px-3 py-1 rounded-full mb-2">🎒 GEAR CHECK</span>
+                    <span class="inline-block bg-ink text-white text-sm font-black px-3 py-1 rounded-full mb-2">🎒 GEAR CHECK</span>
                     <h3 class="font-display font-bold text-2xl sm:text-3xl">裝備整理區</h3>
-                    <p class="text-xs font-bold text-ink-muted mt-0.5">依「放在哪一袋」分組，勾選狀態自動儲存，出發台東前逐袋確認。</p>
+                    <p class="text-sm font-bold text-ink-muted mt-0.5">依「放在哪一袋」分組，勾選狀態自動儲存，出發台東前逐袋確認。</p>
                 </div>
                 <div class="flex items-center gap-3">
-                    <span id="gear-count" class="bg-berry text-white text-xs font-black px-3 py-1 rounded-full">0 / 0</span>
-                    <button onclick="resetChecklist()" class="text-xs font-bold text-ink-muted hover:text-ink underline">全部清除</button>
+                    <span id="gear-count" class="bg-berry text-white text-sm font-black px-3 py-1 rounded-full">0 / 0</span>
+                    <button onclick="resetChecklist()" class="text-sm font-bold text-ink-muted hover:text-ink underline">全部清除</button>
                 </div>
             </div>
-            <div id="gear-checklist" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm font-bold">
+            <div id="gear-checklist" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm font-bold">
                 <!-- JS 動態生成 -->
+            </div>
+        </div>
+
+        <!-- 貼圖區 -->
+        <div id="sticker-section" role="tabpanel" class="hidden bg-white rounded-[2.25rem] border-[3px] border-ink shadow-[0_8px_0_#181818] p-6 sm:p-8">
+            <div class="mb-5 pb-4 border-b-2 border-cream">
+                <span class="inline-block bg-coral text-white text-sm font-black px-3 py-1 rounded-full mb-2">😄 STICKERS</span>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl">莎拉貼圖區</h3>
+                <p class="text-sm font-bold text-ink-muted mt-0.5">8 款動態貼圖，練累了來這裡領一張。</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <figure class="spring-hover bg-cream rounded-2xl border-2 border-ink p-3 text-center">
+                    <img src="images/sticker_sara_01.png" alt="莎拉動態貼圖：開心歡呼！" loading="lazy" width="320" height="270" class="w-full h-auto">
+                    <figcaption class="mt-2 text-sm font-black">開心歡呼！</figcaption>
+                </figure>
+                <figure class="spring-hover bg-cream rounded-2xl border-2 border-ink p-3 text-center">
+                    <img src="images/sticker_sara_02.png" alt="莎拉動態貼圖：讚啦！" loading="lazy" width="320" height="270" class="w-full h-auto">
+                    <figcaption class="mt-2 text-sm font-black">讚啦！</figcaption>
+                </figure>
+                <figure class="spring-hover bg-cream rounded-2xl border-2 border-ink p-3 text-center">
+                    <img src="images/sticker_sara_03.png" alt="莎拉動態貼圖：哈哈哈！" loading="lazy" width="320" height="270" class="w-full h-auto">
+                    <figcaption class="mt-2 text-sm font-black">哈哈哈！</figcaption>
+                </figure>
+                <figure class="spring-hover bg-cream rounded-2xl border-2 border-ink p-3 text-center">
+                    <img src="images/sticker_sara_04.png" alt="莎拉動態貼圖：哇～" loading="lazy" width="320" height="270" class="w-full h-auto">
+                    <figcaption class="mt-2 text-sm font-black">哇～</figcaption>
+                </figure>
+                <figure class="spring-hover bg-cream rounded-2xl border-2 border-ink p-3 text-center">
+                    <img src="images/sticker_sara_05.png" alt="莎拉動態貼圖：愛心滿滿" loading="lazy" width="320" height="270" class="w-full h-auto">
+                    <figcaption class="mt-2 text-sm font-black">愛心滿滿</figcaption>
+                </figure>
+                <figure class="spring-hover bg-cream rounded-2xl border-2 border-ink p-3 text-center">
+                    <img src="images/sticker_sara_06.png" alt="莎拉動態貼圖：驚喜！" loading="lazy" width="320" height="270" class="w-full h-auto">
+                    <figcaption class="mt-2 text-sm font-black">驚喜！</figcaption>
+                </figure>
+                <figure class="spring-hover bg-cream rounded-2xl border-2 border-ink p-3 text-center">
+                    <img src="images/sticker_sara_07.png" alt="莎拉動態貼圖：展現力量！" loading="lazy" width="320" height="270" class="w-full h-auto">
+                    <figcaption class="mt-2 text-sm font-black">展現力量！</figcaption>
+                </figure>
+                <figure class="spring-hover bg-cream rounded-2xl border-2 border-ink p-3 text-center">
+                    <img src="images/sticker_sara_08.png" alt="莎拉動態貼圖：登山旅行加油！" loading="lazy" width="320" height="270" class="w-full h-auto">
+                    <figcaption class="mt-2 text-sm font-black">登山旅行加油！</figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -903,19 +1007,27 @@
                     <div class="font-display font-bold text-5xl sm:text-7xl xl:text-8xl tracking-tight leading-none uppercase drop-shadow-[0_4px_0_rgba(24,24,24,0.25)]">
                         start now
                     </div>
-                    <p class="text-xs sm:text-sm font-bold text-white/95 mt-2 max-w-xl">
+                    <p class="text-sm font-bold text-white/95 mt-2 max-w-xl">
                         「陪騎 162K 的最佳戰友莎拉，2027 普悠瑪 226 一起帥氣破 12:30！」— 從不厭亭與北海岸出發，每一滴汗水都是台東終點線的底氣 ✨
                     </p>
                 </div>
 
                 <a href="#schedule-section" class="spring-hover self-start lg:self-end inline-flex items-center bg-white text-ink rounded-full p-1.5 pl-6 border-[2.5px] border-ink shadow-[0_6px_0_#181818] shrink-0">
                     <span class="font-display font-bold text-base sm:text-lg mr-3">回到今日課表</span>
-                    <span class="bg-berry text-white text-xs font-black px-4 py-2 rounded-full">226 GO</span>
+                    <span class="bg-berry text-white text-sm font-black px-4 py-2 rounded-full">226 GO</span>
                 </a>
             </div>
 
         </div>
     </footer>
+
+    <!-- 右下角小浮水印：莎拉動態貼圖，點一下跳到貼圖區 -->
+    <a href="#checklist-section" onclick="if (fuelGearOpen !== 'sticker') openFuelGear('sticker');" aria-label="看莎拉貼圖區" class="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 block w-[83px] sm:w-[104px] opacity-90 hover:opacity-100 hover:scale-110 transition">
+        <img src="images/sticker_photo1_01.png" alt="莎拉比讚的動態貼圖" width="320" height="270" class="w-full h-auto drop-shadow-md">
+    </a>
+
+    <!-- 列印專用：完整 15 週課表（螢幕上不顯示，列印時由 JS 填入） -->
+    <div id="print-area"></div>
 
     <script>
         // ==========================================
@@ -998,7 +1110,7 @@
             const diffPill = document.getElementById('pacing-diff-pill');
 
             if (diffMin <= 0) {
-                badgePill.className = 'bg-coral text-white text-xs font-black px-3 py-1 rounded-full';
+                badgePill.className = 'bg-coral text-white text-sm font-black px-3 py-1 rounded-full';
                 if (diffMin === 0) {
                     badgePill.textContent = '🎯 完美壓線';
                     statusBox.textContent = '✨ 剛好壓線 Sub 12:30！各單項體力分配非常均衡，安全完賽機率極高。';
@@ -1010,7 +1122,7 @@
                     diffPill.textContent = `快了 ${Math.floor(absM/60)}h ${absM%60}m`;
                 }
             } else {
-                badgePill.className = 'bg-ink text-white text-xs font-black px-3 py-1 rounded-full';
+                badgePill.className = 'bg-ink text-white text-sm font-black px-3 py-1 rounded-full';
                 badgePill.textContent = '⚠️ 略超目標';
                 statusBox.textContent = `💪 目前超出目標 ${diffMin} 分鐘，試著從強項「自行車」或轉換區省下時間吧！`;
                 diffPill.textContent = `超出 +${Math.floor(diffMin/60)}h ${diffMin%60}m`;
@@ -1365,7 +1477,7 @@
                 const past = t > weekSpan(w)[1];
                 const look = active ? 'bg-coral text-white shadow-[0_3px_0_#181818]'
                     : (past ? 'bg-cream-warm text-ink/40' : 'bg-white text-ink shadow-[0_3px_0_#181818]');
-                return `<button type="button" data-wi="${i}" onclick="selectWeek(${i})" class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-black border-2 border-ink ${look}">W${w.week} <span class="font-bold opacity-80">${w.dates.split(' ')[0]}起</span></button>`;
+                return `<button type="button" data-wi="${i}" onclick="selectWeek(${i})" class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-sm font-black border-2 border-ink ${look}">W${w.week} <span class="font-bold opacity-80">${w.dates.split(' ')[0]}起</span></button>`;
             }).join('');
             const act = row.querySelector(`[data-wi="${weekViewIndex}"]`);
             if (act && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, act.offsetLeft - row.offsetLeft - 80);
@@ -1389,26 +1501,27 @@
                 const wd = d.day.replace(/\s*\d{2}\/\d{2}/g, '').replace(/\s+/g, ' ').trim();
                 const weekend = /^週[六日]/.test(wd);
                 const rest = /休息/.test(d.text) && !/游泳|跑|騎|🚴|🏊|🏃/.test(d.text);
+                const isDone = !!completedWorkouts[key];
                 return `
-                <label class="flex lg:flex-col gap-3 lg:gap-2 p-3.5 border-b-2 lg:border-b-0 lg:border-r-2 last:border-0 border-cream-warm cursor-pointer select-none ${today ? 'bg-coral/10 ring-[3px] ring-inset ring-coral' : (rest ? 'bg-cream/60' : '')}">
+                <div class="flex lg:flex-col gap-3 lg:gap-2 p-3.5 border-b-2 lg:border-b-0 lg:border-r-2 last:border-0 border-cream-warm ${today ? 'bg-coral/10 ring-[3px] ring-inset ring-coral' : (rest ? 'bg-cream/60' : '')}">
                     <div class="w-16 lg:w-auto shrink-0">
-                        <div class="text-[11px] font-black ${weekend ? 'text-berry' : (today ? 'text-coral' : 'text-ink-muted')}">${wd}</div>
+                        <div class="text-sm font-black ${weekend ? 'text-berry' : (today ? 'text-coral' : 'text-ink-muted')}">${wd}</div>
                         <div class="font-display font-bold text-lg leading-none ${weekend ? 'text-berry' : 'text-ink'} tabular-nums">${dates}</div>
-                        ${today ? '<div class="inline-block mt-1 bg-coral text-white text-[10px] font-black px-2 py-0.5 rounded-full">今天</div>' : ''}
+                        ${today ? '<div class="inline-block mt-1 bg-coral text-white text-sm font-black px-2 py-0.5 rounded-full">今天</div>' : ''}
                     </div>
-                    <div class="flex-1 min-w-0 flex lg:flex-col items-start gap-2">
-                        <input type="checkbox" ${checked} onchange="toggleWorkout('${key}')" class="check-strike mt-0.5 w-5 h-5 lg:w-4 lg:h-4 rounded border-2 border-ink accent-coral cursor-pointer shrink-0">
-                        <span class="text-xs sm:text-[13px] lg:text-xs font-bold leading-snug text-ink">${d.text}</span>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-1 mb-1.5">${typeChips(d.text)}${isDone ? '<span class="text-sm font-black text-ink-muted">✓ 已完成</span>' : ''}</div>
+                        <span class="text-sm font-normal leading-snug text-ink ${isDone ? 'line-through opacity-55' : ''}">${d.text}</span>
                     </div>
-                </label>`;
+                </div>`;
             }).join('');
 
             box.innerHTML = `
                 <div class="bg-ink text-white px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
                     <button type="button" onclick="selectWeek(${i - 1})" ${i === 0 ? 'disabled' : ''} aria-label="上一週" class="w-9 h-9 shrink-0 rounded-full border-2 border-white/70 font-black disabled:opacity-25">‹</button>
                     <div class="text-center min-w-0">
-                        <div class="font-display font-bold text-sm sm:text-lg">${isThisWeek ? '<span class="bg-coral text-white text-[11px] px-2 py-0.5 rounded-full mr-1.5 align-middle">本週</span>' : ''}WEEK ${w.week}｜${w.dates}</div>
-                        <div class="text-[11px] sm:text-xs font-bold text-white/75 truncate">${w.focus} • 週量 ${w.hours} • 已完成 ${doneCount}/${w.days.length}</div>
+                        <div class="font-display font-bold text-sm sm:text-lg">${isThisWeek ? '<span class="bg-coral text-white text-sm px-2 py-0.5 rounded-full mr-1.5 align-middle">本週</span>' : ''}WEEK ${w.week}｜${w.dates}</div>
+                        <div class="text-sm font-bold text-white/75 truncate">${w.focus} • 週量 ${w.hours} • 已完成 ${doneCount}/${w.days.length}</div>
                     </div>
                     <button type="button" onclick="selectWeek(${i + 1})" ${i === total - 1 ? 'disabled' : ''} aria-label="下一週" class="w-9 h-9 shrink-0 rounded-full border-2 border-white/70 font-black disabled:opacity-25">›</button>
                 </div>
@@ -1421,25 +1534,131 @@
                 const btn = document.getElementById(`tab-phase-${i}`);
                 if (i === phase) {
                     btn.className = 'phase-btn spring-hover shrink-0 px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-coral text-white shadow-[0_4px_0_#181818]';
-                    btn.querySelector('div:nth-child(2)').className = 'text-[11px] font-bold opacity-90';
+                    btn.querySelector('div:nth-child(2)').className = 'text-sm font-bold opacity-90';
                 } else {
                     btn.className = 'phase-btn spring-hover shrink-0 px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-white text-ink shadow-[0_4px_0_#181818]';
-                    btn.querySelector('div:nth-child(2)').className = 'text-[11px] font-bold text-ink-muted';
+                    btn.querySelector('div:nth-child(2)').className = 'text-sm font-bold text-ink-muted';
                 }
             }
 
             const meta = phaseMeta[phase];
             document.getElementById('phase-banner').innerHTML = `
                 <div>
-                    <span class="inline-block bg-berry text-white text-[10px] font-black px-2.5 py-0.5 rounded-full mb-1">${meta.tag}</span>
+                    <span class="inline-block bg-berry text-white text-sm font-black px-2.5 py-0.5 rounded-full mb-1">${meta.tag}</span>
                     <h3 class="font-display font-bold text-lg sm:text-xl text-ink">${meta.title}</h3>
-                    <p class="text-xs sm:text-sm font-medium text-ink-muted mt-1 leading-relaxed">${meta.desc}</p>
+                    <p class="text-sm font-medium text-ink-muted mt-1 leading-relaxed">${meta.desc}</p>
                 </div>
             `;
 
             renderWeeksGrid();
             renderWeekView();
             renderWeekProgress();
+        }
+
+        // 訓練項目：顏色各自不同，行事曆、完整課表、列印都用同一套
+        const TYPE_META = {
+            swim:     { label: '游泳', color: '#1E88E5' },
+            bike:     { label: '單車', color: '#E08A00' },
+            run:      { label: '路跑', color: '#1FA463' },
+            strength: { label: '重訓', color: '#7C4DFF' },
+            brick:    { label: '磚式', color: '#E6004C' },
+            race:     { label: '比賽', color: '#181818' },
+            rest:     { label: '休息', color: '#9A968F' }
+        };
+
+        // 從每日文字判斷練什麼（先看表情符號，沒有再看關鍵字）
+        function dayTypes(text) {
+            if (/🏆|鳴槍起跑/.test(text)) return ['race'];
+            if (/^(完全)?休息/.test(text.trim())) return ['rest'];
+            const t = [];
+            if (text.includes('🧱')) t.push('brick');
+            if (text.includes('🏊')) t.push('swim');
+            if (text.includes('🚴')) t.push('bike');
+            if (text.includes('🏃')) t.push('run');
+            if (text.includes('💪')) t.push('strength');
+            if (t.length === 0) {
+                if (/游/.test(text)) t.push('swim');
+                if (/騎|單車/.test(text)) t.push('bike');
+                if (/跑/.test(text)) t.push('run');
+                if (/肌力|重訓/.test(text)) t.push('strength');
+            }
+            return t.length ? t : ['rest'];
+        }
+
+        function typeChip(k) {
+            const m = TYPE_META[k];
+            return `<span class="type-chip" style="background:${m.color}">${m.label}</span>`;
+        }
+
+        function typeChips(text) { return dayTypes(text).map(typeChip).join(' '); }
+
+        function renderTypeLegend() {
+            const box = document.getElementById('type-legend');
+            if (box) box.innerHTML = '<span class="text-sm font-black text-ink-muted mr-1">項目</span>' + Object.keys(TYPE_META).map(typeChip).join('');
+        }
+
+        // 列印 / 存成 PDF：把 15 週全部排進列印區（不受收合與階段篩選影響）
+        function buildPrintArea() {
+            const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+            const done = trainingWeeks.reduce((n, w) => n + w.days.filter((_, i) => completedWorkouts[`w${w.week}_d${i}`]).length, 0);
+            const total = trainingWeeks.reduce((n, w) => n + w.days.length, 0);
+            let html = `
+                <div class="pr-head">
+                    <div>
+                        <h1>SARAH LIN｜2027 普悠瑪 226 十五週課表</h1>
+                        <p>比賽日 2027/03/27 06:00・目標 Sub 12:30（游 1:30／騎 6:10／跑 4:39）</p>
+                    </div>
+                    <p>完成度 ${done}/${total}・列印日 ${new Date().toLocaleDateString('zh-TW')}</p>
+                </div>
+                <div class="pr-legend">${Object.keys(TYPE_META).map(typeChip).join('')}</div>`;
+            [1, 2, 3, 4].forEach(p => {
+                html += `<div class="pr-phase">${esc(phaseMeta[p].title)}</div><div class="pr-grid">`;
+                trainingWeeks.filter(w => w.phase === p).forEach(w => {
+                    html += `<div class="pr-week"><div class="pr-week-h"><span>WEEK ${w.week}｜${esc(w.focus)}</span><span>${w.dates}・${w.hours}</span></div>`;
+                    w.days.forEach((d, i) => {
+                        const ok = completedWorkouts[`w${w.week}_d${i}`];
+                        html += `<div class="pr-row"><div class="pr-box">${ok ? '✓' : ''}</div><div class="pr-day">${esc(d.day)}</div><div>${typeChips(d.text)} ${esc(d.text)}</div></div>`;
+                    });
+                    html += '</div>';
+                });
+                html += '</div>';
+            });
+            document.getElementById('print-area').innerHTML = html;
+        }
+
+        function printSchedule() {
+            buildPrintArea();
+            window.print();
+        }
+        window.addEventListener('beforeprint', buildPrintArea);
+
+        // 15 週完整課表：收合／展開
+        function toggleFullSchedule(force) {
+            const box = document.getElementById('full-schedule');
+            const btn = document.getElementById('full-schedule-btn');
+            const open = typeof force === 'boolean' ? force : box.classList.contains('hidden');
+            box.classList.toggle('hidden', !open);
+            document.getElementById('full-schedule-hint').classList.toggle('hidden', open);
+            btn.textContent = open ? '收合課表 ▴' : '展開課表 ▾';
+            btn.setAttribute('aria-expanded', String(open));
+        }
+
+        // 補給／裝備／貼圖分頁：which = 'fuel' | 'gear' | 'sticker' | null（收合）；點已開啟的分頁會收合
+        let fuelGearOpen = null;
+        function openFuelGear(which) {
+            fuelGearOpen = (which && which === fuelGearOpen) ? null : which;
+            const ON = 'fg-tab spring-hover px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-berry text-white shadow-[0_4px_0_#181818]';
+            const OFF = 'fg-tab spring-hover px-5 py-3 rounded-2xl border-[2.5px] border-ink text-left bg-white text-ink shadow-[0_4px_0_#181818]';
+            ['fuel', 'gear', 'sticker'].forEach(k => {
+                const on = fuelGearOpen === k;
+                document.getElementById(`${k}-section`).classList.toggle('hidden', !on);
+                const tab = document.getElementById(`fg-tab-${k}`);
+                tab.className = on ? ON : OFF;
+                tab.setAttribute('aria-selected', String(on));
+                tab.querySelector('.fg-tab-sub').className = 'fg-tab-sub text-sm font-bold ' + (on ? 'opacity-90' : 'text-ink-muted');
+            });
+            document.getElementById('fg-close').classList.toggle('hidden', !fuelGearOpen);
+            document.getElementById('fg-hint').classList.toggle('hidden', !!fuelGearOpen);
         }
 
         function renderWeeksGrid() {
@@ -1457,15 +1676,15 @@
                         <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b-2 border-cream">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 ${w.shape} ${isAllDone ? 'bg-berry' : 'bg-coral'} text-white border-2 border-ink flex flex-col items-center justify-center shrink-0 font-display font-bold leading-none shadow-[0_3px_0_#181818]">
-                                    <span class="text-[9px] uppercase">WEEK</span>
+                                    <span class="text-[10px] uppercase">WEEK</span>
                                     <span class="text-lg">${w.week}</span>
                                 </div>
                                 <div>
                                     <h4 class="font-display font-bold text-base sm:text-lg text-ink leading-snug">${w.focus}</h4>
-                                    <div class="text-xs font-bold text-ink-muted">${w.dates} • 週量 ${w.hours}</div>
+                                    <div class="text-sm font-bold text-ink-muted">${w.dates} • 週量 ${w.hours}</div>
                                 </div>
                             </div>
-                            <span class="shrink-0 px-3 py-1 rounded-full text-xs font-black border-2 border-ink ${isAllDone ? 'bg-coral text-white' : 'bg-cream text-ink'}">
+                            <span class="shrink-0 px-3 py-1 rounded-full text-sm font-black border-2 border-ink ${isAllDone ? 'bg-coral text-white' : 'bg-cream text-ink'}">
                                 ${doneCount}/${w.days.length}
                             </span>
                         </div>
@@ -1478,8 +1697,9 @@
                                 return `
                                 <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-cream/80 cursor-pointer transition select-none">
                                     <input type="checkbox" ${checked} onchange="toggleWorkout('${key}')" class="check-strike mt-0.5 w-4 h-4 rounded border-2 border-ink accent-coral cursor-pointer shrink-0">
-                                    <span class="text-xs sm:text-[13px] font-bold leading-snug text-ink">
-                                        <span class="inline-block bg-cream border border-ink/30 text-coral font-black px-1.5 py-0.2 rounded text-[11px] mr-1">${d.day}</span>
+                                    <span class="text-sm font-normal leading-snug text-ink">
+                                        <span class="font-black text-ink mr-1">${d.day}</span>
+                                        ${typeChips(d.text)}
                                         ${d.text}
                                     </span>
                                 </label>
@@ -1526,14 +1746,14 @@
                 const full = pct === 100;
                 return `
                 <button type="button" onclick="selectWeek(${i})" title="W${w.week}｜${w.dates}｜${done}/${w.days.length}" class="text-left rounded-xl border-2 border-ink px-2 py-1.5 transition ${full ? 'bg-berry text-white' : (viewing ? 'bg-cream-warm' : 'bg-cream/60 hover:bg-cream')} ${viewing ? 'ring-2 ring-coral ring-offset-1' : ''}">
-                    <div class="flex items-center justify-between text-[10px] font-black ${full ? 'text-white/90' : 'text-ink-muted'}">
+                    <div class="flex items-center justify-between text-sm font-black ${full ? 'text-white/90' : 'text-ink-muted'}">
                         <span>W${w.week}</span>${i === nowIdx ? '<span class="w-1.5 h-1.5 rounded-full ' + (full ? 'bg-white' : 'bg-coral') + '"></span>' : ''}
                     </div>
                     <div class="font-display font-bold text-base leading-tight tabular-nums ${full ? '' : (pct > 0 ? 'text-berry' : 'text-ink/40')}">${pct}%</div>
                     <div class="h-1.5 mt-1 rounded-full overflow-hidden ${full ? 'bg-white/30' : 'bg-white border border-ink/20'}">
                         <div class="h-full ${full ? 'bg-white' : 'bg-berry'}" style="width:${pct}%"></div>
                     </div>
-                    <div class="text-[10px] font-bold mt-1 tabular-nums ${full ? 'text-white/90' : 'text-ink-muted'}">${done}/${w.days.length}</div>
+                    <div class="text-sm font-bold mt-1 tabular-nums ${full ? 'text-white/90' : 'text-ink-muted'}">${done}/${w.days.length}</div>
                 </button>`;
             }).join('');
         }
@@ -1550,7 +1770,7 @@
                 <div class="rounded-2xl border-2 border-ink overflow-hidden ${all ? 'bg-cream-warm/50' : 'bg-cream/50'}">
                     <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 ${all ? 'bg-berry text-white' : 'bg-ink text-white'}">
                         <span class="font-display font-bold text-sm">${g.icon} ${g.title}</span>
-                        <span class="text-[11px] font-black tabular-nums">${done}/${g.items.length}</span>
+                        <span class="text-sm font-black tabular-nums">${done}/${g.items.length}</span>
                     </div>
                     <div class="p-2 space-y-1">
                         ${g.items.map((item, i) => {
@@ -1566,6 +1786,7 @@
             }).join('');
 
             document.getElementById('gear-count').textContent = `${Object.keys(completedGear).length} / ${gearTotal}`;
+            document.getElementById('gear-count-tab').textContent = `${Object.keys(completedGear).length}/${gearTotal}`;
         }
 
         function toggleGear(key) {
@@ -1591,6 +1812,7 @@
             updateCountdown();
             setInterval(updateCountdown, 1000);
             updatePacing();
+            renderTypeLegend();
             goThisWeek();
             updateOverallProgress();
             renderChecklist();
