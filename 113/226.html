@@ -234,9 +234,13 @@
          SECTION 1: HERO 區塊 (參考圖一紅底大圓角 + 參考圖二雜誌海報分割與交叉緞帶)
          ========================================================= -->
     <header class="bg-coral text-white pt-4 pb-20 sm:pb-24 relative overflow-hidden rounded-b-[2.5rem] sm:rounded-b-[3.5rem] shadow-xl">
+        <!-- 首屏底圖：單車段相片，上面疊珊瑚紅讓白字看得清楚 -->
+        <img src="images/web-sara-bike-photo.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-[32%_center]">
+        <div class="absolute inset-0 bg-gradient-to-r from-coral/90 via-coral/70 to-coral/50"></div>
+
         
         <!-- 頂部極簡膠囊導覽列 (參考圖一頂部小標) -->
-        <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between mb-6 sm:mb-10">
+        <nav class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between mb-6 sm:mb-10">
             <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center font-display font-bold text-sm">226</span>
                 <div class="hidden sm:flex items-center gap-5 text-sm font-bold tracking-wider uppercase opacity-90">
@@ -262,10 +266,6 @@
             
             <!-- 左側：參考圖一超大圓潤粗體標題 + 膠囊互動 + 拼圖徽章 -->
             <div class="lg:col-span-6 space-y-5">
-                <div class="inline-flex items-center gap-2 bg-ink text-white text-sm font-bold px-3.5 py-1.5 rounded-full">
-                    <span>✳ TAITUNG PUYUMA TRIATHLON</span>
-                </div>
-
                 <h1 class="font-display font-bold text-5xl sm:text-6xl xl:text-[4.25rem] leading-[0.98] tracking-tight drop-shadow-[0_3px_0_rgba(24,24,24,0.25)]">
                     sarah 226<br>
                     普悠瑪超馬
@@ -415,18 +415,21 @@
     <!-- =========================================================
          SECTION 2: 奶白底區塊 - 三項目標與普悠瑪賽道攻略 (參考圖一右上 WHO IS OUR COURSE FOR? 三欄凸出拼圖卡片)
          ========================================================= -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+    <section id="breakdown-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
             <div>
                 <div class="text-sm font-black uppercase tracking-widest text-coral mb-1">RACE BREAKDOWN & STRATEGY</div>
                 <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight">
                     who is conquering<br class="sm:hidden"> puyuma 226?
                 </h2>
             </div>
-            <p class="text-sm font-bold text-ink-muted max-w-sm">
-                以 2026 CT 226 成績 13:04:56 為基準拆解的時間分配（含 T1 7分 + T2 4分 = 11分鐘轉換區）
-            </p>
+            <button type="button" id="breakdown-btn" onclick="toggleBreakdown()" aria-expanded="false" aria-controls="breakdown-body" class="spring-hover self-start sm:self-auto shrink-0 bg-white text-ink border-2 border-ink rounded-full px-4 py-2 text-sm font-black shadow-[0_4px_0_#181818]">展開三項拆解 ▾</button>
         </div>
+
+        <p id="breakdown-hint" class="text-sm font-bold text-ink-muted">已收合。游泳、單車、路跑三項的目標時間與賽道重點，按「展開三項拆解」查看。</p>
+
+        <div id="breakdown-body" class="hidden">
+        <p class="text-sm font-bold text-ink-muted max-w-xl mb-10">以 2026 CT 226 成績 13:04:56 為基準拆解的時間分配（含 T1 7分 + T2 4分 = 11分鐘轉換區）</p>
 
         <!-- 三欄凸出拼圖圓角卡片 (參考圖一右上三張紅底卡片 + 頂部凸出異形圖框) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6">
@@ -483,6 +486,7 @@
             </div>
 
         </div>
+        </div>
     </section>
 
     <!-- =========================================================
@@ -491,33 +495,18 @@
     <section id="pacing-section" class="bg-coral text-white py-14 sm:py-20 rounded-[2.5rem] sm:rounded-[3.5rem] border-y-[3px] border-ink shadow-xl">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <div>
-                    <div class="text-sm font-black uppercase tracking-widest text-white/80 mb-1">INTERACTIVE PACING SIMULATOR</div>
-                    <h2 class="font-display font-bold text-3xl sm:text-5xl">sub 12:30 pacing</h2>
-                </div>
-                <button onclick="resetPacing()" class="spring-hover self-start sm:self-auto bg-white text-ink border-2 border-ink rounded-full px-4 py-2 text-sm font-black shadow-[0_4px_0_#181818]">
-                    ↺ 恢復預設 12:30 黃金配速
-                </button>
+            <div class="mb-10">
+                <div class="text-sm font-black uppercase tracking-widest text-white/80 mb-1">BASELINE VS GOAL</div>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl">sub 12:30 plan</h2>
             </div>
 
-            <!-- 單車段橫幅相片 -->
-            <figure class="relative rounded-[2.25rem] overflow-hidden border-[3px] border-ink shadow-[0_8px_0_#181818] mb-8">
-                <img src="images/web-sara-bike-photo.jpg" alt="Sarah 在 IRONMAN 澎湖單車段壓車過彎" loading="lazy" class="w-full aspect-[4/3] sm:aspect-[16/9] object-cover object-[35%_60%]">
-                <figcaption class="absolute left-4 bottom-4 sm:left-6 sm:bottom-5 flex flex-wrap items-center gap-2">
-                    <span class="bg-white text-ink border-2 border-ink rounded-full px-3.5 py-1 text-sm font-black shadow-[0_3px_0_#181818]">🚴‍♀️ 180K 是莎拉的主場</span>
-                    <span class="bg-ink text-white rounded-full px-3 py-1 text-sm font-bold">2026.04.12 IRONMAN 澎湖</span>
-                </figcaption>
-            </figure>
-
             <!-- 2026 CT 實際成績 vs 2027 目標 -->
-            <div class="bg-white text-ink rounded-[2.25rem] p-6 sm:p-8 border-[3px] border-ink shadow-[0_8px_0_#181818] mb-8">
+            <div class="bg-white text-ink rounded-[2.25rem] p-6 sm:p-8 border-[3px] border-ink shadow-[0_8px_0_#181818]">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
                     <div>
                         <span class="inline-block bg-ink text-white text-sm font-black px-3 py-1 rounded-full mb-2">BASELINE • 2026 CT 226</span>
                         <h3 class="font-display font-bold text-2xl sm:text-3xl leading-tight">13:04:56 → <span class="text-berry">12:30:00</span>，要省 34 分 56 秒</h3>
                     </div>
-                    <button onclick="loadCT()" class="spring-hover self-start sm:self-auto bg-cream text-ink border-2 border-ink rounded-full px-4 py-2 text-sm font-black shadow-[0_4px_0_#181818]">把 CT 成績代入模擬器 ↓</button>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-3 lg:order-2 bg-cream rounded-2xl border-[3px] border-ink shadow-[0_5px_0_#181818] p-4">
@@ -608,119 +597,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- 雙欄大圓角卡片 (參考圖一 tuition fees 版型：左實心白卡 + 右紅底白線描邊卡) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                
-                <!-- 左欄：純白實心大圓角卡片 (即時總成績與均速總覽) -->
-                <div class="lg:col-span-5 bg-white text-ink rounded-[2.25rem] p-6 sm:p-8 border-[3px] border-ink shadow-[0_8px_0_#181818] flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-black uppercase tracking-wider text-ink-muted">ESTIMATED FINISH TIME</span>
-                            <span id="pacing-badge-pill" class="bg-coral text-white text-sm font-black px-3 py-1 rounded-full">
-                                🎯 完美達標
-                            </span>
-                        </div>
-
-                        <!-- 超大完賽總時間顯示 -->
-                        <div id="total-time-display" class="font-display font-bold text-5xl sm:text-6xl text-berry tracking-tight my-3 tabular-nums">
-                            12:30:00
-                        </div>
-
-                        <div id="pacing-status-box" class="p-3.5 rounded-2xl bg-cream border-2 border-ink text-sm font-bold leading-relaxed">
-                            ✨ 剛好壓線 Sub 12:30！各單項體力分配非常均衡，安全完賽機率極高。
-                        </div>
-
-                        <!-- 三項即時均速摘要列表 -->
-                        <div class="mt-6 space-y-3 border-t-2 border-cream-warm pt-5">
-                            <div class="flex items-center justify-between text-sm">
-                                <span class="font-bold text-ink-muted">🏊‍♀️ 游泳均速 (3.8K)</span>
-                                <span id="summary-swim-pace" class="font-black text-ink">2:14 / 100m</span>
-                            </div>
-                            <div class="flex items-center justify-between text-sm">
-                                <span class="font-bold text-ink-muted">🚴‍♀️ 單車均速 (180K)</span>
-                                <span id="summary-bike-pace" class="font-black text-coral">28.8 km/h</span>
-                            </div>
-                            <div class="flex items-center justify-between text-sm">
-                                <span class="font-bold text-ink-muted">🏃‍♀️ 路跑均速 (42.2K)</span>
-                                <span id="summary-run-pace" class="font-black text-berry">6:38 / km</span>
-                            </div>
-                            <div class="flex items-center justify-between text-sm">
-                                <span class="font-bold text-ink-muted">🔄 轉換區總計 (T1+T2)</span>
-                                <span id="summary-trans-time" class="font-black text-ink">10 分鐘</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t-2 border-cream-warm flex items-center justify-between">
-                        <span class="text-sm font-black text-ink-muted">與 12:30 目標差距</span>
-                        <span id="pacing-diff-pill" class="bg-ink text-white text-sm font-black px-3.5 py-1.5 rounded-full tabular-nums">
-                            00:00
-                        </span>
-                    </div>
-                </div>
-
-                <!-- 右欄：紅底白線描邊大圓角卡片 + 對話框小徽章 (五項可拖動滑桿) -->
-                <div class="lg:col-span-7 relative bg-coral-dark/50 rounded-[2.25rem] p-6 sm:p-8 border-[3px] border-white flex flex-col justify-between">
-                    
-                    <!-- 參考圖一右上角對話框小徽章 -->
-                    <div class="absolute -top-4 right-8 bg-white text-ink border-2 border-ink rounded-full px-4 py-1 text-sm font-black shadow-[0_3px_0_#181818]">
-                        •••• 拖動滑桿微調配速
-                    </div>
-
-                    <div class="space-y-5 mt-1">
-                        <!-- 1. 游泳滑桿 -->
-                        <div>
-                            <div class="flex justify-between items-center text-sm font-black mb-1.5">
-                                <span>🏊‍♀️ 游泳 3.8 km</span>
-                                <span id="swim-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">01:25:00</span>
-                            </div>
-                            <input type="range" id="swim-slider" class="pop-slider" min="65" max="115" value="90" step="1" oninput="updatePacing()">
-                        </div>
-
-                        <!-- 2. T1 & T2 滑桿並排 -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <div class="flex justify-between items-center text-sm font-black mb-1.5">
-                                    <span>🔄 T1 轉換 (游→騎)</span>
-                                    <span id="t1-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">00:06:00</span>
-                                </div>
-                                <input type="range" id="t1-slider" class="pop-slider" min="3" max="20" value="7" step="1" oninput="updatePacing()">
-                            </div>
-                            <div>
-                                <div class="flex justify-between items-center text-sm font-black mb-1.5">
-                                    <span>🔄 T2 轉換 (騎→跑)</span>
-                                    <span id="t2-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">00:04:00</span>
-                                </div>
-                                <input type="range" id="t2-slider" class="pop-slider" min="2" max="12" value="4" step="1" oninput="updatePacing()">
-                            </div>
-                        </div>
-
-                        <!-- 3. 自行車滑桿 -->
-                        <div>
-                            <div class="flex justify-between items-center text-sm font-black mb-1.5">
-                                <span>🚴‍♀️ 自行車 180 km（莎拉強項！）</span>
-                                <span id="bike-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">06:15:00</span>
-                            </div>
-                            <input type="range" id="bike-slider" class="pop-slider" min="330" max="430" value="370" step="1" oninput="updatePacing()">
-                        </div>
-
-                        <!-- 4. 路跑滑桿 -->
-                        <div>
-                            <div class="flex justify-between items-center text-sm font-black mb-1.5">
-                                <span>🏃‍♀️ 路跑全馬 42.2 km</span>
-                                <span id="run-time" class="bg-white text-ink px-2.5 py-0.5 rounded-full text-sm tabular-nums">04:40:00</span>
-                            </div>
-                            <input type="range" id="run-slider" class="pop-slider" min="230" max="340" value="279" step="1" oninput="updatePacing()">
-                        </div>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t border-white/30 flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-white/90">
-                        <span>💡 攻略提示：轉換區每省 1 分鐘，就等於全馬每公里可以慢 1.4 秒。若單車騎進 06:00，路跑就有 04:49 的空間！</span>
-                    </div>
-                </div>
-
-            </div>
         </div>
     </section>
 
@@ -749,6 +625,15 @@
             </div>
 
             <!-- W1–W15 週次按鈕（附起始日） -->
+            <!-- 接下來的賽事與活動：點了跳到該週 -->
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="text-sm font-black text-ink-muted mr-1">接下來的賽事</span>
+                <button type="button" onclick="selectWeek(2)" class="spring-hover bg-white text-ink border-2 border-ink rounded-full px-3.5 py-1.5 text-sm font-black shadow-[0_3px_0_#181818]">12/26 盲人環台 AED</button>
+                <button type="button" onclick="selectWeek(9)" class="spring-hover bg-white text-ink border-2 border-ink rounded-full px-3.5 py-1.5 text-sm font-black shadow-[0_3px_0_#181818]">02/14 HARCO</button>
+                <button type="button" onclick="selectWeek(13)" class="spring-hover bg-white text-ink border-2 border-ink rounded-full px-3.5 py-1.5 text-sm font-black shadow-[0_3px_0_#181818]">03/12 HYROX 台北</button>
+                <button type="button" onclick="selectWeek(14)" class="spring-hover bg-berry text-white border-2 border-ink rounded-full px-3.5 py-1.5 text-sm font-black shadow-[0_3px_0_#181818]">03/27 普悠瑪 226</button>
+            </div>
+
             <!-- 訓練項目圖例 -->
             <div id="type-legend" class="flex flex-wrap items-center gap-1.5 mb-3"></div>
 
@@ -1060,96 +945,6 @@
         }
 
         // ==========================================
-        // 2. Sub 12:30 互動式配速拆解器
-        // ==========================================
-        function formatMinToHMS(totalMin) {
-            const h = Math.floor(totalMin / 60);
-            const m = totalMin % 60;
-            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`;
-        }
-
-        function updatePacing() {
-            const swimMin = parseInt(document.getElementById('swim-slider').value);
-            const t1Min = parseInt(document.getElementById('t1-slider').value);
-            const bikeMin = parseInt(document.getElementById('bike-slider').value);
-            const t2Min = parseInt(document.getElementById('t2-slider').value);
-            const runMin = parseInt(document.getElementById('run-slider').value);
-
-            // 更新滑桿旁的時間膠囊
-            document.getElementById('swim-time').textContent = formatMinToHMS(swimMin);
-            document.getElementById('t1-time').textContent = formatMinToHMS(t1Min);
-            document.getElementById('bike-time').textContent = formatMinToHMS(bikeMin);
-            document.getElementById('t2-time').textContent = formatMinToHMS(t2Min);
-            document.getElementById('run-time').textContent = formatMinToHMS(runMin);
-
-            // 計算單項均速
-            const swimSecPer100m = (swimMin * 60) / 38;
-            const swimM = Math.floor(swimSecPer100m / 60);
-            const swimS = Math.round(swimSecPer100m % 60);
-            document.getElementById('summary-swim-pace').textContent = `${swimM}:${String(swimS).padStart(2, '0')} / 100m`;
-
-            const bikeSpeed = (180 / (bikeMin / 60)).toFixed(1);
-            document.getElementById('summary-bike-pace').textContent = `${bikeSpeed} km/h`;
-
-            const runSecPerKm = (runMin * 60) / 42.195;
-            const runM = Math.floor(runSecPerKm / 60);
-            const runS = Math.round(runSecPerKm % 60);
-            document.getElementById('summary-run-pace').textContent = `${runM}:${String(runS).padStart(2, '0')} / km`;
-
-            document.getElementById('summary-trans-time').textContent = `${t1Min + t2Min} 分鐘`;
-
-            // 總時間 (目標 12:30 = 750 分鐘)
-            const totalMin = swimMin + t1Min + bikeMin + t2Min + runMin;
-            const targetMin = 750;
-            const diffMin = totalMin - targetMin;
-
-            document.getElementById('total-time-display').textContent = formatMinToHMS(totalMin);
-
-            const badgePill = document.getElementById('pacing-badge-pill');
-            const statusBox = document.getElementById('pacing-status-box');
-            const diffPill = document.getElementById('pacing-diff-pill');
-
-            if (diffMin <= 0) {
-                badgePill.className = 'bg-coral text-white text-sm font-black px-3 py-1 rounded-full';
-                if (diffMin === 0) {
-                    badgePill.textContent = '🎯 完美壓線';
-                    statusBox.textContent = '✨ 剛好壓線 Sub 12:30！各單項體力分配非常均衡，安全完賽機率極高。';
-                    diffPill.textContent = '00:00';
-                } else {
-                    const absM = Math.abs(diffMin);
-                    badgePill.textContent = '🔥 超標達陣';
-                    statusBox.textContent = `🚀 太強了！比 12:30 還快了 ${absM} 分鐘，擁有充足的安全緩衝空間！`;
-                    diffPill.textContent = `快了 ${Math.floor(absM/60)}h ${absM%60}m`;
-                }
-            } else {
-                badgePill.className = 'bg-ink text-white text-sm font-black px-3 py-1 rounded-full';
-                badgePill.textContent = '⚠️ 略超目標';
-                statusBox.textContent = `💪 目前超出目標 ${diffMin} 分鐘，試著從強項「自行車」或轉換區省下時間吧！`;
-                diffPill.textContent = `超出 +${Math.floor(diffMin/60)}h ${diffMin%60}m`;
-            }
-        }
-
-        function resetPacing() {
-            document.getElementById('swim-slider').value = 90;
-            document.getElementById('t1-slider').value = 7;
-            document.getElementById('bike-slider').value = 370;
-            document.getElementById('t2-slider').value = 4;
-            document.getElementById('run-slider').value = 279;
-            updatePacing();
-        }
-
-        // 代入 2026 CT 226 實際成績（四捨五入到分鐘：游 1:38 / T1 17 / 騎 6:18 / T2 9 / 跑 4:41）
-        function loadCT() {
-            document.getElementById('swim-slider').value = 98;
-            document.getElementById('t1-slider').value = 17;
-            document.getElementById('bike-slider').value = 378;
-            document.getElementById('t2-slider').value = 9;
-            document.getElementById('run-slider').value = 281;
-            updatePacing();
-            document.getElementById('total-time-display').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        // ==========================================
         // 3. 15 週週期化訓練課表資料 (2026/12/09 – 2027/03/27)
         // ==========================================
         const phaseMeta = {
@@ -1209,7 +1004,7 @@
                     { day: "週三 12/23", text: "🏊‍♀️ 游泳 2,500m（500m x 4 趟，配速 2:25/100m，比 CT 的 2:35 快 10 秒）" },
                     { day: "週四 12/24", text: "🚴‍♀️ 訓練台 80 分鐘（練習趴休息把巡航 15 分鐘 x 3）" },
                     { day: "週五 12/25", text: "🏃‍♀️ 節奏跑 10K（含 4K 目標馬拉松配速 6:25/km）" },
-                    { day: "週六 12/26", text: "🚴‍♀️ 外騎 95K（北海岸平路巡航，模擬台 11 線逆風）" },
+                    { day: "週六 12/26", text: "📌 盲人環台 AED（活動日）｜原訂外騎 95K 取消；當天若有騎，里程算進本週長騎" },
                     { day: "週日 12/27", text: "🏃‍♀️ 長距離慢跑 LSD 17K ＋ 伸展 15 分鐘" },
                     { day: "週一 12/28", text: "休息日" },
                     { day: "週二 12/29", text: "🏊‍♀️ 游泳 2,200m ＋ 💪 下肢穩定度肌力 35 分鐘" }
@@ -1296,14 +1091,14 @@
             },
             // Phase 3
             {
-                week: 10, phase: 3, dates: "02/10 – 02/16", hours: "16.0 hrs", shape: "puzzle-shape-1",
-                focus: "巔峰期啟動：雙項長距離模擬",
+                week: 10, phase: 3, dates: "02/10 – 02/16", hours: "11.5 hrs", shape: "puzzle-shape-1",
+                focus: "HARCO 比賽週：長課讓路，大磚移到 W12",
                 days: [
                     { day: "週三 02/10", text: "🏊‍♀️ 游泳 3,500m（模擬完整比賽距離 90%，每 300m 定位）" },
                     { day: "週四 02/11", text: "🚴‍♀️ 訓練台 90 分鐘（226 比賽目標均速 29 km/h 定速巡航）" },
                     { day: "週五 02/12", text: "🏃‍♀️ 輕鬆跑 10K ＋ 核心訓練" },
-                    { day: "週六 02/13", text: "🧱 關鍵大磚 1：🚴‍♀️ 140K 外騎 ➡️ 🏃‍♀️ 轉換跑 8K（T2 計時 4 分內）" },
-                    { day: "週日 02/14", text: "🏃‍♀️ 疲勞腿長跑 22K（模擬比賽後段雙腿沉重時的配速）" },
+                    { day: "週六 02/13", text: "🚴‍♀️ 賽前輕鬆騎 60K（Zone 2，不做磚式；關鍵大磚 1 移到 02/27）" },
+                    { day: "週日 02/14", text: "🏁 HARCO 比賽日｜原訂疲勞腿長跑 22K 取消" },
                     { day: "週一 02/15", text: "完全休息日（重點補充蛋白質與睡眠）" },
                     { day: "週二 02/16", text: "🏊‍♀️ 游泳 2,500m 輕鬆排酸游" }
                 ]
@@ -1322,14 +1117,14 @@
                 ]
             },
             {
-                week: 12, phase: 3, dates: "02/24 – 03/02", hours: "15.5 hrs", shape: "puzzle-shape-3",
+                week: 12, phase: 3, dates: "02/24 – 03/02", hours: "17.0 hrs", shape: "puzzle-shape-3",
                 focus: "比賽配速精準化訓練",
                 days: [
                     { day: "週三 02/24", text: "🏊‍♀️ 游泳 3,200m（1,000m x 3 趟，比賽配速 2:22/100m）＋ T1 全流程演練計時" },
                     { day: "週四 02/25", text: "🚴‍♀️ 訓練台 90 分鐘（比賽配速 30 分鐘 x 2）" },
                     { day: "週五 02/26", text: "🏃‍♀️ 馬拉松配速跑 14K（精準抓穩 6:30–6:38/km 體感）" },
-                    { day: "週六 02/27", text: "🚴‍♀️ 長騎 120K（控制強度不過勞，專注空氣力學姿勢）" },
-                    { day: "週日 02/28", text: "🧱 磚式訓練：🚴‍♀️ 60K ➡️ 🏃‍♀️ 轉換跑 12K（測試比賽跑鞋）" },
+                    { day: "週六 02/27", text: "🧱 關鍵大磚 1（由 02/13 移來）：🚴‍♀️ 140K 外騎 ➡️ 🏃‍♀️ 轉換跑 8K（T2 計時 4 分內）" },
+                    { day: "週日 02/28", text: "🏃‍♀️ 疲勞腿長跑 20K（穿比賽跑鞋；原 60K 磚式改為長跑）" },
                     { day: "週一 03/01", text: "休息日" },
                     { day: "週二 03/02", text: "🏊‍♀️ 游泳 2,500m ＋ 核心肌力 25 分鐘" }
                 ]
@@ -1349,14 +1144,14 @@
             },
             // Phase 4
             {
-                week: 14, phase: 4, dates: "03/10 – 03/16", hours: "9.0 hrs", shape: "puzzle-shape-2",
-                focus: "賽前減量期 Taper（保留強度、降量）",
+                week: 14, phase: 4, dates: "03/10 – 03/16", hours: "8.0 hrs", shape: "puzzle-shape-2",
+                focus: "賽前減量 Taper ＋ HYROX（當強度課，不拚成績）",
                 days: [
                     { day: "週三 03/10", text: "🏊‍♀️ 游泳 2,200m（400m x 4 趟，維持水感不求快）" },
-                    { day: "週四 03/11", text: "🚴‍♀️ 訓練台 60 分鐘（含 3 趟 5 分鐘比賽配速喚醒雙腿）" },
-                    { day: "週五 03/12", text: "🏃‍♀️ 輕鬆跑 8K（加入 4 趟 100m 漸速跑開腿）" },
-                    { day: "週六 03/13", text: "🚴‍♀️ 外騎 70K（測試保養後的變速與煞車，輕鬆騎）" },
-                    { day: "週日 03/14", text: "🏃‍♀️ 輕鬆跑 12K ＋ 開始整理轉換袋與補給清單" },
+                    { day: "週四 03/11", text: "🚴‍♀️ 訓練台 40 分鐘輕鬆轉腿（HYROX 前一天不做強度）" },
+                    { day: "週五 03/12", text: "🏁 HYROX 台北（南港展覽館）｜8 趟 1K 跑＋8 個功能站。距 226 只剩 15 天，控制強度、不拚成績" },
+                    { day: "週六 03/13", text: "🚴‍♀️ 恢復騎 50K（Zone 1–2，順便測試保養後的變速與煞車）" },
+                    { day: "週日 03/14", text: "🏃‍♀️ 輕鬆跑 8K（腿還痠就改快走）＋ 開始整理轉換袋與補給清單" },
                     { day: "週一 03/15", text: "休息日（增加碳水化合物比例，睡眠充足）" },
                     { day: "週二 03/16", text: "🏊‍♀️ 游泳 1,800m 輕鬆游" }
                 ]
@@ -1563,12 +1358,14 @@
             strength: { label: '重訓', color: '#7C4DFF' },
             brick:    { label: '磚式', color: '#E6004C' },
             race:     { label: '比賽', color: '#181818' },
+            event:    { label: '活動', color: '#00897B' },
             rest:     { label: '休息', color: '#9A968F' }
         };
 
         // 從每日文字判斷練什麼（先看表情符號，沒有再看關鍵字）
         function dayTypes(text) {
-            if (/🏆|鳴槍起跑/.test(text)) return ['race'];
+            if (/🏆|🏁|鳴槍起跑/.test(text)) return ['race'];
+            if (text.includes('📌')) return ['event'];
             if (/^(完全)?休息/.test(text.trim())) return ['rest'];
             const t = [];
             if (text.includes('🧱')) t.push('brick');
@@ -1631,6 +1428,17 @@
             window.print();
         }
         window.addEventListener('beforeprint', buildPrintArea);
+
+        // 三項拆解：收合／展開
+        function toggleBreakdown() {
+            const box = document.getElementById('breakdown-body');
+            const btn = document.getElementById('breakdown-btn');
+            const open = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !open);
+            document.getElementById('breakdown-hint').classList.toggle('hidden', open);
+            btn.textContent = open ? '收合三項拆解 ▴' : '展開三項拆解 ▾';
+            btn.setAttribute('aria-expanded', String(open));
+        }
 
         // 15 週完整課表：收合／展開
         function toggleFullSchedule(force) {
@@ -1811,7 +1619,6 @@
         window.onload = function() {
             updateCountdown();
             setInterval(updateCountdown, 1000);
-            updatePacing();
             renderTypeLegend();
             goThisWeek();
             updateOverallProgress();
