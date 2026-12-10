@@ -1,349 +1,1567 @@
 <!DOCTYPE html>
-<html lang="zh-TW" data-theme="dark">
+<html lang="zh-Hant" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KK 園區 4.0 先發戰鬥卡牌</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #161616;
-    --surface: #111214;
-    --surface-2: #1c1e23;
-    --text: #f3f4f6;
-    --muted: #9ca3af;
-    --accent: #dc2626;
-    --accent-strong: #ef4444;
-    --border: #4a1515;
-    --media: linear-gradient(135deg, #b91c1c 0%, #450a0a 100%);
-    --num-color: #ffffff;
-    --chip-bg: #7f1d1d;
-    --chip-text: #ffffff;
-    --seg-off: #353941;
-    --organ: #22c55e;
-    --shadow: rgba(220, 38, 38, 0.35);
-    --warn: #facc15;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>備戰普悠瑪 113｜素人變鐵人</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#DDD6C8',
+            sandLight: '#E8E2D6',
+            cardPaper: '#F2EFE9',
+            offWhite: '#F7F5F0',
+            ink: '#1A1A1A',
+            coral: '#E06825',
+            coralDark: '#C55517',
+            sage: '#8C8F84',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            display: ['Anton', 'Noto Sans TC', 'sans-serif'],
+          },
+          boxShadow: {
+            'retro': '0 10px 25px -5px rgba(26, 26, 26, 0.12), 0 4px 10px -2px rgba(26, 26, 26, 0.08)',
+            'pill': '0 8px 20px rgba(26, 26, 26, 0.12)',
+            'hard': '4px 4px 0px #1A1A1A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #DDD6C8;
+      color: #1A1A1A;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-image: radial-gradient(rgba(26, 26, 26, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
 
-  :root[data-theme="light"] {
-    --bg: #f5f5f2;
-    --surface: #ffffff;
-    --surface-2: #f1f1ed;
-    --text: #1a1a1a;
-    --muted: #6b6b6b;
-    --accent: #c81e1e;
-    --accent-strong: #c81e1e;
-    --border: #e2e2dc;
-    --media: linear-gradient(180deg, #f3f3ef 0%, #e4e4de 100%);
-    --num-color: #c81e1e;
-    --chip-bg: #1a1a1a;
-    --chip-text: #ffffff;
-    --seg-off: #e4e4de;
-    --organ: #15803d;
-    --shadow: rgba(0, 0, 0, 0.08);
-    --warn: #b45309;
-  }
+    /* 復古編輯風斜線標註線 */
+    .callout-line-left {
+      position: relative;
+    }
+    .callout-line-left::after {
+      content: '';
+      position: absolute;
+      right: -28px;
+      top: 50%;
+      width: 28px;
+      height: 1.5px;
+      background-color: #1A1A1A;
+      transform: rotate(28deg);
+      transform-origin: left center;
+    }
 
-  * { box-sizing: border-box; }
+    .callout-line-right {
+      position: relative;
+    }
+    .callout-line-right::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 50%;
+      width: 28px;
+      height: 1.5px;
+      background-color: #1A1A1A;
+      transform: rotate(-28deg);
+      transform-origin: right center;
+    }
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
-    padding: 32px 16px 48px;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
+    /* 超粗體數據展示 */
+    .num-condensed {
+      font-family: 'Anton', 'Noto Sans TC', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 0.92;
+    }
 
-  .wrap { max-width: 1280px; margin: 0 auto; }
+    /* 相片上的賽事倒數 */
+    .cd-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 62px;
+      padding: 6px 8px 5px;
+      background: #F7F5F0;
+      border: 2px solid #1A1A1A;
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 #1A1A1A;
+    }
+    .cd-tile--accent { background: #E06825; color: #FFFFFF; }
+    .cd-num {
+      font-family: 'Anton', 'Noto Sans TC', sans-serif;
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-unit {
+      margin-top: 3px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      opacity: 0.8;
+    }
+    .cd-caption { text-shadow: 0 1px 3px rgba(26, 26, 26, 0.75), 0 0 10px rgba(26, 26, 26, 0.45); }
+    .cd-pulse { animation: cdPulse 1s steps(2, start) infinite; }
+    @keyframes cdPulse { 50% { opacity: 0.25; } }
+    @media (min-width: 640px) {
+      .cd-tile { min-width: 92px; padding: 10px 14px 8px; border-radius: 14px; box-shadow: 4px 4px 0 #1A1A1A; }
+      .cd-num { font-size: 56px; }
+      .cd-unit { font-size: 11px; margin-top: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cd-pulse { animation: none; } }
 
-  /* Header */
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid var(--accent);
-  }
-  .eyebrow { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: var(--muted); }
-  h1 { margin: 0; font-size: clamp(28px, 5vw, 52px); font-weight: 900; letter-spacing: 0.02em; color: var(--accent); line-height: 1.1; }
-  h1 span { color: var(--text); font-size: 0.55em; letter-spacing: 0.04em; margin-left: 6px; }
-  .sub { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #DDD6C8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8C8F84;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1A1A1A;
+    }
 
-  .theme-toggle {
-    appearance: none;
-    border: 1.5px solid var(--text);
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 9px 18px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-  }
-  .theme-toggle:hover { background: var(--text); color: var(--bg); }
-  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    /* 滑桿樣式 */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #E06825;
+      border: 2px solid #1A1A1A;
+      cursor: pointer;
+      margin-top: -6px;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      cursor: pointer;
+      background: #DDD6C8;
+      border: 1.5px solid #1A1A1A;
+      border-radius: 999px;
+    }
 
-  /* Summary */
-  .summary {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-  .stat {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
-  }
-  .stat .k { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; }
-  .stat .v { font-size: 26px; font-weight: 900; margin-top: 4px; }
-  .stat .v small { font-size: 13px; color: var(--muted); font-weight: 700; margin-left: 2px; }
-  .stat .names { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-
-  /* Grid */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px var(--shadow); }
-
-  .card-media {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    background: var(--media);
-    overflow: hidden;
-  }
-  .card-media .initial {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 72px; font-weight: 900; color: rgba(255,255,255,0.18);
-  }
-  :root[data-theme="light"] .card-media .initial { color: rgba(0,0,0,0.12); }
-  .card-media img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: center 20%;
-  }
-  .num {
-    position: absolute; top: 10px; left: 14px; z-index: 2;
-    font-size: 36px; font-weight: 900; font-style: italic;
-    color: var(--num-color);
-    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
-  }
-  :root[data-theme="light"] .num { text-shadow: none; }
-
-  .card-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-
-  .card h3 {
-    margin: 0;
-    font-size: 20px; font-weight: 900; color: var(--accent-strong);
-    padding-bottom: 8px; border-bottom: 1px solid var(--border);
-  }
-
-  .trait { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
-  .type-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-  .chip {
-    background: var(--chip-bg); color: var(--chip-text);
-    font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px;
-  }
-  .type-row b { color: var(--text); font-weight: 700; }
-
-  /* Metrics: 體能 / 內臟健康度 */
-  .metrics {
-    display: grid; gap: 8px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-  }
-  .metric { display: grid; grid-template-columns: 78px 1fr auto; align-items: center; gap: 8px; font-size: 13px; }
-  .mlabel { color: var(--muted); font-weight: 700; white-space: nowrap; }
-  .mval { font-weight: 900; font-variant-numeric: tabular-nums; min-width: 30px; text-align: right; }
-  .segs { display: inline-flex; gap: 3px; }
-  .segs i {
-    display: block; width: 100%; max-width: 22px; height: 8px; border-radius: 2px;
-    background: var(--seg-off);
-  }
-  .segs i.on { background: var(--accent); }
-  .segs.organ i.on { background: var(--organ); }
-
-  .power { margin: 0; font-size: 13px; font-weight: 700; color: var(--text); }
-
-  dl { margin: 0; display: grid; gap: 6px; font-size: 13px; }
-  dl div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; }
-  dt { color: var(--muted); font-weight: 700; }
-  dd { margin: 0; line-height: 1.5; }
-  .stats { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
-  .stats dd.star { color: var(--warn); font-weight: 700; }
-  .ocs { border-top: 1px dashed var(--border); padding-top: 12px; }
-  .ocs dt { color: var(--accent-strong); }
-  .ocs div:nth-child(2) dt { color: #a855f7; }
-  .ocs div:nth-child(3) dt { color: var(--muted); }
-
-  .note {
-    margin: 28px 0 0;
-    font-size: 12px; color: var(--muted); line-height: 1.7;
-    border-left: 3px solid var(--warn); padding-left: 12px;
-  }
-
-  @media (max-width: 480px) {
-    body { padding: 20px 16px 32px; }
-    .grid { grid-template-columns: 1fr; }
-    .metric { grid-template-columns: 70px 1fr 30px; }
-  }
-</style>
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .collapsible-body.is-collapsed {
+        display: grid !important;
+      }
+    }
+    .collapsible-body.is-collapsed {
+      display: none;
+    }
+  </style>
 </head>
-<body>
-<div class="wrap">
+<body class="antialiased selection:bg-coral selection:text-white">
 
-  <header class="top">
-    <div>
-      <p class="eyebrow">KK PARK 4.0 · 2026 秋季</p>
-      <h1>KK園區 <span>官方先發戰鬥卡牌</span></h1>
-      <p class="sub">內臟器官健康才是努力的目標・成績干我什麼事</p>
+  <!-- 頂部極簡導覽列 -->
+  <header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b-[1.5px] border-ink no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-black tracking-tight text-sm sm:text-base">
+        <span class="w-3 h-3 rounded-full bg-coral border border-ink inline-block"></span>
+        <span>PUYUMA 113 · 素人變鐵人</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-xs font-bold tracking-wider uppercase">
+        <a href="#cutoffs" class="hover:text-coral transition-colors">01. 關門點與配速</a>
+        <a href="#periodization" class="hover:text-coral transition-colors">02. 15 週週期</a>
+        <a href="#schedule" class="hover:text-coral transition-colors">03. 雙人備賽課表</a>
+        <a href="#simulator" class="hover:text-coral transition-colors">04. 完賽模擬器</a>
+      </nav>
+      <a href="#schedule" class="bg-offWhite hover:bg-coral hover:text-white text-ink border-[1.5px] border-ink rounded-full px-3.5 py-1 text-xs font-bold transition-all shadow-sm">
+        查看課表 ↓
+      </a>
     </div>
-    <button id="theme-toggle" class="theme-toggle" type="button">白底版</button>
   </header>
 
-  <section class="summary" id="summary" aria-label="團隊統計"></section>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-20">
 
-  <main class="grid" id="cards"></main>
-
-  <p class="note">
-    體能＝戰鬥力「終值」星數換算（1–5），為暫定換算。<br>
-    內臟健康度為暫定評分（1–5，5 ＝最新鮮），部分成員依 2026 秋季報告內容推估，其餘預設 3，待確認後定稿。<br>
-    照片路徑：kk-assets/（由 人員/ 資料夾縮圖產生）；無照片者顯示首字。
-  </p>
-</div>
-
-<script>
-  const PHOTO_DIR = 'kk-assets/';
-
-  // organ: 內臟健康度（暫定，1–5）；photo: 縮圖檔名（空字串 = 無照片）
-  const members = [
-    { id: "00", name: "Kenty (文書/魔王)", type: "情報販子", power: "226x2/三塔/攝影狙擊", combat: "⭐⭐ ➔ ⭐⭐", scam: "⭐⭐", style: "帶刀逃生、機關暗器", tactic: "真假混雜、利益誘導", flaw: "缺乏真正的盟友，容易被圍剿", trait: "舉相機的時候最溫和，相機一放下就是園區的攝影狙擊手。", organ: 3, photo: "00.jpg" },
-    { id: "01", name: "阿彬 (無情首腦)", type: "強大卻卑鄙", power: "路線獨裁/畫變態等高線", combat: "⭐⭐⭐⭐⭐", scam: "⭐⭐⭐⭐⭐", style: "正面碾壓 + 骯髒手段", tactic: "戰術欺騙、心理垃圾話", flaw: "自大、喜歡玩弄對手導致翻車", trait: "路線畫得比地圖還細，唯一怕的是等高線會來跟他抗議。", organ: 3, photo: "01.jpg" },
-    { id: "02", name: "小雅 (決策首腦)", type: "扮豬吃老虎", power: "掌握生殺大權", combat: "⭐⭐ ➔ ⭐⭐⭐⭐", scam: "⭐⭐⭐⭐", style: "隱藏實力、一擊必殺", tactic: "偽裝弱者、博取同情", flaw: "容易因過度謹慎而錯失良機", trait: "說話輕聲細語，但她的決策能讓人腿軟三天。", organ: 3, photo: "02.jpg" },
-    { id: "03", name: "Zoe (冷血秘書長)", type: "扮豬吃老虎", power: "113x8/雪山輕鬆爬", combat: "⭐⭐ ➔ ⭐⭐⭐⭐⭐", scam: "⭐⭐⭐⭐⭐", style: "隱藏實力、一擊必殺", tactic: "精算剩餘價值、誘敵深入", flaw: "容易因過度謹慎而錯失良機", trait: "計算機不離手，連補給站的熱湯都要先算成本。", organ: 3, photo: "03.jpg" },
-    { id: "04", name: "Mei (詐騙夫妻)", type: "扮豬吃老虎", power: "226x2/泳渡基隆嶼", combat: "⭐ ➔ ⭐⭐⭐⭐⭐", scam: "⭐⭐⭐⭐⭐", style: "隱藏實力、一擊必殺", tactic: "偽裝弱者 (今天輕鬆騎)", flaw: "一旦謊言被當場拆穿就完蛋", trait: "笑容超甜，講「今天輕鬆騎」時，周圍的人會默默開始祈禱。", organ: 3, photo: "04.jpg" },
-    { id: "05", name: "腥大叔 (詐騙夫妻)", type: "強大卻卑鄙", power: "226x2/泳渡基隆嶼", combat: "⭐⭐⭐⭐⭐", scam: "⭐⭐⭐⭐⭐", style: "正面碾壓 + 屠夫模式", tactic: "戰術欺騙、上卡不等人", flaw: "自大、喜歡玩弄對手導致翻車", trait: "平常是溫柔大哥，過了某個坡度會換一張臉。", organ: 3, photo: "05.jpg" },
-    { id: "06", name: "Jerry 千里馬", type: "強大卻卑鄙", power: "360x2/跨國境兵器", combat: "⭐⭐⭐⭐⭐", scam: "⭐⭐⭐⭐⭐", style: "正面碾壓 + 骯髒手段", tactic: "無氧恐慌、物理毀滅", flaw: "自大、喜歡玩弄對手導致翻車", trait: "跨國境的物理兵器，據說騎到一半會自己充電。", organ: 5, photo: "06.jpg" },
-    { id: "07", name: "Daniel Yang", type: "強大卻卑鄙", power: "180x3/折磨基因傳承", combat: "⭐⭐⭐⭐", scam: "⭐⭐", style: "正面碾壓 + 骯髒手段", tactic: "戰術欺騙、心理垃圾話", flaw: "自大、喜歡玩弄對手導致翻車", trait: "父親的基因複製品，連喘氣的節奏都一模一樣。", organ: 3, photo: "07.jpg" },
-    { id: "08", name: "彭馨慧 (千里馬妻)", type: "情報販子", power: "居家守候/後勤保障", combat: "⭐⭐", scam: "⭐⭐⭐⭐", style: "帶刀逃生、機關暗器", tactic: "真假混雜、利益誘導", flaw: "缺乏真正的盟友，容易被圍剿", trait: "家裡的後勤指揮官，每次出發都準備三份補給表。", organ: 3, photo: "" },
-    { id: "09", name: "順子 (絞肉鐵衛)", type: "強大卻卑鄙", power: "226x2/中雙塔/四極點", combat: "⭐⭐⭐⭐⭐", scam: "⭐⭐⭐⭐⭐", style: "正面碾壓 + 骯髒手段", tactic: "無縫輪車、暴力施壓", flaw: "自大、喜歡玩弄對手導致翻車", trait: "絞肉鐵衛，「鐵衛」這個稱號是他自己取的。", organ: 3, photo: "09.jpg" },
-    { id: "10", name: "Sam (絞肉鐵衛)", type: "情報販子", power: "226x10/中雙塔/D槽異動", combat: "⭐⭐⭐⭐⭐", scam: "⭐⭐⭐", style: "帶刀逃生、機關暗器", tactic: "真假混雜、利益誘導", flaw: "缺乏真正的盟友，容易被圍剿", trait: "D槽異動的神秘人物，隨身帶著自製電解質飲料到處傳教。", organ: 2, photo: "10.jpg" },
-    { id: "11", name: "Max (絞肉鐵衛)", type: "強大卻卑鄙", power: "後方壓陣/嚴防跳車", combat: "⭐⭐⭐⭐⭐", scam: "⭐⭐", style: "正面碾壓 + 骯髒手段", tactic: "戰術欺騙、心理垃圾話", flaw: "自大、喜歡玩弄對手導致翻車", trait: "壓陣專員，大家都說他是最溫柔的壓力。", organ: 3, photo: "11.jpg" },
-    { id: "12", name: "大旺 (絞肉父子)", type: "強大卻卑鄙", power: "雪巴/武嶺/神掌/42k", combat: "⭐⭐⭐⭐", scam: "⭐⭐⭐", style: "正面碾壓 + 骯髒手段", tactic: "發動無意義衝刺", flaw: "自大、喜歡玩弄對手導致翻車", trait: "父子檔的爸爸，最愛說「再一坡就到了」，每次都騙人。", organ: 2, photo: "12.jpg" },
-    { id: "13", name: "小旺 (絞肉父子)", type: "強大卻卑鄙", power: "雪巴/武嶺/神掌/42k", combat: "⭐⭐⭐⭐", scam: "⭐⭐", style: "正面碾壓 + 骯髒手段", tactic: "戰術欺騙、心理垃圾話", flaw: "自大、喜歡玩弄對手導致翻車", trait: "父子檔的兒子，嘴巴很硬，腿比爸爸還誠實。", organ: 2, photo: "13.jpg" },
-    { id: "14", name: "David 正哥", type: "扮豬吃老虎", power: "113x2/Hash Virus/武嶺", combat: "⭐⭐ ➔ ⭐⭐⭐⭐⭐", scam: "⭐⭐⭐⭐", style: "隱藏實力、一擊必殺", tactic: "偽裝弱者、博取同情", flaw: "容易因過度謹慎而錯失良機", trait: "Hash Virus 會長，據說他的補給包永遠多放一根香蕉。", organ: 3, photo: "14.jpg" },
-    { id: "15", name: "阿俊 (正哥子)", type: "扮豬吃老虎", power: "113x2/雪山後花園", combat: "⭐⭐ ➔ ⭐⭐⭐⭐⭐", scam: "⭐⭐⭐", style: "隱藏實力、一擊必殺", tactic: "偽裝弱者、博取同情", flaw: "容易因過度謹慎而錯失良機", trait: "大二的正哥子，年輕人的體力是老爸的參考答案。", organ: 3, photo: "15.jpg" },
-    { id: "16", name: "Ryan 江政豪", type: "強大卻卑鄙", power: "雙塔/如來神掌/海外傭兵", combat: "⭐⭐⭐⭐", scam: "⭐⭐", style: "正面碾壓 + 骯髒手段", tactic: "戰術欺騙、心理垃圾話", flaw: "自大、喜歡玩弄對手導致翻車", trait: "長距離拉扯專員，最大的興趣是問你要不要再一圈。", organ: 3, photo: "16.jpg" },
-    { id: "17", name: "Ady 吳佩娟", type: "空白牌騙子", power: "國際化痛苦指標", combat: "⭐⭐", scam: "⭐⭐⭐⭐", style: "毫無戰力、全靠氣場", tactic: "虛張聲勢、偽造神蹟", flaw: "一旦謊言被當場拆穿就完蛋", trait: "海外傭兵，帶來最新國際痛苦指標，據說會用英文喊加油。", organ: 3, photo: "" },
-    { id: "18", name: "莎拉 (226外掛)", type: "扮豬吃老虎", power: "226 超外掛車手", combat: "⭐ ➔ ⭐⭐⭐⭐⭐", scam: "⭐⭐⭐⭐⭐", style: "隱藏實力、一擊必殺", tactic: "偽裝弱者 (假裝墊底)", flaw: "容易因過度謹慎而錯失良機", trait: "226 超外掛，別人在喘氣，她在看風景。", organ: 4, photo: "18.jpg" },
-    { id: "19", name: "水母 (A級豬仔)", type: "扮豬吃老虎", power: "113x4/雙塔/泳渡基隆嶼", combat: "⭐⭐ ➔ ⭐⭐⭐⭐⭐", scam: "⭐⭐", style: "隱藏實力、一擊必殺", tactic: "偽裝弱者、博取同情", flaw: "容易因過度謹慎而錯失良機", trait: "鐵肺豬仔，平地像魚，上坡就變成水母飄起來。", organ: 4, photo: "19.jpg" },
-    { id: "20", name: "雅菁 (A級豬仔)", type: "空白牌騙子", power: "113x2/21k x3/環島", combat: "⭐⭐⭐", scam: "⭐⭐", style: "毫無戰力、全靠氣場", tactic: "虛張聲勢 (裝死)", flaw: "一旦謊言被當場拆穿就完蛋", trait: "耐力怪獸，裝死的功力一流，醒來還能再騎一輪。", organ: 4, photo: "20.jpg" },
-    { id: "21", name: "小宛 (連坐夫妻)", type: "空白牌騙子", power: "買一送一/痛苦擔當", combat: "⭐⭐", scam: "⭐⭐⭐⭐", style: "毫無戰力、全靠氣場", tactic: "虛張聲勢、崩潰表情", flaw: "一旦謊言被當場拆穿就完蛋", trait: "買一送一的痛苦擔當，崩潰表情拿過三次金獎。", organ: 2, photo: "21.jpg" },
-    { id: "22", name: "碗公 (連坐夫妻)", type: "空白牌騙子", power: "買一送一/勞力擔當", combat: "⭐⭐⭐⭐⭐", scam: "⭐⭐⭐⭐⭐", style: "毫無戰力、全靠氣場", tactic: "虛張聲勢、偽造神蹟", flaw: "一旦謊言被當場拆穿就完蛋", trait: "練武奇才，據說在山頂打過一套太極，連風都讓他三分。", organ: 2, photo: "22.jpg" },
-    { id: "23", name: "Rick", type: "空白牌騙子", power: "北高14h", combat: "⭐⭐⭐", scam: "⭐⭐", style: "毫無戰力、全靠氣場", tactic: "虛張聲勢、偽造神蹟", flaw: "一旦謊言被當場拆穿就完蛋", trait: "碗公的朋友，北高 14 小時後仍能笑著說「還好」。", organ: 3, photo: "" }
-  ];
-
-  // ---------- helpers ----------
-  const countStars = s => (s.match(/⭐/g) || []).length;
-  const lastStage  = s => s.split('➔').pop().trim();
-  // 體能 = 戰鬥力終值（暫定換算）
-  const fitnessOf  = m => countStars(lastStage(m.combat));
-  const segs = (n, cls = '') =>
-    `<span class="segs ${cls}">` + Array.from({ length: 5 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('') + `</span>`;
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-
-  // ---------- summary ----------
-  const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
-  const fitAvg = avg(members.map(fitnessOf)).toFixed(1);
-  const organAvg = avg(members.map(m => m.organ)).toFixed(1);
-  const lowOrgan = members.filter(m => m.organ <= 2);
-  const withPhoto = members.filter(m => m.photo).length;
-
-  document.getElementById('summary').innerHTML = `
-    <div class="stat"><div class="k">先發人數</div><div class="v">${members.length}<small>人</small></div></div>
-    <div class="stat"><div class="k">平均體能</div><div class="v">${fitAvg}<small>/ 5</small></div></div>
-    <div class="stat"><div class="k">平均內臟健康度</div><div class="v">${organAvg}<small>/ 5</small></div></div>
-    <div class="stat"><div class="k">內臟 ≤ 2 重點觀察</div><div class="v">${lowOrgan.length}<small>人</small></div>
-      <div class="names">${lowOrgan.map(m => esc(m.name.split(' ')[0])).join('、')}</div></div>
-    <div class="stat"><div class="k">已配對照片</div><div class="v">${withPhoto}<small>/ ${members.length}</small></div></div>
-  `;
-
-  // ---------- cards ----------
-  document.getElementById('cards').innerHTML = members.map(m => {
-    const fit = fitnessOf(m);
-    const photo = m.photo ? `<img src="${PHOTO_DIR}${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" onerror="this.remove()">` : '';
-    return `
-    <article class="card">
-      <div class="card-media">
-        <span class="initial" aria-hidden="true">${esc(m.name.charAt(0))}</span>
-        ${photo}
-        <span class="num">#${m.id}</span>
-      </div>
-      <div class="card-body">
-        <h3>${esc(m.name)}</h3>
-        <p class="trait">「${esc(m.trait)}」</p>
-        <div class="type-row"><span class="chip">類型</span><b>${esc(m.type)}</b></div>
-
-        <div class="metrics">
-          <div class="metric"><span class="mlabel">人員體能</span>${segs(fit)}<span class="mval">${fit}/5</span></div>
-          <div class="metric"><span class="mlabel">內臟健康度</span>${segs(m.organ, 'organ')}<span class="mval">${m.organ}/5</span></div>
+    <!-- ========================================== -->
+    <!-- HERO SECTION：復古瀏覽器視窗框架 (靈感源自參考圖1) -->
+    <!-- ========================================== -->
+    <section class="relative pt-2 sm:pt-4 flex flex-col items-center">
+      
+      <!-- 桌面版左右編輯斜線標註 (仿 Camiseta La Luna) -->
+      <div class="w-full max-w-2xl relative">
+        <!-- 左側標註：宛公（相片左側） -->
+        <div class="hidden lg:block absolute -left-32 top-[17rem] z-20 text-right callout-line-left">
+          <p class="italic font-semibold text-sm text-ink tracking-tight">宛公 · 破風進階</p>
+          <p class="text-xs font-bold text-coral">Target 6.5 HR</p>
         </div>
 
-        <p class="power">⚡ 體能預估：${esc(m.power)}</p>
+        <!-- 右側標註：小宛（相片右側） -->
+        <div class="hidden lg:block absolute -right-32 top-[19rem] z-20 text-left callout-line-right">
+          <p class="italic font-semibold text-sm text-ink tracking-tight">小宛 · 穩健完賽</p>
+          <p class="text-xs font-bold text-coral">Target 7.5 HR</p>
+        </div>
 
-        <dl class="stats">
-          <div><dt>詐騙能力</dt><dd class="star">${m.scam}</dd></div>
-          <div><dt>戰鬥力</dt><dd class="star">${m.combat}</dd></div>
-        </dl>
+        <!-- 復古 macOS 瀏覽器外框 -->
+        <div class="bg-cardPaper border-[2px] border-ink rounded-2xl overflow-hidden shadow-retro">
+          <!-- 瀏覽器頂部控制列 -->
+          <div class="bg-offWhite border-b-[1.5px] border-ink px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-full bg-coral border border-ink"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#2B2B2B] border border-ink"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-sage border border-ink"></span>
+            </div>
+            <div class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-ink/70 bg-sandLight px-3 py-0.5 rounded-full border border-ink/30">
+              2027.03.28 · TAITUNG PUYUMA 113KM
+            </div>
+            <div class="text-xs font-black text-ink hidden sm:block">90 DAYS</div>
+          </div>
 
-        <dl class="ocs">
-          <div><dt>風格</dt><dd>${esc(m.style)}</dd></div>
-          <div><dt>手法</dt><dd>${esc(m.tactic)}</dd></div>
-          <div><dt>致命傷</dt><dd>${esc(m.flaw)}</dd></div>
-        </dl>
+          <!-- 選手合照區塊 -->
+          <div class="relative bg-sandLight overflow-hidden">
+            <div class="aspect-[4/5] sm:aspect-square w-full overflow-hidden relative">
+              <img 
+                src="images/IMG_7471-web.jpg" 
+                alt="小宛與宛公單車訓練合照" 
+                onerror="this.onerror=null; this.src='https://placehold.co/900x620/E8E2D6/1A1A1A?text=小宛+(7.5H)+%26+宛公+(6.5H)+備戰普悠瑪113';"
+                class="w-full h-full object-cover object-[50%_60%]"
+              />
+
+              <!-- 賽事倒數疊層：壓在相片天空區 -->
+              <div class="race-countdown absolute inset-x-0 top-0 z-10 flex flex-col items-center px-3 pt-3 sm:pt-5" role="timer" aria-label="普悠瑪 113 開賽倒數">
+                <div class="inline-flex items-center gap-1.5 bg-ink text-offWhite text-[10px] sm:text-xs font-black tracking-[0.14em] uppercase px-3 py-1 rounded-full border border-ink">
+                  <span class="w-1.5 h-1.5 rounded-full bg-coral cd-pulse"></span>
+                  <span id="cd-label">普悠瑪 113 開賽倒數</span>
+                </div>
+                <div id="cd-tiles" class="mt-2 flex items-start gap-1.5 sm:gap-2.5">
+                  <div class="cd-tile cd-tile--accent"><span id="cd-days" class="cd-num">--</span><span class="cd-unit">天 DAYS</span></div>
+                  <div class="cd-tile"><span id="cd-hours" class="cd-num">--</span><span class="cd-unit">時 HRS</span></div>
+                  <div class="cd-tile"><span id="cd-mins" class="cd-num">--</span><span class="cd-unit">分 MIN</span></div>
+                  <div class="cd-tile"><span id="cd-secs" class="cd-num">--</span><span class="cd-unit">秒 SEC</span></div>
+                </div>
+                <div class="mt-2 text-[10px] sm:text-xs font-bold tracking-wider text-white cd-caption">
+                  2027.03.28 SUN 06:00 · 台東活水湖鳴槍
+                </div>
+              </div>
+              <!-- 照片底部漸層與行動裝置標註膠囊 -->
+              <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 to-transparent flex items-end justify-between p-4 lg:hidden">
+                <span class="bg-coral text-white border border-ink px-2.5 py-1 rounded-full text-xs font-bold">
+                  ← 宛公 · 6.5H 目標
+                </span>
+                <span class="bg-offWhite/95 border border-ink px-2.5 py-1 rounded-full text-xs font-bold">
+                  小宛 · 7.5H 目標 →
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 視窗下半部重疊數據展示卡片 (仿參考圖大字報價格排版) -->
+          <div class="bg-cardPaper border-t-[2px] border-ink px-5 py-7 sm:px-10 sm:py-9 text-center">
+            <p class="text-xs sm:text-sm font-extrabold tracking-[0.18em] uppercase text-ink/80 mb-2">
+              ROAD TO PUYUMA 113 TRIATHLON · 2026.12 — 2027.03
+            </p>
+            <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-ink mb-2">
+              備戰普悠瑪 113｜素人變鐵人
+            </h1>
+            <p class="text-sm sm:text-base text-ink/75 font-medium max-w-lg mx-auto mb-6">
+              從零累積三項耐力，用 15 週科學化課表征服台東活水湖、台11線海風與21.1K半馬。
+            </p>
+
+            <!-- 超粗體雙目標對照展示 (仿參考圖 44,90 視覺焦點) -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-6 max-w-md mx-auto pt-2 border-t-[1.5px] border-ink/20">
+              <div class="py-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-ink/70 mb-1">小宛目標完賽</div>
+                <div class="flex items-baseline justify-center">
+                  <span class="text-xs sm:text-sm font-bold mr-1">SUB</span>
+                  <span class="num-condensed text-5xl sm:text-7xl font-black text-ink">7.5</span>
+                  <span class="text-base sm:text-xl font-black ml-1">HR</span>
+                </div>
+              </div>
+              <div class="py-2 border-l-[1.5px] border-ink/20">
+                <div class="text-xs font-bold uppercase tracking-wider text-coral mb-1">宛公目標完賽</div>
+                <div class="flex items-baseline justify-center">
+                  <span class="text-xs sm:text-sm font-bold mr-1">SUB</span>
+                  <span class="num-condensed text-5xl sm:text-7xl font-black text-coral">6.5</span>
+                  <span class="text-base sm:text-xl font-black ml-1">HR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </article>`;
-  }).join('');
 
-  // ---------- theme toggle ----------
-  const root = document.documentElement;
-  const btn = document.getElementById('theme-toggle');
-  function applyTheme(t) {
-    root.setAttribute('data-theme', t);
-    btn.textContent = t === 'light' ? '深色版' : '白底版';
-  }
-  let saved = null;
-  try { saved = localStorage.getItem('kk-theme'); } catch (e) {}
-  applyTheme(saved === 'light' ? 'light' : 'dark');
-  btn.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    try { localStorage.setItem('kk-theme', next); } catch (e) {}
-  });
-</script>
+      <!-- 視窗下方膠囊狀態條 (仿 + 25% de cashback 設計) -->
+      <div class="mt-6 flex items-center bg-cardPaper border-[1.5px] border-ink rounded-full p-1.5 pr-5 shadow-sm max-w-full">
+        <span class="w-8 h-8 rounded-full bg-coral border-[1.5px] border-ink flex items-center justify-center text-ink font-black text-lg shrink-0">
+          +
+        </span>
+        <span class="ml-3 text-xs sm:text-sm font-medium text-ink truncate">
+          距離 2027/03/28 開賽：<strong id="countdown-days" class="font-black underline decoration-coral decoration-2">計算中...</strong>（15 週衝刺倒數）
+        </span>
+      </div>
+
+      <!-- 圓角主行動按鈕 (仿 CONFERIR 按鈕) -->
+      <div class="mt-5">
+        <a href="#cutoffs" class="inline-flex items-center justify-center bg-offWhite hover:bg-ink hover:text-offWhite text-ink font-extrabold text-sm sm:text-base tracking-wider px-10 py-4 rounded-full border-[1.5px] border-ink shadow-pill transition-all duration-200 active:translate-y-0.5">
+          開始 15 週訓練計畫
+        </a>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: 普悠瑪 113 關門點與雙人配速拆解 -->
+    <!-- ========================================== -->
+    <section id="cutoffs" class="scroll-mt-20 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-[2px] border-ink pb-4 gap-2">
+        <div>
+          <span class="inline-block bg-coral text-white text-xs font-black px-2.5 py-0.5 rounded-full border border-ink mb-2">STEP 01 · KNOW THE RULES</span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight">普悠瑪 113 關門點與完賽時間分配</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <p class="text-xs sm:text-sm font-bold text-ink/70">總距離 113KM = 游泳 1.9K + 自由車 90K + 路跑 21.1K</p>
+          <button type="button" onclick="toggleBlock('block-cutoffs', this)" class="collapse-btn no-print shrink-0 self-start sm:self-auto inline-flex items-center gap-1 bg-offWhite hover:bg-ink hover:text-white text-xs font-black px-3.5 py-1.5 rounded-full border-[1.5px] border-ink transition-colors">展開 ▾</button>
+        </div>
+      </div>
+
+      <!-- 關門時間卡片組 (競賽組 vs 挑戰組) -->
+      <div id="block-cutoffs" class="collapsible-body is-collapsed grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- 競賽組卡片 -->
+        <div class="bg-cardPaper border-[2px] border-ink rounded-2xl overflow-hidden shadow-hard">
+          <div class="bg-ink text-offWhite px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-coral"></span>
+              <h3 class="font-black text-base sm:text-lg tracking-wide">113 公里｜競賽組關門時限</h3>
+            </div>
+            <span class="bg-coral text-white text-xs font-black px-2.5 py-1 rounded-full">總限時 8:30</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex items-baseline justify-between border-b border-ink/15 pb-3">
+              <span class="text-sm font-bold text-ink/70">總關門時間</span>
+              <span class="num-condensed text-4xl font-black text-ink">8 小時 30 分</span>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center justify-between bg-offWhite p-3 rounded-xl border border-ink/30">
+                <div>
+                  <span class="font-black text-ink">🏊 游泳 1.9K</span>
+                  <p class="text-xs text-ink/65">台東活水湖（均速需快於 4:12/100m）</p>
+                </div>
+                <span class="font-black text-base bg-sandLight px-3 py-1 rounded-lg border border-ink">限 1 小時 20 分</span>
+              </li>
+              <li class="flex items-center justify-between bg-offWhite p-3 rounded-xl border border-ink/30">
+                <div>
+                  <span class="font-black text-ink">🚴 自由車 90K</span>
+                  <p class="text-xs text-ink/65">含 T1 換項，開賽後累計 5 小時 30 分關門</p>
+                </div>
+                <span class="font-black text-base bg-sandLight px-3 py-1 rounded-lg border border-ink">限 4 小時 10 分</span>
+              </li>
+              <li class="flex items-center justify-between bg-offWhite p-3 rounded-xl border border-ink/30">
+                <div>
+                  <span class="font-black text-ink">🏃 路跑 21.1K</span>
+                  <p class="text-xs text-ink/65">含 T2 換項，開賽後 8 小時 30 分內進終點</p>
+                </div>
+                <span class="font-black text-base bg-coral/15 text-coralDark px-3 py-1 rounded-lg border border-ink">總限 8 小時 30 分</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 挑戰組卡片 -->
+        <div class="bg-cardPaper border-[2px] border-ink rounded-2xl overflow-hidden shadow-hard">
+          <div class="bg-offWhite text-ink border-b-[1.5px] border-ink px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sage border border-ink"></span>
+              <h3 class="font-black text-base sm:text-lg tracking-wide">113 公里｜挑戰組關門時限</h3>
+            </div>
+            <span class="bg-sand border border-ink text-ink text-xs font-black px-2.5 py-1 rounded-full">總限時 9:00</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex items-baseline justify-between border-b border-ink/15 pb-3">
+              <span class="text-sm font-bold text-ink/70">總關門時間</span>
+              <span class="num-condensed text-4xl font-black text-ink">9 小時 00 分</span>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center justify-between bg-offWhite p-3 rounded-xl border border-ink/30">
+                <div>
+                  <span class="font-black text-ink">🏊 游泳 1.9K</span>
+                  <p class="text-xs text-ink/65">台東活水湖（均速需快於 5:15/100m）</p>
+                </div>
+                <span class="font-black text-base bg-sandLight px-3 py-1 rounded-lg border border-ink">限 1 小時 40 分</span>
+              </li>
+              <li class="flex items-center justify-between bg-offWhite p-3 rounded-xl border border-ink/30">
+                <div>
+                  <span class="font-black text-ink">🚴 自由車 90K</span>
+                  <p class="text-xs text-ink/65">含 T1 換項，開賽後累計 6 小時 00 分關門</p>
+                </div>
+                <span class="font-black text-base bg-sandLight px-3 py-1 rounded-lg border border-ink">限 4 小時 20 分</span>
+              </li>
+              <li class="flex items-center justify-between bg-offWhite p-3 rounded-xl border border-ink/30">
+                <div>
+                  <span class="font-black text-ink">🏃 路跑 21.1K</span>
+                  <p class="text-xs text-ink/65">含 T2 換項，開賽後 9 小時 00 分內進終點</p>
+                </div>
+                <span class="font-black text-base bg-sand px-3 py-1 rounded-lg border border-ink">總限 9 小時 00 分</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙人目標配速拆解卡片 -->
+      <div class="bg-offWhite border-[2px] border-ink rounded-2xl p-5 sm:p-8 shadow-retro">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-black">🎯 雙人完賽配速策略拆解</h3>
+            <p class="text-xs sm:text-sm text-ink/70 mt-0.5">兩人均以「遠超競賽組 8:30 關門標準」為目標設計 15 週課表</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs font-extrabold bg-coral/15 text-coralDark border border-coral px-3 py-1.5 rounded-full self-start">
+              安全緩衝：小宛 +60分 ｜ 宛公 +120分
+            </span>
+            <button type="button" onclick="toggleBlock('block-pacing', this)" class="collapse-btn no-print shrink-0 self-start sm:self-auto inline-flex items-center gap-1 bg-offWhite hover:bg-ink hover:text-white text-xs font-black px-3.5 py-1.5 rounded-full border-[1.5px] border-ink transition-colors">展開 ▾</button>
+          </div>
+        </div>
+
+        <div id="block-pacing" class="collapsible-body is-collapsed grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <!-- 小宛配速 -->
+          <div class="bg-cardPaper border-[1.5px] border-ink rounded-xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs font-black uppercase text-ink/60">ATHLETE 01 · 穩健安全過關</span>
+                <h4 class="text-lg font-black">小宛｜目標 7 小時 30 分完賽</h4>
+              </div>
+              <span class="num-condensed text-3xl font-black text-ink bg-sand px-3 py-1 rounded-lg border border-ink">7:30:00</span>
+            </div>
+            <!-- 進度比例條 -->
+            <div class="w-full h-4 rounded-full overflow-hidden flex border border-ink mb-4">
+              <div class="bg-sky-600 h-full" style="width: 12.2%" title="游泳 55m"></div>
+              <div class="bg-stone-400 h-full" style="width: 1.8%" title="T1 8m"></div>
+              <div class="bg-amber-500 h-full" style="width: 47.8%" title="單車 3h35m"></div>
+              <div class="bg-stone-400 h-full" style="width: 1.5%" title="T2 7m"></div>
+              <div class="bg-coral h-full" style="width: 36.7%" title="路跑 2h45m"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="bg-offWhite p-2.5 rounded-lg border border-ink/30">
+                <div class="font-bold text-sky-700">🏊 游泳 1.9K</div>
+                <div class="font-black text-base mt-0.5">0:55:00</div>
+                <div class="text-[11px] text-ink/65">均速 ~2:53/100m</div>
+              </div>
+              <div class="bg-offWhite p-2.5 rounded-lg border border-ink/30">
+                <div class="font-bold text-amber-700">🚴 自由車 90K</div>
+                <div class="font-black text-base mt-0.5">3:35:00</div>
+                <div class="text-[11px] text-ink/65">均速 ~25.1 km/h</div>
+              </div>
+              <div class="bg-offWhite p-2.5 rounded-lg border border-ink/30">
+                <div class="font-bold text-coralDark">🏃 路跑 21.1K</div>
+                <div class="font-black text-base mt-0.5">2:45:00</div>
+                <div class="text-[11px] text-ink/65">配速 ~7:49/km</div>
+              </div>
+            </div>
+            <p class="text-xs text-ink/75 mt-3 font-medium">
+              * 含 T1 換項 8 分鐘 + T2 換項 7 分鐘。單車保留體力不爆瓦，半馬採「跑走策略或穩定心率 Zone 2」穩穩進終點。
+            </p>
+          </div>
+
+          <!-- 宛公配速 -->
+          <div class="bg-cardPaper border-[1.5px] border-ink rounded-xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs font-black uppercase text-coral">ATHLETE 02 · 進階破 PB 節奏</span>
+                <h4 class="text-lg font-black">宛公｜目標 6 小時 30 分完賽</h4>
+              </div>
+              <span class="num-condensed text-3xl font-black text-white bg-coral px-3 py-1 rounded-lg border border-ink">6:30:00</span>
+            </div>
+            <!-- 進度比例條 -->
+            <div class="w-full h-4 rounded-full overflow-hidden flex border border-ink mb-4">
+              <div class="bg-sky-600 h-full" style="width: 11.5%" title="游泳 45m"></div>
+              <div class="bg-stone-400 h-full" style="width: 1.3%" title="T1 5m"></div>
+              <div class="bg-amber-500 h-full" style="width: 48.7%" title="單車 3h10m"></div>
+              <div class="bg-stone-400 h-full" style="width: 1.3%" title="T2 5m"></div>
+              <div class="bg-coral h-full" style="width: 37.2%" title="路跑 2h25m"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="bg-offWhite p-2.5 rounded-lg border border-ink/30">
+                <div class="font-bold text-sky-700">🏊 游泳 1.9K</div>
+                <div class="font-black text-base mt-0.5">0:45:00</div>
+                <div class="text-[11px] text-ink/65">均速 ~2:22/100m</div>
+              </div>
+              <div class="bg-offWhite p-2.5 rounded-lg border border-ink/30">
+                <div class="font-bold text-amber-700">🚴 自由車 90K</div>
+                <div class="font-black text-base mt-0.5">3:10:00</div>
+                <div class="text-[11px] text-ink/65">均速 ~28.4 km/h</div>
+              </div>
+              <div class="bg-offWhite p-2.5 rounded-lg border border-ink/30">
+                <div class="font-bold text-coralDark">🏃 路跑 21.1K</div>
+                <div class="font-black text-base mt-0.5">2:25:00</div>
+                <div class="text-[11px] text-ink/65">配速 ~6:52/km</div>
+              </div>
+            </div>
+            <p class="text-xs text-ink/75 mt-3 font-medium">
+              * 含 T1 換項 5 分鐘 + T2 換項 5 分鐘。90K 單車維持穩定低風阻巡航，下車前 10 分鐘提高迴轉速喚醒跑感，半馬力拼 Sub 2:25。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: 15 週備賽階段總覽 -->
+    <!-- ========================================== -->
+    <section id="periodization" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-[2px] border-ink pb-4 gap-2">
+        <div>
+          <span class="inline-block bg-ink text-offWhite text-xs font-black px-2.5 py-0.5 rounded-full mb-2">STEP 02 · 15-WEEK ROADMAP</span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight">15 週備賽階段總覽 (2026.12 — 2027.03)</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <p class="text-xs sm:text-sm font-bold text-ink/70">循序漸進 · 避免過度訓練與運動傷害</p>
+          <button type="button" onclick="toggleBlock('block-periodization', this)" class="collapse-btn no-print shrink-0 self-start sm:self-auto inline-flex items-center gap-1 bg-offWhite hover:bg-ink hover:text-white text-xs font-black px-3.5 py-1.5 rounded-full border-[1.5px] border-ink transition-colors">展開 ▾</button>
+        </div>
+      </div>
+
+      <div id="block-periodization" class="collapsible-body is-collapsed grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        <!-- 啟動期 -->
+        <div class="bg-cardPaper border-[2px] border-ink rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="num-condensed text-3xl font-black text-coral">START</span>
+              <span class="text-xs font-bold bg-sandLight border border-ink px-2.5 py-0.5 rounded-full">W1 – W3</span>
+            </div>
+            <h3 class="text-lg font-black mb-2">啟動與作息適應期</h3>
+            <p class="text-xs text-ink/75 leading-relaxed mb-4">
+              <strong>2026/12/14 – 2027/01/03</strong><br/>
+              訓練量比打底期再輕 2–3 成，先把每週 5–6 天的練習排進生活。三項都只求動作順、不求快，平穩跨過聖誕與跨年，W4 再接上正式課表。
+            </p>
+          </div>
+          <div class="bg-offWhite border border-ink/30 rounded-xl p-3 text-xs space-y-1">
+            <div class="font-black text-ink">📌 本期關鍵里程碑：</div>
+            <div>• 小宛：連續游泳 400m / 長騎 35K</div>
+            <div>• 宛公：連續游泳 1200m / 長騎 50K</div>
+          </div>
+        </div>
+
+        <!-- Month 1 -->
+        <div class="bg-cardPaper border-[2px] border-ink rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="num-condensed text-3xl font-black text-coral">MONTH 01</span>
+              <span class="text-xs font-bold bg-sandLight border border-ink px-2.5 py-0.5 rounded-full">W4 – W7</span>
+            </div>
+            <h3 class="text-lg font-black mb-2">有氧打底與動作建立期</h3>
+            <p class="text-xs text-ink/75 leading-relaxed mb-4">
+              <strong>2027/01/04 – 2027/01/31</strong><br/>
+              建立每週 5–6 天規律訓練習慣。游泳修正換氣與自由式滑水效率；單車建立 85–90 rpm 穩定迴轉速；路跑以低心率 Zone 2 累積肌腱韌帶強度。
+            </p>
+          </div>
+          <div class="bg-offWhite border border-ink/30 rounded-xl p-3 text-xs space-y-1">
+            <div class="font-black text-ink">📌 本月關鍵里程碑：</div>
+            <div>• 小宛：連續游泳 1000m / 長騎 50K</div>
+            <div>• 宛公：連續游泳 1500m / 長騎 65K</div>
+          </div>
+        </div>
+
+        <!-- Month 2 -->
+        <div class="bg-cardPaper border-[2px] border-ink rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="num-condensed text-3xl font-black text-coral">MONTH 02</span>
+              <span class="text-xs font-bold bg-sandLight border border-ink px-2.5 py-0.5 rounded-full">W8 – W11</span>
+            </div>
+            <h3 class="text-lg font-black mb-2">專項耐力與長距離堆疊期</h3>
+            <p class="text-xs text-ink/75 leading-relaxed mb-4">
+              <strong>2027/02/01 – 2027/02/28</strong><br/>
+              賽前最紮實的「吃課表黃金月」。週末加入「磚式訓練 (Brick Workout 騎車接跑步)」，讓雙腿適應下車後的沉重感，並拉長單車與路跑單次距離。
+            </p>
+          </div>
+          <div class="bg-offWhite border border-ink/30 rounded-xl p-3 text-xs space-y-1">
+            <div class="font-black text-ink">📌 本月關鍵里程碑：</div>
+            <div>• 小宛：長騎 75K + 轉換跑 5K / LSD 16K</div>
+            <div>• 宛公：長騎 85K + 轉換跑 8K / LSD 18K</div>
+          </div>
+        </div>
+
+        <!-- Month 3 -->
+        <div class="bg-cardPaper border-[2px] border-ink rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="num-condensed text-3xl font-black text-coral">MONTH 03</span>
+              <span class="text-xs font-bold bg-coral text-white border border-ink px-2.5 py-0.5 rounded-full">W12 – W15</span>
+            </div>
+            <h3 class="text-lg font-black mb-2">模擬實戰與賽前減量期</h3>
+            <p class="text-xs text-ink/75 leading-relaxed mb-4">
+              <strong>2027/03/01 – 2027/03/28</strong><br/>
+              W12–W13 進行半程模擬賽與補給實測（測試每小時 1 包能量膠 + 電解質鹽錠腸胃耐受度）；W14–W15 啟動 Taper 賽前減量，保留體能迎接比賽日！
+            </p>
+          </div>
+          <div class="bg-offWhite border border-ink/30 rounded-xl p-3 text-xs space-y-1">
+            <div class="font-black text-ink">📌 本月關鍵里程碑：</div>
+            <div>• W13 模擬賽：泳 1.5K + 騎 65K + 跑 10K</div>
+            <div>• W15 賽前週：減量 50%、裝備檢查、前進台東</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SECTION 3: 互動式雙人專屬 15 週課表 -->
+    <!-- ========================================== -->
+    <section id="schedule" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-[2px] border-ink pb-4 gap-3">
+        <div>
+          <span class="inline-block bg-coral text-white text-xs font-black px-2.5 py-0.5 rounded-full border border-ink mb-2">STEP 03 · INTERACTIVE SCHEDULE</span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight">雙人 15 週專屬備賽課表 (完整版)</h2>
+        </div>
+        <button onclick="window.print()" class="no-print self-start sm:self-auto inline-flex items-center gap-1.5 bg-offWhite hover:bg-ink hover:text-white text-xs font-bold px-3.5 py-2 rounded-full border-[1.5px] border-ink transition-colors">
+          🖨️ 列印 / 存成 PDF
+        </button>
+      </div>
+
+      <!-- 選手切換膠囊按鈕列 -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-cardPaper border-[2px] border-ink rounded-2xl p-3 sm:p-4 shadow-sm no-print">
+        <div class="flex flex-wrap gap-2">
+          <button id="tab-xiaowan" onclick="switchAthlete('xiaowan')" class="athlete-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-black border-[1.5px] border-ink transition-all bg-ink text-offWhite shadow-sm">
+            👩 小宛｜7.5 小時完賽課表
+          </button>
+          <button id="tab-wangong" onclick="switchAthlete('wangong')" class="athlete-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-black border-[1.5px] border-ink transition-all bg-offWhite text-ink hover:bg-sandLight">
+            👨 宛公｜6.5 小時完賽課表
+          </button>
+          <button id="tab-compare" onclick="switchAthlete('compare')" class="athlete-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-black border-[1.5px] border-ink transition-all bg-offWhite text-ink hover:bg-sandLight">
+            ⚡ 雙人週末重點對照
+          </button>
+        </div>
+
+        <!-- 完成度統計條 -->
+        <div class="flex items-center gap-3 text-xs font-bold">
+          <span>訓練打卡進度：</span>
+          <div class="w-28 sm:w-36 h-3 bg-sand rounded-full border border-ink overflow-hidden">
+            <div id="progress-bar" class="h-full bg-coral transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="progress-text" class="font-black text-coral">0%</span>
+        </div>
+      </div>
+
+      <!-- 月份篩選器 (僅在單人課表模式顯示) -->
+      <div id="month-filter-bar" class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div id="week-btn-row" class="flex flex-nowrap md:flex-wrap gap-2 w-full md:w-auto min-w-0 overflow-x-auto md:overflow-visible pb-1 md:pb-0">
+          <button id="btn-all-weeks" onclick="switchMonth('all')" class="month-btn shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-extrabold border-[1.5px] border-ink bg-offWhite text-ink hover:bg-sandLight">
+            全部 15 週
+          </button>
+          <span id="week-btns" class="contents"></span>
+        </div>
+        <button onclick="resetCheckboxes()" class="text-xs font-bold text-ink/60 hover:text-coral underline">
+          重置本選手打卡紀錄
+        </button>
+      </div>
+
+      <!-- 本週課表 (依今天日期自動定位，可前後切換) -->
+      <div id="week-view" class="hidden md:block bg-cardPaper border-[2px] border-ink rounded-2xl overflow-hidden shadow-retro no-print"></div>
+
+      <!-- 動態課表渲染容器 -->
+      <div id="schedule-container" class="space-y-6">
+        <!-- 由 JavaScript 動態生成 15 週課表或雙人對照表 -->
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SECTION 4: 互動式 113 完賽時間模擬計算機 -->
+    <!-- ========================================== -->
+    <section id="simulator" class="scroll-mt-20 space-y-6 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-[2px] border-ink pb-4 gap-2">
+        <div>
+          <span class="inline-block bg-ink text-offWhite text-xs font-black px-2.5 py-0.5 rounded-full mb-2">STEP 04 · RACE DAY SIMULATOR</span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight">113 完賽時間與關門安全邊際模擬器</h2>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="loadPreset('xiaowan')" class="text-xs font-black bg-offWhite hover:bg-sand border border-ink px-3 py-1.5 rounded-full">代入小宛 7.5H</button>
+          <button onclick="loadPreset('wangong')" class="text-xs font-black bg-coral text-white hover:bg-coralDark border border-ink px-3 py-1.5 rounded-full">代入宛公 6.5H</button>
+        </div>
+      </div>
+
+      <div class="bg-cardPaper border-[2px] border-ink rounded-2xl p-5 sm:p-8 shadow-retro grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- 左側滑桿控制區 -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- 游泳 -->
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-black mb-1.5">
+              <span>🏊 游泳 1.9K（競賽限 80 分 / 挑戰限 100 分）</span>
+              <span id="sim-swim-val" class="text-coral">55 分鐘 (2:53/100m)</span>
+            </div>
+            <input type="range" id="sim-swim" min="35" max="100" value="55" oninput="updateSimulator()" class="w-full" />
+          </div>
+
+          <!-- 單車 -->
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-black mb-1.5">
+              <span>🚴 自由車 90K（含換項累計限 330 分）</span>
+              <span id="sim-bike-val" class="text-coral">215 分鐘 / 3:35 (25.1 km/h)</span>
+            </div>
+            <input type="range" id="sim-bike" min="150" max="270" value="215" oninput="updateSimulator()" class="w-full" />
+          </div>
+
+          <!-- 路跑 -->
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-black mb-1.5">
+              <span>🏃 路跑 21.1K</span>
+              <span id="sim-run-val" class="text-coral">165 分鐘 / 2:45 (7:49/km)</span>
+            </div>
+            <input type="range" id="sim-run" min="105" max="210" value="165" oninput="updateSimulator()" class="w-full" />
+          </div>
+
+          <!-- T1 + T2 -->
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-black mb-1.5">
+              <span>⚡ T1 + T2 總換項時間</span>
+              <span id="sim-trans-val" class="text-coral">15 分鐘</span>
+            </div>
+            <input type="range" id="sim-trans" min="4" max="25" value="15" oninput="updateSimulator()" class="w-full" />
+          </div>
+        </div>
+
+        <!-- 右側即時結果顯示視窗 -->
+        <div class="lg:col-span-5 bg-offWhite border-[2px] border-ink rounded-2xl p-6 text-center space-y-4">
+          <div class="text-xs font-black uppercase tracking-widest text-ink/60">ESTIMATED FINISH TIME</div>
+          <div id="sim-total-display" class="num-condensed text-6xl font-black text-ink">7:30:00</div>
+          
+          <div id="sim-status-badges" class="space-y-2 pt-2 border-t border-ink/15 text-xs font-bold">
+            <!-- 動態判斷是否過關 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t-[2px] border-ink bg-cardPaper py-8 px-4 text-center text-xs text-ink/75">
+    <p class="font-black text-ink text-sm mb-1">備戰普悠瑪 113｜小宛 7.5H & 宛公 6.5H 素人變鐵人計畫</p>
+    <p>備註：競賽組總限時 8 小時 30 分（泳 1:20 / 車 4:10）；挑戰組總限時 9 小時（泳 1:40 / 車 4:20）。請依實際身體狀況調整訓練強度。</p>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT 互動邏輯與 15 週完整課表資料庫 -->
+  <!-- ========================================== -->
+  <script>
+    // 1. 倒數計時計算 (目標：2027年3月28日)
+    function updateCountdown() {
+      const raceDate = new Date('2027-03-28T06:00:00+08:00');
+      const diffTime = raceDate - new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+
+      // 下方膠囊：剩餘天數
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      set('countdown-days', diffTime > 0 ? `還剩 ${diffDays} 天` : '比賽日到來！加油！');
+
+      // 相片上的倒數：天 / 時 / 分 / 秒
+      if (diffTime <= 0) {
+        set('cd-label', '普悠瑪 113 比賽日到來！');
+        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => set(id, '00'));
+        return;
+      }
+      const s = Math.floor(diffTime / 1000);
+      set('cd-days', Math.floor(s / 86400));
+      set('cd-hours', pad(Math.floor(s % 86400 / 3600)));
+      set('cd-mins', pad(Math.floor(s % 3600 / 60)));
+      set('cd-secs', pad(s % 60));
+    }
+
+    // 2. 完整 15 週課表資料庫 (小宛 7.5H vs 宛公 6.5H)
+    const trainingData = {
+      xiaowan: {
+        name: '小宛 (7.5 小時完賽)',
+        badgeColor: 'bg-ink text-offWhite',
+        weeks: [
+          {
+            week: 1, sid: 'p1', month: 0, title: 'W1｜重新啟動・動作暖機', hours: '4.0 小時＋台北馬', focus: '三項強度全部放低',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '熱身 200m + 打水板 4x25m + 輕鬆游 300m（共 600m）' },
+              { d: '週三', type: '路跑', desc: '輕鬆跑 6K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '100m x 6（休 30 秒，共 600m）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（85 rpm 輕齒比）' },
+              { d: '週日', type: '比賽', desc: '台北馬拉松 全馬 42.195K' }
+            ]
+          },
+          {
+            week: 2, sid: 'p2', month: 0, title: 'W2｜三項節奏適應', hours: '5.5 小時', focus: '週一到週三全馬後恢復',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '輕鬆游 500m，不計時' },
+              { d: '週三', type: '路跑', desc: '恢復慢跑 3-4K 或快走 30 分鐘' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '150m x 5（休 30 秒，共 750m）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（85-90 rpm）' },
+              { d: '週日', type: '單車', desc: '騎 35K（均速 22-23 km/h）' }
+            ]
+          },
+          {
+            week: 3, sid: 'p3', month: 0, title: 'W3｜跨年銜接週', hours: '4.5 小時＋新北半馬', focus: '練習量接近打底期',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '熱身 200m + 連續游 400m + 輕鬆游 200m（共 800m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 8K（Zone 2）' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '200m x 4（休 30 秒，共 800m；元旦泳池休館就提前到週四）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（85-90 rpm）' },
+              { d: '週日', type: '比賽', desc: '新北馬拉松 半馬 21K' }
+            ]
+          },
+          {
+            week: 4, sid: 'w1', month: 1, title: 'W4｜喚醒三項基礎與規律作息', hours: '6.0 小時', focus: 'Zone 2 為主，游泳專注吐氣',
+            days: [
+              { d: '週一', type: '單車', desc: '騎腳踏車通勤（本週一重訓課取消）' },
+              { d: '週二', type: '游泳', desc: '熱身 200m + 單手划水 4x50m + 輕鬆游 600m（共 1,000m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 10K（7:45-8:10/km）' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '200m x 5（休 30 秒，共 1,000m）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（85-90 rpm 輕齒比）' },
+              { d: '週日', type: '單車', desc: '長騎 40K（均速 22-24 km/h，每 20 分鐘喝水）' }
+            ]
+          },
+          {
+            week: 5, sid: 'w2', month: 1, title: 'W5｜游泳距離延伸與核心穩定', hours: '7.5 小時', focus: '拉長連續游距離',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '熱身 200m + 連續游 800m + 輕鬆游 200m（共 1,200m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 12K（Zone 2）' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '400m x 3（每 6 划抬頭定位一次）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（練空力握把與拿水壺）' },
+              { d: '週日', type: '單車', desc: '長騎 50K（均速 23-25 km/h，緩起伏路線）' }
+            ]
+          },
+          {
+            week: 6, sid: 'w3', month: 1, title: 'W6｜初次磚式轉換體驗', hours: '8.0 小時', focus: '第一次騎完接跑',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '連續游 1,000m + 200m x 2（共 1,400m）' },
+              { d: '週三', type: '路跑', desc: '恢復跑 8K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '輕鬆游 1,200m' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（穿插 5 x 3 分鐘 95 rpm）' },
+              { d: '週日', type: '磚式', desc: '騎 55K + 轉換跑 3K（5 分鐘內換鞋）' }
+            ]
+          },
+          {
+            week: 7, sid: 'w4', month: 1, title: 'W7｜第一個月減量恢復週', hours: '6.5 小時', focus: '減量 25% 恢復週',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '輕鬆技術游 1,000m，不計時' },
+              { d: '週三', type: '路跑', desc: '有氧跑 10K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '休息', desc: '休息 + 單車胎壓與鏈條保養' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（Zone 1-2）' },
+              { d: '週日', type: '單車', desc: '輕鬆騎 45K' }
+            ]
+          },
+          {
+            week: 8, sid: 'w5', month: 2, title: 'W8｜突破 1,500m 游泳與單車續航', hours: '9.0 小時', focus: '拉長距離，練能量補給',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '熱身 200m + 連續游 1,500m（約 2:50/100m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 14K（練跑中補水、鹽錠）' },
+              { d: '週四', type: '游泳', desc: '400m x 4（休 40 秒，共 1,600m）' },
+              { d: '週五', type: '路跑', desc: '早上輕鬆跑 30 分鐘（Zone 2）' },
+              { d: '週六', type: '單車', desc: '不上重訓課｜13:00 後騎 60 分鐘（均速 25 km/h，不要騎太累）' },
+              { d: '週日', type: '磚式', desc: '騎 65K（吃 2 包能量膠）+ 轉換跑 4K' }
+            ]
+          },
+          {
+            week: 9, sid: 'w6', month: 2, title: 'W9｜達成 1,900m 比賽距離門檻', hours: '8.0 小時', focus: '第一次游完 1,900m',
+            days: [
+              { d: '週一', type: '休息', desc: '休息（健身房休館）' },
+              { d: '週二', type: '休息', desc: '休息（泳池休館，游泳測驗移到週四）' },
+              { d: '週三', type: '路跑', desc: '恢復跑 10K' },
+              { d: '週四', type: '游泳', desc: '熱身 200m + 連續游 1,900m 測驗（週二泳池休館，移到今天）' },
+              { d: '週五', type: '游泳', desc: '輕鬆游 1,200m + 練抬頭定位' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（緩坡重齒坐踩 4 x 5 分鐘）' },
+              { d: '週日', type: '磚式', desc: '騎 75K（均速 25 km/h）+ 轉換跑 5K' }
+            ]
+          },
+          {
+            week: 10, sid: 'w7', month: 2, title: 'W10｜巔峰耐力週（最長單車與半馬前哨）', hours: '10.0 小時', focus: '訓練量最高的一週',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '500m x 4（2:50/100m，共 2,000m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 16K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '連續游 1,500m（不碰牆轉身）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（輕鬆有氧）' },
+              { d: '週日', type: '單車', desc: '騎 85K（每 45 分鐘 1 包能量膠）' }
+            ]
+          },
+          {
+            week: 11, sid: 'w8', month: 2, title: 'W11｜第二個月減量恢復週', hours: '7.5 小時', focus: '減量恢復週',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '改早上游：輕鬆技術游 1,200m' },
+              { d: '週三', type: '路跑', desc: '輕鬆跑 10K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '休息', desc: '休息 + 單車賽前大保養' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（輕鬆騎）' },
+              { d: '週日', type: '磚式', desc: '騎 50K + 轉換跑 4K' }
+            ]
+          },
+          {
+            week: 12, sid: 'w9', month: 3, title: 'W12｜比賽配速鎖定與換項演練', hours: '9.5 小時', focus: '穿比賽三鐵服測試摩擦',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '1,900m 比賽節奏游（前 400m 放慢）' },
+              { d: '週三', type: '路跑', desc: '長跑 13K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '1,200m 輕鬆游' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（巡航）+ 練 T1/T2 換裝' },
+              { d: '週日', type: '磚式', desc: '騎 70K（穿比賽三鐵服）+ 轉換跑 6K' }
+            ]
+          },
+          {
+            week: 13, sid: 'w10', month: 3, title: 'W13｜普悠瑪 113 模擬實戰週', hours: '9.0 小時', focus: '70% 距離模擬賽，驗證補給與裝備',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '1,500m 穩態游' },
+              { d: '週三', type: '路跑', desc: '輕鬆跑 6K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '休息', desc: '休息，準備模擬賽裝備' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課（重量減半）｜晚上騎 15-20K 輕鬆踩' },
+              { d: '週日', type: '模擬賽', desc: '113 模擬賽：游 1.5K + 騎 65K + 跑 10K（實測補給）' }
+            ]
+          },
+          {
+            week: 14, sid: 'w11', month: 3, title: 'W14｜賽前減量期 Taper（第一週）', hours: '5.5 小時', focus: '減量一半，保留少量比賽配速',
+            days: [
+              { d: '週一', type: '休息', desc: '完全休息（重訓課暫停）' },
+              { d: '週二', type: '游泳', desc: '1,200m（含 3 x 200m 比賽配速）' },
+              { d: '週三', type: '路跑', desc: '輕鬆跑 7K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '800m 輕鬆游' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（平路輕鬆騎）' },
+              { d: '週日', type: '磚式', desc: '騎 35K + 轉換跑 3K' }
+            ]
+          },
+          {
+            week: 15, sid: 'w12', month: 3, title: 'W15｜決戰普悠瑪 113！前進台東！', hours: '1.5 小時＋普悠瑪', focus: '睡飽、肝醣超補',
+            days: [
+              { d: '週一', type: '休息', desc: '完全休息 + 整理裝備清單' },
+              { d: '週二', type: '游泳', desc: '輕鬆游 800m' },
+              { d: '週三', type: '路跑', desc: '輕鬆跑 4K + 伸展' },
+              { d: '週四', type: '單車', desc: '轉腿 30 分鐘 + 單車裝箱' },
+              { d: '週五', type: '移動', desc: '出發台東：報到、領物資、勘查路線' },
+              { d: '週六', type: '交車', desc: '活水湖試游 15 分鐘 + 交車' },
+              { d: '週日', type: '比賽日', desc: '普悠瑪 113 比賽日｜目標 7:30 內完賽' }
+            ]
+          }
+        ]
+      },
+      wangong: {
+        name: '宛公 (6.5 小時完賽)',
+        badgeColor: 'bg-coral text-white',
+        weeks: [
+          {
+            week: 1, sid: 'p1', month: 0, title: 'W1｜重新啟動・動作暖機', hours: '4.5 小時＋台北馬', focus: '強度全部壓在 Zone 2',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '熱身 200m + 100m x 6（2:30/100m，休 20 秒）+ 緩和 100m（共 900m）' },
+              { d: '週三', type: '路跑', desc: '有氧跑 8K（6:50-7:10/km）' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '連續游 800m + 輕鬆游 200m（共 1,000m）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（90 rpm，約 26 km/h）' },
+              { d: '週日', type: '比賽', desc: '台北馬拉松 全馬 42.195K' }
+            ]
+          },
+          {
+            week: 2, sid: 'p2', month: 0, title: 'W2｜三項節奏適應', hours: '5.5 小時', focus: '週一到週三全馬後恢復',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '輕鬆游 800m，不計時' },
+              { d: '週三', type: '路跑', desc: '恢復慢跑 4-5K 或快走 30 分鐘' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '連續游 1,000m + 輕鬆游 200m（共 1,200m）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（90 rpm）' },
+              { d: '週日', type: '單車', desc: '長騎 45K（均速 25-27 km/h）' }
+            ]
+          },
+          {
+            week: 3, sid: 'p3', month: 0, title: 'W3｜跨年銜接週', hours: '5.0 小時＋新北半馬', focus: '練習量接近打底期',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '熱身 300m + 300m x 3（休 20 秒）+ 緩和 100m（共 1,300m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 10K（Zone 2）' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '連續游 1,200m + 緩和 100m（共 1,300m；元旦泳池休館就提前到週四）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（90 rpm）' },
+              { d: '週日', type: '比賽', desc: '新北馬拉松 半馬 21K' }
+            ]
+          },
+          {
+            week: 4, sid: 'w1', month: 1, title: 'W4｜建立高效率有氧引擎', hours: '6.5 小時', focus: '穩定划頻，單車 27+ km/h 巡航',
+            days: [
+              { d: '週一', type: '單車', desc: '騎腳踏車通勤（本週一重訓課取消）' },
+              { d: '週二', type: '游泳', desc: '熱身 300m + 200m x 5（2:20/100m，休 20 秒）+ 緩和 200m（共 1,500m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 12K（6:45-7:00/km）' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '熱身 200m + 連續游 1,200m + 緩和 100m（共 1,500m）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（90 rpm，均速 27-28 km/h）' },
+              { d: '週日', type: '單車', desc: '長騎 55K（均速 26-28 km/h，練低風阻姿勢）' }
+            ]
+          },
+          {
+            week: 5, sid: 'w2', month: 1, title: 'W5｜巡航速度建立與節奏跑', hours: '8.0 小時', focus: '加入節奏刺激',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '400m x 4（2:20/100m，休 30 秒）+ 緩和 200m（共 1,800m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 14K（步頻 175+ spm）' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '連續游 1,500m（每 6 划抬頭定位一次）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（Sweet Spot：10 分鐘 30 km/h + 5 分鐘輕踩 x 3）' },
+              { d: '週日', type: '單車', desc: '長騎 65K（均速 27-28 km/h，不離座爬坡）' }
+            ]
+          },
+          {
+            week: 6, sid: 'w3', month: 1, title: 'W6｜高效率磚式轉換訓練', hours: '8.5 小時', focus: '下車後直接跑 6:40/km',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '熱身 200m + 連續游 1,900m（45 分鐘內）' },
+              { d: '週三', type: '路跑', desc: '恢復跑 10K（Zone 2）' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '輕鬆游 1,400m（高肘抱水）' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（練趴把姿勢與補水）' },
+              { d: '週日', type: '磚式', desc: '長騎 70K（均速 28 km/h）+ 轉換跑 5K（前 2K 拉高步頻）' }
+            ]
+          },
+          {
+            week: 7, sid: 'w4', month: 1, title: 'W7｜第一個月減量超補償週', hours: '6.0 小時', focus: '減量恢復週',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '技術游 1,200m（划手板／浮球）' },
+              { d: '週三', type: '路跑', desc: '有氧跑 11K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '休息', desc: '休息 + 單車變速與煞車調整' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（輕鬆轉腿）' },
+              { d: '週日', type: '單車', desc: '輕鬆騎 50K' }
+            ]
+          },
+          {
+            week: 8, sid: 'w5', month: 2, title: 'W8｜強化 90K 單車抗風耐力', hours: '9.5 小時', focus: '強化逆風持續輸出',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '500m x 4（2:18/100m，休 30 秒，共 2,000m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 16K（後 4K 漸速至 6:40/km）' },
+              { d: '週四', type: '游泳', desc: '連續游 1,600m' },
+              { d: '週五', type: '路跑', desc: '早上輕鬆跑 30 分鐘（Zone 2）' },
+              { d: '週六', type: '單車', desc: '不上重訓課｜13:00 後騎 75 分鐘（重齒 80 rpm 3 x 12 分鐘，不要騎太累）' },
+              { d: '週日', type: '磚式', desc: '騎 80K（均速 28.5 km/h）+ 轉換跑 6K（6:45/km）' }
+            ]
+          },
+          {
+            week: 9, sid: 'w6', month: 2, title: 'W9｜長距離磚式與高強度耐受', hours: '8.0 小時', focus: '疲勞下穩住配速',
+            days: [
+              { d: '週一', type: '休息', desc: '休息（健身房休館）' },
+              { d: '週二', type: '休息', desc: '休息（泳池休館，游泳測驗移到週四）' },
+              { d: '週三', type: '路跑', desc: '恢復跑 12K' },
+              { d: '週四', type: '游泳', desc: '連續游 2,000m 測驗（目標 46-47 分鐘；週二泳池休館，移到今天）' },
+              { d: '週五', type: '游泳', desc: '輕鬆游 1,400m' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（92-95 rpm）' },
+              { d: '週日', type: '磚式', desc: '騎 85K + 轉換跑 8K（實測補給與鹽錠）' }
+            ]
+          },
+          {
+            week: 10, sid: 'w7', month: 2, title: 'W10｜巔峰訓練量週（90K 完整單車距離）', hours: '9.0 小時', focus: '完成 90K 長騎與 18K 長跑',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '1,000m x 2（2:18/100m）+ 緩和 200m（共 2,200m）' },
+              { d: '週三', type: '路跑', desc: 'LSD 18K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '1,500m 開放水域定位游' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（輕鬆有氧）' },
+              { d: '週日', type: '單車', desc: '騎 90K（目標 3:08-3:12）' }
+            ]
+          },
+          {
+            week: 11, sid: 'w8', month: 2, title: 'W11｜第二個月減量恢復週', hours: '7.0 小時', focus: '減量恢復週',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '改早上游：輕鬆游 1,400m' },
+              { d: '週三', type: '路跑', desc: '有氧跑 12K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '休息', desc: '休息 + 傳動系統與輪組檢查' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（輕鬆騎）' },
+              { d: '週日', type: '磚式', desc: '單車 55K + 轉換跑 5K' }
+            ]
+          },
+          {
+            week: 12, sid: 'w9', month: 3, title: 'W12｜賽道配速精準化與快速換項', hours: '9.0 小時', focus: 'T1+T2 壓在 10 分鐘內',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '1,900m 比賽配速游（目標 44-45 分鐘）' },
+              { d: '週三', type: '路跑', desc: '長跑 14K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '1,400m 輕鬆游' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（巡航）+ 練卡鞋快穿快脫' },
+              { d: '週日', type: '磚式', desc: '騎 75K（均速 28.5 km/h）+ 轉換跑 7K' }
+            ]
+          },
+          {
+            week: 13, sid: 'w10', month: 3, title: 'W13｜普悠瑪 113 模擬實戰週', hours: '8.5 小時', focus: '檢驗配速與補給時機',
+            days: [
+              { d: '週一', type: '重訓', desc: '晚上重訓課' },
+              { d: '週二', type: '游泳', desc: '1,500m 穩態游' },
+              { d: '週三', type: '路跑', desc: '輕鬆跑 7K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '休息', desc: '休息，準備模擬賽補給' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課（重量減半）｜晚上騎 15-20K 輕鬆踩' },
+              { d: '週日', type: '模擬賽', desc: '113 模擬賽：游 1.5K + 騎 70K + 跑 12K（比賽配速）' }
+            ]
+          },
+          {
+            week: 14, sid: 'w11', month: 3, title: 'W14｜賽前減量期 Taper（第一週）', hours: '5.5 小時', focus: '減量，保留短時間強度',
+            days: [
+              { d: '週一', type: '休息', desc: '完全休息（重訓課暫停）' },
+              { d: '週二', type: '游泳', desc: '1,400m（含 4 x 200m 比賽配速）' },
+              { d: '週三', type: '路跑', desc: '輕鬆跑 8K' },
+              { d: '週四', type: '休息', desc: '完全休息' },
+              { d: '週五', type: '游泳', desc: '1,000m 輕鬆游' },
+              { d: '週六', type: '重訓＋騎車', desc: '早上重訓課｜晚上騎 15-20K（穿插 3 x 3 分鐘目標均速）' },
+              { d: '週日', type: '磚式', desc: '騎 40K + 轉換跑 4K' }
+            ]
+          },
+          {
+            week: 15, sid: 'w12', month: 3, title: 'W15｜決戰普悠瑪 113！破 6.5 小時衝線！', hours: '1.5 小時＋普悠瑪', focus: '肝醣超補、確認轉換區動線',
+            days: [
+              { d: '週一', type: '休息', desc: '完全休息 + 裝備清單總點檢' },
+              { d: '週二', type: '游泳', desc: '輕鬆游 1,000m' },
+              { d: '週三', type: '路跑', desc: '輕鬆跑 5K + 動態伸展' },
+              { d: '週四', type: '單車', desc: '轉腿 30 分鐘 + 單車打包' },
+              { d: '週五', type: '移動', desc: '出發台東：報到、確認轉換區動線' },
+              { d: '週六', type: '交車', desc: '活水湖試游 + 交車' },
+              { d: '週日', type: '比賽日', desc: '普悠瑪 113 比賽日｜目標 6:30 內完賽' }
+            ]
+          }
+        ]
+      }
+    };
+
+    // 狀態管理
+    let currentAthlete = 'xiaowan';
+    let currentMonth = 'week'; // 'week'＝跟著上方週表只顯示一週；'all'＝全部 15 週
+    const STORAGE_KEY = 'puyuma_113_checked_v1';
+
+    function getCheckedState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function toggleSessionCheck(sessionId) {
+      const state = getCheckedState();
+      state[sessionId] = !state[sessionId];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgressBar();
+    }
+
+    function resetCheckboxes() {
+      const state = getCheckedState();
+      Object.keys(state).forEach(key => {
+        if (key.startsWith(currentAthlete + '_')) {
+          delete state[key];
+        }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderSchedule();
+    }
+
+    function updateProgressBar() {
+      if (currentAthlete === 'compare') return;
+      const state = getCheckedState();
+      const weeks = trainingData[currentAthlete].weeks;
+      const totalSessions = weeks.length * 7; // 15 週 x 7 天 = 105
+      let completed = 0;
+      weeks.forEach(w => {
+        for (let d = 0; d < 7; d++) {
+          if (state[`${currentAthlete}_${w.sid}_d${d}`]) completed++;
+        }
+      });
+      const pct = Math.round((completed / totalSessions) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `${pct}% (${completed}/${totalSessions})`;
+    }
+
+    // 項目標籤顏色輔助函式
+    function getTypeBadgeStyle(type) {
+      switch (type) {
+        case '游泳': return 'bg-sky-100 text-sky-900 border-sky-700';
+        case '單車': return 'bg-amber-100 text-amber-900 border-amber-700';
+        case '路跑': return 'bg-orange-100 text-orange-900 border-orange-700';
+        case '磚式': return 'bg-coral text-white border-ink';
+        case '模擬賽':
+        case '比賽日': return 'bg-ink text-offWhite border-ink';
+        default: return 'bg-sandLight text-ink/80 border-ink/40';
+      }
+    }
+
+    function switchAthlete(athlete) {
+      currentAthlete = athlete;
+      // 更新按鈕樣式
+      document.querySelectorAll('.athlete-tab').forEach(btn => {
+        btn.classList.remove('bg-ink', 'text-offWhite', 'bg-coral', 'text-white');
+        btn.classList.add('bg-offWhite', 'text-ink');
+      });
+
+      const activeBtn = document.getElementById(`tab-${athlete}`);
+      activeBtn.classList.remove('bg-offWhite', 'text-ink');
+      if (athlete === 'wangong') {
+        activeBtn.classList.add('bg-coral', 'text-white');
+      } else {
+        activeBtn.classList.add('bg-ink', 'text-offWhite');
+      }
+
+      // 控制月份篩選列顯示
+      const monthBar = document.getElementById('month-filter-bar');
+      monthBar.style.display = athlete === 'compare' ? 'none' : 'flex';
+
+      renderSchedule();
+    }
+
+    function switchMonth(month) {
+      currentMonth = month;
+      renderSchedule();
+    }
+
+    // 點週次按鈕：上方週表與下方課表一起跳到該週
+    function selectWeek(i) {
+      weekViewIndex = i;
+      currentMonth = 'week';
+      renderSchedule();
+    }
+
+    // 「全部 15 週」+ W1～W15 按鈕；已經過完的週變灰、不能按（上方 ‹ 仍可回看）
+    function renderWeekButtons() {
+      const box = document.getElementById('week-btns');
+      if (!box) return;
+      const planDay = todayPlanDay();
+      const ON = 'bg-coral text-white';
+      const OFF = 'bg-offWhite text-ink hover:bg-sandLight';
+      const allBtn = document.getElementById('btn-all-weeks');
+      allBtn.className = `month-btn shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-extrabold border-[1.5px] border-ink ${currentMonth === 'all' ? ON : OFF}`;
+      box.innerHTML = trainingData.xiaowan.weeks.map((w, i) => {
+        const past = planDay > i * 7 + 6;
+        const active = currentMonth === 'week' && i === weekViewIndex;
+        const look = active ? ON : (past ? 'bg-sand/40 text-ink/35 border-ink/25 cursor-not-allowed' : OFF);
+        return `<button type="button" data-wi="${i}" onclick="selectWeek(${i})" ${past ? 'disabled' : ''} class="month-btn shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-extrabold border-[1.5px] border-ink ${look}">W${w.week} (${md(dayDate(w.week, 0))}起)</button>`;
+      }).join('');
+      const row = document.getElementById('week-btn-row');
+      const act = box.querySelector(`[data-wi="${weekViewIndex}"]`);
+      if (row && act && row.scrollWidth > row.clientWidth) {
+        row.scrollLeft = Math.max(0, act.offsetLeft - row.offsetLeft - 80);
+      }
+    }
+
+    // ---------- 週次日期與本週課表 ----------
+    // W1 週一 = 2026/12/14，W15 週日 = 2027/03/28 比賽日
+    const PLAN_START_UTC = Date.UTC(2026, 11, 14);
+    const DAY_MS = 86400000;
+    const WEEKDAY_NAMES = ['一', '二', '三', '四', '五', '六', '日'];
+    let weekViewIndex = null; // 目前週表顯示第幾週 (0 起算)
+
+    function phaseLabel(month) {
+      return month === 0 ? '啟動期' : `MONTH 0${month}`;
+    }
+
+    function dayDate(weekNo, dayIdx) {
+      return new Date(PLAN_START_UTC + ((weekNo - 1) * 7 + dayIdx) * DAY_MS);
+    }
+
+    function md(dt) {
+      return `${dt.getUTCMonth() + 1}/${dt.getUTCDate()}`;
+    }
+
+    function weekRangeText(weekNo) {
+      return `${md(dayDate(weekNo, 0))}–${md(dayDate(weekNo, 6))}`;
+    }
+
+    // 以台灣時間 (UTC+8) 算今天是計畫的第幾天
+    function todayPlanDay() {
+      const tw = new Date(Date.now() + 8 * 3600000);
+      const todayUTC = Date.UTC(tw.getUTCFullYear(), tw.getUTCMonth(), tw.getUTCDate());
+      return Math.floor((todayUTC - PLAN_START_UTC) / DAY_MS);
+    }
+
+    function currentWeekIndex(total) {
+      const d = todayPlanDay();
+      if (d < 0) return 0;
+      return Math.min(Math.floor(d / 7), total - 1);
+    }
+
+    function shiftWeekView(delta) {
+      const total = trainingData.xiaowan.weeks.length;
+      weekViewIndex = Math.max(0, Math.min(total - 1, weekViewIndex + delta));
+      currentMonth = 'week';
+      renderSchedule();
+    }
+
+    function renderWeekView() {
+      const box = document.getElementById('week-view');
+      if (!box) return;
+      const total = trainingData.xiaowan.weeks.length;
+      const nowIdx = currentWeekIndex(total);
+      if (weekViewIndex === null) weekViewIndex = nowIdx;
+      const i = weekViewIndex;
+      const weekNo = i + 1;
+      const planDay = todayPlanDay();
+      const isThisWeek = planDay >= 0 && Math.floor(planDay / 7) === i;
+      const who = currentAthlete === 'compare' ? ['xiaowan', 'wangong'] : [currentAthlete];
+      const label = isThisWeek ? '本週' : (planDay < 0 && i === 0 ? '第一週（12/14 開始）' : '');
+      const titleRef = trainingData[who[0]].weeks[i].title;
+
+      const cells = WEEKDAY_NAMES.map((wd, d) => {
+        const dt = dayDate(weekNo, d);
+        const isToday = planDay === i * 7 + d;
+        const items = who.map(a => {
+          const day = trainingData[a].weeks[i].days[d];
+          const name = who.length > 1 ? `<span class="font-black text-[11px] text-ink/70">${a === 'xiaowan' ? '小宛' : '宛公'}</span>` : '';
+          return `
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">${name}<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${getTypeBadgeStyle(day.type)}">${day.type}</span></div>
+              <p class="text-xs text-ink/85 leading-snug">${day.desc}</p>
+            </div>`;
+        }).join('');
+        return `
+          <div class="flex md:flex-col gap-3 md:gap-2 p-3 border-b md:border-b-0 md:border-r last:border-0 border-ink/15 ${isToday ? 'ring-[2.5px] ring-inset ring-coral bg-coral/5' : ''}">
+            <div class="w-12 md:w-auto shrink-0 text-center md:text-left">
+              <div class="text-xs font-black ${d >= 5 ? 'text-coral' : 'text-ink/60'}">週${wd}</div>
+              <div class="num-condensed text-xl font-black text-ink">${md(dt)}</div>
+              ${isToday ? '<div class="text-[10px] font-black text-coral">今天</div>' : ''}
+            </div>
+            <div class="flex-1 min-w-0 space-y-2">${items}</div>
+          </div>`;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="bg-ink text-offWhite px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
+          <button type="button" onclick="shiftWeekView(-1)" ${i === 0 ? 'disabled' : ''} class="w-8 h-8 shrink-0 rounded-full border border-offWhite/60 font-black disabled:opacity-25">‹</button>
+          <div class="text-center min-w-0">
+            <div class="font-black text-sm sm:text-base">${label ? label + ' ' : ''}W${weekNo}｜${weekRangeText(weekNo)}</div>
+            <div class="text-[11px] text-sand truncate">${titleRef.replace(/^W\d+｜/, '')}</div>
+          </div>
+          <button type="button" onclick="shiftWeekView(1)" ${i === total - 1 ? 'disabled' : ''} class="w-8 h-8 shrink-0 rounded-full border border-offWhite/60 font-black disabled:opacity-25">›</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-7">${cells}</div>
+      `;
+    }
+
+    // ---------- 區塊收合 ----------
+    function toggleBlock(id, btn) {
+      const el = document.getElementById(id);
+      const collapsed = el.classList.toggle('is-collapsed');
+      btn.textContent = collapsed ? '展開 ▾' : '收合 ▴';
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById('schedule-container');
+      const checkedState = getCheckedState();
+
+      renderWeekView();
+      renderWeekButtons();
+
+      // 雙人週末重點對照模式
+      if (currentAthlete === 'compare') {
+        let rowsHtml = '';
+        for (let i = 0; i < trainingData.xiaowan.weeks.length; i++) {
+          const xw = trainingData.xiaowan.weeks[i];
+          const wg = trainingData.wangong.weeks[i];
+          rowsHtml += `
+            <tr class="border-b border-ink/20 hover:bg-offWhite/70 transition-colors">
+              <td class="p-3 sm:p-4 font-black whitespace-nowrap">
+                <span class="text-coral">W${xw.week}</span>
+                <div class="text-[11px] text-ink/60">${phaseLabel(xw.month)}</div>
+              </td>
+              <td class="p-3 sm:p-4 text-xs sm:text-sm">
+                <div class="font-bold text-ink mb-1">週日：${xw.days[6].desc}</div>
+                <div class="text-ink/75">週三：${xw.days[2].desc}</div>
+                <span class="inline-block mt-1.5 text-[11px] font-bold bg-sandLight px-2 py-0.5 rounded border border-ink/30">週總時數：${xw.hours}</span>
+              </td>
+              <td class="p-3 sm:p-4 text-xs sm:text-sm border-l border-ink/20">
+                <div class="font-bold text-ink mb-1">週日：${wg.days[6].desc}</div>
+                <div class="text-ink/75">週三：${wg.days[2].desc}</div>
+                <span class="inline-block mt-1.5 text-[11px] font-bold bg-coral/15 text-coralDark px-2 py-0.5 rounded border border-coral/40">週總時數：${wg.hours}</span>
+              </td>
+            </tr>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="bg-cardPaper border-[2px] border-ink rounded-2xl overflow-hidden shadow-retro">
+            <div class="bg-ink text-offWhite px-5 py-3.5 flex items-center justify-between">
+              <h3 class="font-black text-sm sm:text-base">⚡ 15 週週末關鍵長距離與磚式訓練對照表</h3>
+              <span class="text-xs text-sand">適合兩人週末一起約練安排路線</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-offWhite border-b-[1.5px] border-ink text-xs font-black uppercase">
+                    <th class="p-3 sm:p-4 w-20">週次</th>
+                    <th class="p-3 sm:p-4">👩 小宛 (7.5H 目標課表)</th>
+                    <th class="p-3 sm:p-4 border-l border-ink/20">👨 宛公 (6.5H 目標課表)</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 單人完整 15 週課表渲染
+      const athleteObj = trainingData[currentAthlete];
+      const filteredWeeks = currentMonth === 'all'
+        ? athleteObj.weeks
+        : [athleteObj.weeks[weekViewIndex]];
+
+      container.innerHTML = filteredWeeks.map(w => {
+        const daysHtml = w.days.map((day, idx) => {
+          const sessionId = `${currentAthlete}_${w.sid}_d${idx}`;
+          const isChecked = !!checkedState[sessionId];
+          const badgeClass = getTypeBadgeStyle(day.type);
+
+          return `
+            <label for="${sessionId}" class="flex items-start gap-3 p-3 rounded-xl border border-ink/20 bg-offWhite hover:border-ink transition-all cursor-pointer select-none ${isChecked ? 'opacity-60 bg-sandLight/60' : ''}">
+              <input 
+                type="checkbox" 
+                id="${sessionId}" 
+                ${isChecked ? 'checked' : ''} 
+                onchange="toggleSessionCheck('${sessionId}'); this.closest('label').classList.toggle('opacity-60')"
+                class="mt-0.5 md:mt-1 w-[22px] h-[22px] md:w-4 md:h-4 accent-coral rounded border-ink cursor-pointer shrink-0"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="font-black text-xs text-ink">${day.d}<span class="md:hidden"> ${md(dayDate(w.week, idx))}</span></span>
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${badgeClass}">${day.type}</span>
+                </div>
+                <p class="text-sm text-ink/90 leading-snug ${isChecked ? 'line-through' : ''}">${day.desc}</p>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-cardPaper border-[2px] border-ink rounded-2xl overflow-hidden shadow-sm">
+            <div class="bg-offWhite border-b-[1.5px] border-ink px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${athleteObj.badgeColor}">${phaseLabel(w.month)}</span>
+                  <h3 class="text-base sm:text-lg font-black text-ink">${w.title}（${weekRangeText(w.week)}）</h3>
+                </div>
+                <p class="text-xs text-ink/70 mt-1">🎯 訓練重點：${w.focus}</p>
+              </div>
+              <div class="self-start sm:self-center shrink-0 bg-sandLight border border-ink px-3 py-1 rounded-full text-xs font-black">
+                預估週時數：${w.hours}
+              </div>
+            </div>
+            <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${daysHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateProgressBar();
+    }
+
+    // 3. 完賽時間模擬計算機邏輯
+    function formatMinutesToHMS(totalMinutes) {
+      const hrs = Math.floor(totalMinutes / 60);
+      const mins = Math.floor(totalMinutes % 60);
+      return `${hrs}:${String(mins).padStart(2, '0')}:00`;
+    }
+
+    function loadPreset(who) {
+      if (who === 'xiaowan') {
+        document.getElementById('sim-swim').value = 55;
+        document.getElementById('sim-bike').value = 215;
+        document.getElementById('sim-run').value = 165;
+        document.getElementById('sim-trans').value = 15;
+      } else {
+        document.getElementById('sim-swim').value = 45;
+        document.getElementById('sim-bike').value = 190;
+        document.getElementById('sim-run').value = 145;
+        document.getElementById('sim-trans').value = 10;
+      }
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const swim = Number(document.getElementById('sim-swim').value);
+      const bike = Number(document.getElementById('sim-bike').value);
+      const run = Number(document.getElementById('sim-run').value);
+      const trans = Number(document.getElementById('sim-trans').value);
+
+      // 計算各項配速
+      const swimPaceSec = Math.round((swim * 60) / 19);
+      const swimPaceStr = `${Math.floor(swimPaceSec / 60)}:${String(swimPaceSec % 60).padStart(2, '0')}/100m`;
+      const bikeSpeed = (90 / (bike / 60)).toFixed(1);
+      const runPaceSec = Math.round((run * 60) / 21.1);
+      const runPaceStr = `${Math.floor(runPaceSec / 60)}:${String(runPaceSec % 60).padStart(2, '0')}/km`;
+
+      document.getElementById('sim-swim-val').textContent = `${swim} 分鐘 (${swimPaceStr})`;
+      document.getElementById('sim-bike-val').textContent = `${bike} 分鐘 / ${Math.floor(bike/60)}:${String(bike%60).padStart(2,'0')} (${bikeSpeed} km/h)`;
+      document.getElementById('sim-run-val').textContent = `${run} 分鐘 / ${Math.floor(run/60)}:${String(run%60).padStart(2,'0')} (${runPaceStr})`;
+      document.getElementById('sim-trans-val').textContent = `${trans} 分鐘`;
+
+      const totalMin = swim + bike + run + trans;
+      document.getElementById('sim-total-display').textContent = formatMinutesToHMS(totalMin);
+
+      // 關門檢核 (競賽組 8:30 = 510分；挑戰組 9:00 = 540分)
+      const swimOkComp = swim <= 80;
+      const bikeCumOkComp = (swim + bike + Math.round(trans / 2)) <= 330; // 5:30 = 330分
+      const totalOkComp = totalMin <= 510;
+      const totalOkChal = totalMin <= 540;
+
+      const badgesEl = document.getElementById('sim-status-badges');
+      badgesEl.innerHTML = `
+        <div class="p-2 rounded-lg border ${swimOkComp ? 'bg-emerald-100/80 border-emerald-700 text-emerald-900' : 'bg-red-100 border-red-700 text-red-900'}">
+          ${swimOkComp ? `✅ 游泳過關（比競賽關門快 ${80 - swim} 分）` : `⚠️ 游泳超過競賽組 80 分關門（挑戰組限 100 分）`}
+        </div>
+        <div class="p-2 rounded-lg border ${bikeCumOkComp ? 'bg-emerald-100/80 border-emerald-700 text-emerald-900' : 'bg-red-100 border-red-700 text-red-900'}">
+          ${bikeCumOkComp ? `✅ 單車結束累計過關（安全通過 5:30 關門點）` : `⚠️ 單車累計超過競賽組 5:30 關門點`}
+        </div>
+        <div class="p-2 rounded-lg border ${totalOkComp ? 'bg-ink text-offWhite border-ink' : (totalOkChal ? 'bg-amber-200 border-amber-800 text-amber-950' : 'bg-red-600 text-white border-ink')}">
+          ${totalOkComp 
+            ? `🏆 競賽組完賽成功！提早 ${510 - totalMin} 分鐘進終點` 
+            : (totalOkChal ? `🥈 挑戰組完賽成功！（超過競賽組 ${totalMin - 510} 分）` : `🚨 超過挑戰組 9 小時總關門時限`)}
+        </div>
+      `;
+    }
+
+    // 初始化執行
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderSchedule();
+      updateSimulator();
+    });
+  </script>
 </body>
 </html>
