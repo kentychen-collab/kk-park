@@ -234,13 +234,55 @@ footer .links2 a:hover{border-color:var(--lime);color:var(--lime)}
  .links{display:none}.bib{margin-left:auto}
 }
 @media (max-width:620px){.pc3{grid-template-columns:1fr}.pc .im{aspect-ratio:4/3}.steps{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+
+/* 09 課表區 */
+.pl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.pl-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.pl-stat small{display:block;font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--lime);margin-bottom:8px}
+.pl-stat b{display:block;font-family:var(--f-head);font-weight:400;font-size:30px;line-height:1.1;margin-bottom:8px}
+.pl-stat p{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
+.pl-races{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pl-races button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+.pl-races button:hover{border-color:var(--lime);color:var(--lime)}
+.pl-races button.go{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.pl-weeks{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin-top:20px;scrollbar-width:none}
+.pl-weeks::-webkit-scrollbar{display:none}
+.pl-weeks button{flex:none;font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.pl-weeks button.on{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.pl-weeks button.past{opacity:.45}
+.pl-cal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.pl-head button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.pl-head button:disabled{opacity:.25;cursor:default}
+.pl-head .ttl{text-align:center;min-width:0}
+.pl-head .ttl b{display:block;font-family:var(--f-head);font-weight:400;font-size:22px;letter-spacing:.02em}
+.pl-head .ttl span{font-size:14px;color:var(--muted)}
+.pl-head .now{display:inline-block;background:var(--lime);color:var(--lime-ink);font-family:var(--f-body);font-size:12px;font-weight:900;border-radius:99px;padding:1px 10px;margin-right:8px;vertical-align:middle}
+.pl-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.pl-day{padding:14px;border-right:1px solid var(--line);min-height:150px;display:flex;flex-direction:column;gap:8px}
+.pl-day:last-child{border-right:0}
+.pl-day.today{box-shadow:inset 0 0 0 2px var(--lime);background:rgba(212,240,0,.06)}
+.pl-day.done p{text-decoration:line-through;opacity:.5}
+.pl-day .dt{display:flex;align-items:baseline;gap:8px}
+.pl-day .dt b{font-family:var(--f-head);font-weight:400;font-size:22px;line-height:1}
+.pl-day .dt span{font-size:14px;font-weight:700;color:var(--muted)}
+.pl-day.we .dt b,.pl-day.we .dt span{color:var(--lime)}
+.pl-day .td{font-size:11px;font-weight:900;color:var(--lime)}
+.pl-day p{margin:0;font-size:14px;line-height:1.6}
+.pl-day label{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer}
+.pl-day input{width:18px;height:18px;accent-color:var(--lime)}
+.pl-chip{align-self:flex-start;font-size:10px;font-weight:900;letter-spacing:.06em;color:#fff;border-radius:99px;padding:2px 9px}
+.pl-chip.race{color:var(--lime-ink)}
+.pl-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:14px;font-size:14px;color:var(--muted)}
+.pl-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media (max-width:980px){.pl-stats{grid-template-columns:1fr}.pl-days{grid-template-columns:1fr}.pl-day{border-right:0;border-bottom:1px solid var(--line);min-height:0}.pl-day:last-child{border-bottom:0}.pl-day label{margin-top:4px}}
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="章節"><div class="wrap">
  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 1 6 18h8l-3 13 15-19h-9z"/></svg>KENTY 226</a>
  <div class="links">
-  <a href="#top" class="on">首頁</a><a href="#result">成績</a><a href="#timeline">賽程</a><a href="#films">完稿影片</a><a href="#photos">賽中相片</a><a href="#avatars">大頭照</a><a href="#process">剪輯過程</a><a href="#versions">版本</a><a href="#notes">說明</a>
+  <a href="#top" class="on">首頁</a><a href="#result">成績</a><a href="#timeline">賽程</a><a href="#films">完稿影片</a><a href="#photos">賽中相片</a><a href="#avatars">大頭照</a><a href="#process">剪輯過程</a><a href="#versions">版本</a><a href="#notes">說明</a><a href="#plan">課表</a>
  </div>
  <span class="bib">BIB 1083</span>
 </div></nav>
@@ -439,6 +481,25 @@ footer .links2 a:hover{border-color:var(--lime);color:var(--lime)}
   <details><summary>這頁的影片是正片嗎？</summary><div class="a"><p>不是。這裡放的都是 720p 壓縮預覽，方便在網頁上直接看；只有「第一支短影音」的正片已核准，且正片是 1080p。</p></div></details>
  </div>
 </div></section>
+<section id="plan"><div class="wrap">
+ <div class="sec-n reveal">09 · NEXT</div>
+ <h2 class="head reveal">Next start line<span class="it">Taipei 42K</span></h2>
+ <p class="sub reveal">接下來兩場：1/10 渣打臺北公益馬拉松（全馬）、2/13 HARCO（南港展覽館二館，跑步＋8 關的混合體能賽）。課表從 12/10 排到 2/13，打開會自動跳到本週。「陪東四極」還沒定，沒有排進去。</p>
+ <div class="pl-stats reveal">
+  <div class="pl-stat"><small>現況 · STRAVA</small><b>7:00 /km</b><p>近三個月 20 次跑步，多數是 5K、配速約 7:00/km。最長一次是 11/29 的 21.2K，配速 6:57/km。</p></div>
+  <div class="pl-stat"><small>這一場的目標</small><b>5 小時內</b><p>配速 7:00–7:10/km。破四需要 5:41/km，照目前的配速和剩下一個月，這一場做不到，留給下一個完整週期。</p></div>
+  <div class="pl-stat"><small>一個月只做三件事</small><b>28K・7:00・減量</b><p>把長跑拉到 28K、練熟 7:00/km、最後兩週減量。平日跑量刻意壓低，避免一下加太多。</p></div>
+ </div>
+ <div class="pl-races reveal">
+  <button type="button" class="go" data-go="2027-01-10">01/10 渣打全馬</button>
+  <button type="button" data-go="2027-02-13">02/13 HARCO</button>
+  <button type="button" data-go="today">回到今天</button>
+ </div>
+ <div class="pl-weeks" id="plWeeks"></div>
+ <div class="pl-cal" id="plCal"></div>
+ <div class="pl-foot"><div class="pl-legend" id="plLegend"></div><div id="plProg"></div></div>
+ <p class="note">配速與里程是依 Strava 近三個月的跑步紀錄排的起點值，不是教練處方。單車沒有功率計，騎車一律用體感和心率抓強度。W6 之後是賽後恢復與維持，HARCO 的關卡依官網公布的賽制排入；報的是個人組，重量與出發時段以 2027 簡章為準。</p>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -480,6 +541,36 @@ footer .links2 a:hover{border-color:var(--lime);color:var(--lime)}
   lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(){show(cur-1)};lb.querySelector('.nx').onclick=function(){show(cur+1)};
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
   addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+ })();
+ (function(){
+  var PLAN=[{"w": "W1", "t": "起步", "d": [["2026-12-10", "rest", "今天開始。把跑鞋、補給、長跑路線先準備好"], ["2026-12-11", "run", "輕鬆跑 6K（7:10–7:20/km，能聊天的速度）"], ["2026-12-12", "ride", "輕鬆騎 60 分鐘（體感輕鬆、心率壓低），或完全休息"], ["2026-12-13", "long", "長跑 24K（7:15–7:30/km；每 5K 喝水、每 40 分鐘 1 包膠）"]]}, {"w": "W2", "t": "最長的一週", "d": [["2026-12-14", "rest", "完全休息＋伸展"], ["2026-12-15", "run", "輕鬆跑 6K（7:10/km）"], ["2026-12-16", "ride", "輕鬆騎 60 分鐘，或核心 20 分鐘"], ["2026-12-17", "run", "配速跑 8K：2K 暖身＋4K 馬拉松配速 7:00/km＋2K 緩和"], ["2026-12-18", "rest", "完全休息"], ["2026-12-19", "rest", "休息，或輕鬆騎 45 分鐘"], ["2026-12-20", "long", "長跑 28K（這次最長的一次；7:15/km，全程照比賽日的補給節奏）"]]}, {"w": "W3", "t": "配速週", "d": [["2026-12-21", "rest", "完全休息"], ["2026-12-22", "run", "輕鬆跑 6K"], ["2026-12-23", "ride", "輕鬆騎 60 分鐘"], ["2026-12-24", "run", "配速跑 10K：2K 暖身＋6K 7:00/km＋2K 緩和"], ["2026-12-25", "rest", "完全休息"], ["2026-12-26", "run", "輕鬆跑 4K＋4 趟 100m 漸速"], ["2026-12-27", "long", "長跑 20K（最後 5K 用 7:00/km）"]]}, {"w": "W4", "t": "減量第一週", "d": [["2026-12-28", "rest", "完全休息"], ["2026-12-29", "run", "輕鬆跑 6K"], ["2026-12-30", "ride", "輕鬆騎 45 分鐘"], ["2026-12-31", "run", "8K（中間 4K 用 7:00/km）"], ["2027-01-01", "rest", "元旦休息"], ["2027-01-02", "run", "輕鬆跑 4K"], ["2027-01-03", "long", "長跑 12K（輕鬆跑完，不追配速）"]]}, {"w": "W5", "t": "比賽週", "d": [["2027-01-04", "rest", "完全休息"], ["2027-01-05", "run", "輕鬆跑 6K（中間 2K 用 7:00/km）"], ["2027-01-06", "rest", "休息"], ["2027-01-07", "run", "輕鬆跑 5K＋4 趟 100m 漸速"], ["2027-01-08", "rest", "休息：多睡、提高碳水比例"], ["2027-01-09", "run", "開腿跑 3K＋領物、整理裝備"], ["2027-01-10", "race", "渣打臺北公益馬拉松 全馬｜目標 5 小時內，配速 7:00–7:10/km，前 10K 不要快"]]}, {"w": "W6", "t": "賽後恢復", "d": [["2027-01-11", "rest", "完全休息"], ["2027-01-12", "rest", "散步 30 分鐘"], ["2027-01-13", "rest", "完全休息"], ["2027-01-14", "ride", "輕鬆騎 40 分鐘"], ["2027-01-15", "rest", "完全休息"], ["2027-01-16", "run", "輕鬆跑 4K（腿不痠才跑）"], ["2027-01-17", "ride", "輕鬆騎 60–90 分鐘"]]}, {"w": "W7", "t": "回到規律", "d": [["2027-01-18", "rest", "完全休息"], ["2027-01-19", "run", "輕鬆跑 6K"], ["2027-01-20", "gym", "HARCO 動作熟悉 30 分鐘：藥球投擲、負重弓箭步、農夫走路各 3 組（輕重量，先把動作做對）"], ["2027-01-21", "run", "輕鬆跑 8K"], ["2027-01-22", "rest", "完全休息"], ["2027-01-23", "ride", "騎 2 小時（體感輕鬆到中等）"], ["2027-01-24", "run", "輕鬆跑 10K"]]}, {"w": "W8", "t": "維持", "d": [["2027-01-25", "rest", "完全休息"], ["2027-01-26", "run", "輕鬆跑 8K"], ["2027-01-27", "gym", "HARCO 動作 40 分鐘：滑雪機 500m、划船機 500m、藥球投擲 2×25 下、波比跳遠 2×20m"], ["2027-01-28", "run", "8K（含 6 趟 1 分鐘快跑，中間慢跑 2 分鐘）"], ["2027-01-29", "rest", "完全休息"], ["2027-01-30", "ride", "長騎 80K（均速照平常）"], ["2027-01-31", "run", "輕鬆跑 12K"]]}, {"w": "W9", "t": "過年前後", "d": [["2027-02-01", "rest", "完全休息"], ["2027-02-02", "run", "輕鬆跑 8K"], ["2027-02-03", "gym", "HARCO 模擬半套：每關前跑 400m，做 4 關（滑雪機、波比跳遠、農夫走路、藥球投擲）；有雪橇就加練推與拉"], ["2027-02-04", "run", "輕鬆跑 10K"], ["2027-02-05", "rest", "完全休息"], ["2027-02-06", "ride", "初一：輕鬆騎 60 分鐘，或休息"], ["2027-02-07", "run", "輕鬆跑 10K"]]}, {"w": "W10", "t": "HARCO 週", "d": [["2027-02-08", "rest", "完全休息"], ["2027-02-09", "run", "輕鬆跑 6K"], ["2027-02-10", "ride", "輕鬆騎 45 分鐘"], ["2027-02-11", "run", "輕鬆跑 3K＋4 趟 400m（比賽節奏，中間走 1 分鐘）"], ["2027-02-12", "rest", "完全休息"], ["2027-02-13", "race", "HARCO 比賽日・個人組｜南港展覽館二館｜8 趟 400m 跑＋8 關：滑雪機→推雪橇→拉雪橇→波比跳遠→划船機→農夫走路→負重弓箭步→藥球投擲。前三關不要衝"]]}];
+  var TYPE={run:['路跑','#1FA463'],long:['長跑','#0E7A47'],ride:['單車','#E08A00'],gym:['重訓','#7C4DFF'],rest:['休息','#5A5A55'],race:['比賽','#D4F000']};
+  var WD=['日','一','二','三','四','五','六'],KEY='kenty_plan_v1',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  var today=iso(new Date(Date.now()+ (new Date().getTimezoneOffset()+480)*60000));
+  function md(s){return s.slice(5,7)+'/'+s.slice(8,10)}
+  function wd(s){return WD[new Date(s+'T00:00:00').getDay()]}
+  function weekOf(day){var k=0;PLAN.forEach(function(w,i){if(w.d[0][0]<=day)k=i});return k}
+  var cur=today<PLAN[0].d[0][0]?0:weekOf(today);
+  var cal=document.getElementById('plCal'),wk=document.getElementById('plWeeks'),prog=document.getElementById('plProg');
+  function chip(t){return '<span class="pl-chip '+t+'" style="background:'+TYPE[t][1]+'">'+TYPE[t][0]+'</span>'}
+  document.getElementById('plLegend').innerHTML=Object.keys(TYPE).map(chip).join('');
+  function render(){
+   var w=PLAN[cur],last=w.d[w.d.length-1][0],isNow=today>=w.d[0][0]&&today<=last;
+   wk.innerHTML=PLAN.map(function(x,i){var l=x.d[x.d.length-1][0];return '<button type="button" data-i="'+i+'" class="'+(i===cur?'on':(l<today?'past':''))+'">'+x.w+' '+md(x.d[0][0])+'起</button>'}).join('');
+   var on=wk.querySelector('.on');if(on&&wk.scrollWidth>wk.clientWidth)wk.scrollLeft=Math.max(0,on.offsetLeft-wk.offsetLeft-60);
+   cal.innerHTML='<div class="pl-head"><button type="button" data-s="-1" aria-label="上一週"'+(cur===0?' disabled':'')+'>‹</button><div class="ttl"><b>'+(isNow?'<span class="now">本週</span>':'')+w.w+'｜'+md(w.d[0][0])+' – '+md(last)+'</b><span>'+w.t+'</span></div><button type="button" data-s="1" aria-label="下一週"'+(cur===PLAN.length-1?' disabled':'')+'>›</button></div><div class="pl-days">'+w.d.map(function(d){
+    var n=wd(d[0]),we=n==='六'||n==='日';
+    return '<div class="pl-day'+(d[0]===today?' today':'')+(we?' we':'')+(done[d[0]]?' done':'')+'"><div class="dt"><b>'+md(d[0])+'</b><span>週'+n+'</span>'+(d[0]===today?'<span class="td">今天</span>':'')+'</div>'+chip(d[1])+'<p>'+d[2]+'</p><label><input type="checkbox" data-d="'+d[0]+'"'+(done[d[0]]?' checked':'')+'>完成</label></div>'}).join('')+'</div>';
+   var all=0,ok=0;PLAN.forEach(function(x){x.d.forEach(function(d){all++;if(done[d[0]])ok++})});
+   prog.textContent='已完成 '+ok+' / '+all+' 天';
+  }
+  wk.addEventListener('click',function(e){var b=e.target.closest('button');if(b){cur=+b.dataset.i;render()}});
+  cal.addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(b&&!b.disabled){cur+= +b.dataset.s;render()}});
+  cal.addEventListener('change',function(e){var d=e.target.dataset.d;if(!d)return;if(e.target.checked)done[d]=1;else delete done[d];try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}render()});
+  document.querySelectorAll('.pl-races button').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;cur=g==='today'?(today<PLAN[0].d[0][0]?0:weekOf(today)):weekOf(g);render();cal.scrollIntoView({behavior:'smooth',block:'center'})})});
+  render();
  })();
 })();
 </script>
