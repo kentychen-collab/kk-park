@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KK 園區 4.0｜個人戰力分析</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Noto Serif TC, Inter, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['Inter', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            newsprint: '#FAF8F4',
+            newsprintDark: '#F0EDE6',
+            ink: '#141414',
+            crimson: '#D92B2B',
+            brick: '#A61C1C',
+            slateMute: '#8C8881',
+            slateLight: '#D8D4CC',
+            ruleLine: '#D6D1C7'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Boston Sunday Globe Editorial Sports Infographic Styles
+       ========================================================================== */
+    :root {
+      --bg-paper: #FAF8F4;
+      --bg-paper-alt: #F2EFE8;
+      --ink: #141414;
+      --crimson: #D92B2B;
+      --brick: #A61C1C;
+      --slate: #8C8881;
+      --slate-soft: #C9C5BC;
+      --rule: #D4CFC5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      /* Subtle newsprint paper grain texture */
+      background-image: radial-gradient(rgba(20, 20, 20, 0.03) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', 'Noto Serif TC', Georgia, serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Classic Newspaper Hairline Rules */
+    .rule-top-thick {
+      border-top: 2.5px solid var(--ink);
+    }
+    .rule-bottom-thick {
+      border-bottom: 2.5px solid var(--ink);
+    }
+    .rule-double {
+      border-top: 3px double var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+    .rule-hairline {
+      border-color: var(--rule);
+    }
+
+    /* Cutout Athlete Shadow & Blend */
+    .athlete-cutout-shadow {
+      filter: drop-shadow(0 12px 18px rgba(20, 20, 20, 0.18));
+    }
+
+    /* Radial Donut Ring Segment Interaction */
+    .ring-segment {
+      cursor: pointer;
+      transition: transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
+      transform-origin: 260px 260px;
+    }
+    .ring-segment:hover,
+    .ring-segment.active-seg {
+      filter: brightness(1.08);
+      transform: scale(1.028);
+    }
+
+    /* Bar Chart Hover & Active */
+    .vol-bar-col {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .vol-bar-col:hover .vol-bar-fill {
+      filter: brightness(1.12);
+    }
+    .vol-bar-col.selected-week .vol-bar-fill {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Discipline Chips */
+    .type-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    /* Checkbox Strike */
+    .workout-check:checked + .workout-text {
+      text-decoration: line-through;
+      color: #8C8881;
+    }
+
+    /* Custom Scrollbar for horizontal tables on mobile */
+    .editorial-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .editorial-scroll::-webkit-scrollbar-track {
+      background: #EFECE6;
+    }
+    .editorial-scroll::-webkit-scrollbar-thumb {
+      background: #B8B3A8;
+      border-radius: 3px;
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+  <div class="flex items-center justify-between gap-3 pb-3 border-b border-ink text-xs font-black tracking-[0.2em] uppercase">
+    <div class="flex items-center gap-2 min-w-0"><span class="bg-ink text-white px-2 py-0.5 shrink-0" id="tagNo">#00</span><span class="truncate">KK 園區 4.0 • 先發戰鬥名冊</span></div>
+    <div class="hidden md:block font-serif tracking-[0.3em]">KK PARK CHRONICLE</div>
+    <div class="text-slateMute shrink-0" id="tagPos"></div>
+  </div>
+
+  <header class="text-center pt-6 pb-6 border-b border-ruleLine">
+    <div id="kicker" class="text-sm font-black tracking-[0.25em] text-crimson uppercase"></div>
+    <h1 class="font-serif font-black text-ink leading-[1.05] tracking-tight mt-2 text-3xl sm:text-5xl lg:text-6xl">KK PARK 4.0 SCOUTING REPORT</h1>
+    <div class="font-serif font-black text-2xl sm:text-4xl mt-2">個人戰力分析｜<span id="mName" class="text-crimson"></span></div>
+    <p id="mSummary" class="text-sm sm:text-base leading-relaxed text-ink/85 max-w-3xl mx-auto mt-3"></p>
+    <div class="no-print flex flex-wrap items-center justify-center gap-2 mt-4">
+      <button type="button" id="btnPrev" class="px-3 py-1.5 border border-ink bg-white text-sm font-black hover:bg-newsprintDark">‹ 上一位</button>
+      <button type="button" id="btnNext" class="px-3 py-1.5 border border-ink bg-ink text-white text-sm font-black hover:bg-brick">下一位 ›</button>
+      <button type="button" onclick="window.print()" class="px-3 py-1.5 border border-ink/40 bg-white text-sm font-black hover:bg-newsprintDark">🖨️ 列印</button>
+    </div>
+    <nav id="roster" class="no-print flex flex-wrap justify-center gap-1.5 mt-4" aria-label="成員名單"></nav>
+  </header>
+
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-5 items-start py-7 border-b-2 border-ink">
+
+    <!-- 左：能力表與排行 -->
+    <div class="lg:col-span-3 order-2 lg:order-1">
+      <div class="flex items-end justify-between border-b-2 border-ink pb-1.5 mb-2">
+        <h2 class="font-serif font-black text-xl">基本能力</h2><span class="text-xs font-black tracking-widest text-slateMute">1–5 星</span>
+      </div>
+      <table class="w-full text-sm"><tbody id="statTable"></tbody></table>
+
+      <div class="flex items-end justify-between border-b-2 border-ink pb-1.5 mb-2 mt-6">
+        <h2 class="font-serif font-black text-xl">園區戰力前後</h2><span class="text-xs font-black text-crimson">點名字切換</span>
+      </div>
+      <div id="neighbors" class="divide-y divide-ruleLine"></div>
+
+      <div class="mt-4 p-3 bg-newsprintDark border border-ink/25">
+        <div class="text-xs font-black tracking-widest text-crimson mb-1">人物側寫</div>
+        <p id="mTrait" class="text-sm leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- 中：放射環＋人物 -->
+    <div class="lg:col-span-6 order-1 lg:order-2 flex flex-col items-center">
+      <div class="w-full mb-2 px-3 py-2 bg-white border border-ink/20 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span class="flex items-center gap-2 font-black"><span class="w-2.5 h-2.5 rounded-full bg-crimson inline-block"></span><span id="ringTitle"></span></span>
+        <span id="ringDetail" class="font-bold text-slateMute">每一格代表 1 星，紅色是已取得</span>
+      </div>
+      <div class="relative w-full max-w-[540px] aspect-square">
+        <svg id="ringSvg" viewBox="0 0 520 520" class="w-full h-full overflow-visible" role="img"></svg>
+        <div id="cutWrap" class="pointer-events-none absolute inset-0 flex items-end justify-center pb-[7%]">
+          <img id="cutImg" alt="" class="h-[78%] w-auto max-w-[70%] object-contain object-bottom athlete-cutout-shadow" />
+        </div>
+        <div id="poseBtns" class="no-print absolute top-0 left-1/2 -translate-x-1/2 flex border border-ink bg-white text-sm font-black"></div>
+        <div class="absolute left-1/2 -translate-x-1/2 bottom-[3%] bg-ink text-white text-xs font-black tracking-[0.15em] px-3 py-1.5 whitespace-nowrap" id="ringCaption"></div>
+      </div>
+    </div>
+
+    <!-- 右：戰術解析 -->
+    <div class="lg:col-span-3 order-3 lg:border-l lg:border-ruleLine lg:pl-5">
+      <div class="flex items-end justify-between border-b-2 border-ink pb-1.5 mb-2">
+        <h2 class="font-serif font-black text-xl">戰術解析</h2><span id="typeTag" class="bg-crimson text-white text-xs font-black px-2 py-0.5"></span>
+      </div>
+      <dl class="text-sm leading-relaxed space-y-2.5" id="tactics"></dl>
+
+      <div class="border-t-2 border-ink mt-5 pt-2">
+        <div class="text-xs font-black tracking-widest text-crimson mb-2">戰力核心指標</div>
+        <div class="grid grid-cols-3 divide-x divide-ruleLine text-center">
+          <div><div id="kPower" class="font-serif font-black text-3xl"></div><div class="text-xs font-black text-crimson mt-1">綜合戰力</div><div class="text-xs text-slateMute">滿分 100</div></div>
+          <div><div id="kPlace" class="font-serif font-black text-3xl"></div><div class="text-xs font-black text-crimson mt-1">園區排名</div><div id="kOf" class="text-xs text-slateMute"></div></div>
+          <div><div id="kFeat" class="font-serif font-black text-3xl"></div><div class="text-xs font-black text-crimson mt-1">戰績場次</div><div class="text-xs text-slateMute">名冊登錄</div></div>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between border-b border-ink pb-1.5 mb-2 mt-5">
+        <h2 class="font-serif font-black text-lg">戰績與技能</h2>
+      </div>
+      <div id="feats" class="text-sm"></div>
+
+      <div id="newsWrap" class="mt-4 p-3 bg-crimson/10 border-l-4 border-crimson">
+        <div class="text-xs font-black tracking-widest text-crimson mb-1">近期戰報 10/31–11/1</div>
+        <p id="news" class="text-sm font-bold"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-7 border-b-2 border-ink">
+    <div class="flex items-end justify-between gap-3">
+      <div>
+        <div class="text-xs font-black tracking-[0.2em] text-crimson uppercase">LINE STICKERS • 個人貼圖</div>
+        <h2 class="font-serif font-black text-2xl sm:text-3xl mt-1">LINE 貼圖區 <span id="stickerCount" class="text-base text-slateMute font-sans"></span></h2>
+      </div>
+      <div id="stickerMascot" class="shrink-0"></div>
+    </div>
+    <div id="stickers" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mt-4"></div>
+  </section>
+
+  <section class="py-7 border-b-2 border-ink">
+    <div class="text-xs font-black tracking-[0.2em] text-crimson uppercase">PARK POWER INDEX • 26 人綜合戰力</div>
+    <h2 class="font-serif font-black text-2xl sm:text-3xl mt-1">全園區戰力曲線</h2>
+    <div class="flex flex-wrap items-center justify-between gap-3 mt-1">
+      <p class="text-sm text-slateMute">依名冊編號排列，點任一柱切換到該成員。</p>
+      <div class="flex flex-wrap gap-4 text-xs font-black">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-crimson inline-block"></span>目前這一位</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-ink inline-block"></span>同類型</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-slateMute inline-block"></span>其他成員</span>
+      </div>
+    </div>
+    <div class="overflow-x-auto mt-4"><div class="min-w-[760px] border border-ruleLine bg-white px-3 pt-4 pb-2">
+      <div id="chart" class="h-48 grid gap-1.5 items-end"></div>
+      <div id="chartNames" class="grid gap-1.5 mt-2 pt-1.5 border-t border-ink"></div>
+    </div></div>
+  </section>
+
+  <footer class="pt-4 text-sm text-slateMute leading-relaxed">
+    綜合戰力依名冊登錄戰績的累計公里數換算（公里數為估計值，0 km＝40 分、約 100 km＝60 分、約 1,000 km＝80 分，上限 98 分）；標示「指定分數」的成員由園區首腦直接給分。戰鬥力、詐術與內臟健康度沿用卡牌上的 1–5 星暫定評分。屬園區趣味設定，不是體檢或實測成績。
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const PHOTO_DIR = 'kk-assets/';
+  const M = [
+    { id:'00', score:78, name:'Kenty', title:'文書／魔王', dept:'殘酷影像與檔案管理部', type:'情報販子', c:[2,2], s:2, o:3, photo:'00.jpg', feats:['226 x2','環台賽','三塔','東三','四極點','泳渡基隆嶼','玉山'], style:'帶刀逃生、機關暗器', tactic:'真假混雜、利益誘導', flaw:'缺乏真正的盟友，容易被圍剿', trait:'舉相機的時候最溫和，相機一放下就是園區的攝影狙擊手。', cut:[['路跑','00/cut-1.webp'],['單車','00/cut-2.webp'],['公路車實拍','00/cut-3.webp'],['IRONMAN 澎湖','00/cut-4.webp']], stickers:['00/sticker_01.webp','00/sticker_02.webp','00/sticker_03.webp','00/sticker_04.webp','00/sticker_05.webp','00/sticker_06.webp','00/sticker_07.webp','00/sticker_08.webp'], mascot:'00/mascot.png', news:'10/31、11/1：二進七星山、騎車 145K' },
+    { id:'01', name:'阿彬', title:'無情首腦', dept:'核心決策與行政樞紐', type:'強大卻卑鄙', c:[5,5], s:5, o:3, photo:'01.jpg', feats:['226（11:57:53）','113 x3','雙塔','北高','西進武嶺','玉山'], skills:['路線獨裁','畫變態等高線'], style:'正面碾壓 + 骯髒手段', tactic:'戰術欺騙、心理垃圾話', flaw:'自大、喜歡玩弄對手導致翻車', trait:'路線畫得比地圖還細，唯一怕的是等高線會來跟他抗議。', cut:[['路跑','01/cut-1.webp'],['226 完賽','01/cut-2.webp'],['單車','01/cut-3.webp']], stickers:['01/sticker_01.png','01/sticker_02.png','01/sticker_03.png','01/sticker_04.png'], mascot:'01/mascot.png', news:'11/1：騎車 150K' },
+    { id:'02', name:'小雅', title:'決策首腦', dept:'核心決策與行政樞紐', type:'扮豬吃老虎', c:[2,4], s:4, o:3, photo:'02.jpg', feats:['北高','雙塔','113','515 x2'], skills:['掌握生殺大權'], style:'隱藏實力、一擊必殺', tactic:'偽裝弱者、博取同情', flaw:'容易因過度謹慎而錯失良機', trait:'說話輕聲細語，但她的決策能讓人腿軟三天。', cut:[['人物','02/cut-1.webp']], stickers:['02/sticker_01.png','02/sticker_02.png','02/sticker_03.png','02/sticker_04.png'], mascot:'02/mascot.png' },
+    { id:'03', name:'Zoe', title:'冷血秘書長', dept:'核心決策與行政樞紐', type:'扮豬吃老虎', c:[2,5], s:5, o:3, photo:'03.jpg', feats:['113 x8','雪山'], skills:['三項全能','精算剩餘價值'], style:'隱藏實力、一擊必殺', tactic:'精算剩餘價值、誘敵深入', flaw:'容易因過度謹慎而錯失良機', trait:'計算機不離手，連補給站的熱湯都要先算成本。', cut:[['人物','03/cut-1.webp']], stickers:['03/sticker_01.png','03/sticker_02.png','03/sticker_03.png','03/sticker_04.png'], mascot:'03/mascot.png', news:'10/31、11/1：二進七星山、騎車 145K' },
+    { id:'04', name:'Mei', title:'詐騙夫妻', dept:'海陸雙棲詐騙誘捕部', type:'扮豬吃老虎', c:[1,5], s:5, o:3, photo:'04.jpg', feats:['226 x2','IRONMAN 澎湖 226','113 x2','42K x8','富士山馬拉松','大阪馬拉松','泳渡基隆嶼'], skills:['2026 Challenge Taiwan 226 13:26:52'], style:'隱藏實力、一擊必殺', tactic:'偽裝弱者（今天輕鬆騎）', flaw:'一旦謊言被當場拆穿就完蛋', trait:'笑容超甜，講「今天輕鬆騎」時，周圍的人會默默開始祈禱。', cut:[['路跑','04/cut-1.webp'],['單車','04/cut-2.webp']], stickers:['04/sticker_01.png','04/sticker_02.png','04/sticker_03.png','04/sticker_04.png'], mascot:'04/mascot.png' },
+    { id:'05', name:'腥大叔', title:'詐騙夫妻', dept:'海陸雙棲詐騙誘捕部', type:'強大卻卑鄙', c:[5,5], s:5, o:3, photo:'05.jpg', feats:['226 x2','IRONMAN 澎湖 226','113 x2','42K x8','富士山馬拉松','大阪馬拉松','泳渡基隆嶼'], style:'正面碾壓 + 屠夫模式', tactic:'戰術欺騙、上卡不等人', flaw:'自大、喜歡玩弄對手導致翻車', trait:'平常是溫柔大哥，過了某個坡度會換一張臉。', cut:[['路跑','05/cut-1.webp'],['單車','05/cut-2.webp']], stickers:['05/sticker_01.png','05/sticker_02.png','05/sticker_03.png','05/sticker_04.png'], mascot:'05/mascot.png' },
+    { id:'06', name:'Jerry', title:'千里馬', dept:'絕望傳承：千里馬家族', type:'強大卻卑鄙', c:[5,5], s:5, o:5, photo:'06.jpg', feats:['360 x2','環島 x3','玉山'], skills:['跨國境物理兵器'], style:'正面碾壓 + 骯髒手段', tactic:'無氧恐慌、物理毀滅', flaw:'自大、喜歡玩弄對手導致翻車', trait:'跨國境的物理兵器，據說騎到一半會自己充電。', cut:[['單車','06/cut-1.webp'],['單車 2','06/cut-2.webp']], stickers:['06/sticker_01.png','06/sticker_02.png','06/sticker_03.png','06/sticker_04.png'], mascot:'06/mascot.png', news:'11/1：騎車 145K' },
+    { id:'07', name:'Daniel Yang', title:'千里馬之子', dept:'絕望傳承：千里馬家族', type:'強大卻卑鄙', c:[4,4], s:2, o:3, photo:'07.jpg', feats:['180 x3'], skills:['折磨基因傳承'], style:'正面碾壓 + 骯髒手段', tactic:'戰術欺騙、心理垃圾話', flaw:'自大、喜歡玩弄對手導致翻車', trait:'父親的基因複製品，連喘氣的節奏都一模一樣。', cut:[['登頂','07/cut-1.webp']], stickers:['07/sticker_01.png','07/sticker_02.png','07/sticker_03.png','07/sticker_04.png'], mascot:'07/mascot.png' },
+    { id:'08', score:100, name:'彭馨慧', title:'千里馬妻', dept:'絕望傳承：千里馬家族', type:'情報販子', c:[2,2], s:4, o:3, photo:'08.jpg', cut:[['生活照','08/cut-1.webp']], feats:[], skills:['家裡的守護神','居家守候','後勤保障'], style:'帶刀逃生、機關暗器', tactic:'真假混雜、利益誘導', flaw:'缺乏真正的盟友，容易被圍剿', trait:'家裡的後勤指揮官，每次出發都準備三份補給表。' },
+    { id:'09', name:'順子', title:'絞肉鐵衛', dept:'瘋子級暴力破風部', type:'強大卻卑鄙', c:[5,5], s:5, o:3, photo:'09.jpg', feats:['226 x2','113','中雙塔','環台賽','東三','西三','四極點'], style:'正面碾壓 + 骯髒手段', tactic:'無縫輪車、暴力施壓', flaw:'自大、喜歡玩弄對手導致翻車', trait:'絞肉鐵衛，「鐵衛」這個稱號是他自己取的。', cut:[['鐵人單車','09/cut-1.webp'],['單車側面','09/cut-2.webp']], stickers:['09/sticker_01.png','09/sticker_02.png','09/sticker_03.png','09/sticker_04.png'], mascot:'09/mascot.png', news:'11/1：完成 Ironman 113' },
+    { id:'10', score:99, name:'Sam', title:'終極絞肉機', dept:'瘋子級暴力破風部', type:'情報販子', c:[5,5], s:3, o:2, photo:'10.jpg', feats:['226 x10','中雙塔','環台賽','東三','西三','四極點'], style:'帶刀逃生、機關暗器', tactic:'真假混雜、利益誘導', flaw:'缺乏真正的盟友，容易被圍剿', trait:'D槽異動的神秘人物，隨身帶著自製電解質飲料到處傳教。', cut:[['路跑','10/cut-1.webp'],['單車','10/cut-2.webp']], stickers:['10/sticker_01.png','10/sticker_02.png','10/sticker_03.png','10/sticker_04.png'], mascot:'10/mascot.png' },
+    { id:'11', name:'Max', title:'重裝壓陣車手', dept:'瘋子級暴力破風部', type:'強大卻卑鄙', c:[5,5], s:2, o:3, photo:'11.jpg', feats:['226 x3','113 x5','泳渡澎湖灣','泳渡日月潭'], skills:['後方壓陣','嚴防跳車','有長鰓','亞特蘭提斯人'], style:'正面碾壓 + 骯髒手段', tactic:'戰術欺騙、心理垃圾話', flaw:'自大、喜歡玩弄對手導致翻車', trait:'壓陣專員，大家都說他是最溫柔的壓力。', cut:[['人物','11/cut-1.webp']], stickers:['11/sticker_01.png','11/sticker_02.png','11/sticker_03.png','11/sticker_04.png'], mascot:'11/mascot.png' },
+    { id:'12', name:'大旺', title:'絞肉父子', dept:'絕望傳承：無情絞肉父子檔', type:'強大卻卑鄙', c:[4,4], s:3, o:2, photo:'12.jpg', feats:['雪巴','武嶺','如來神掌','42K x2'], style:'正面碾壓 + 骯髒手段', tactic:'發動無意義衝刺', flaw:'自大、喜歡玩弄對手導致翻車', trait:'父子檔的爸爸，最愛說「再一坡就到了」，每次都騙人。', cut:[['越野跑','12/cut-1.webp'],['路跑','12/cut-2.webp'],['單車','12/cut-3.webp']], stickers:['12/sticker_01.png','12/sticker_02.png','12/sticker_03.png','12/sticker_04.png'], mascot:'12/mascot.png', news:'11/1：澎湖跑 42K' },
+    { id:'13', name:'小旺', title:'絞肉父子', dept:'絕望傳承：無情絞肉父子檔', type:'強大卻卑鄙', c:[4,4], s:2, o:2, photo:'13.jpg', feats:['雪巴','武嶺','如來神掌','42K x2'], style:'正面碾壓 + 骯髒手段', tactic:'戰術欺騙、心理垃圾話', flaw:'自大、喜歡玩弄對手導致翻車', trait:'父子檔的兒子，嘴巴很硬，腿比爸爸還誠實。', cut:[['車隊照','13/cut-1.webp']], stickers:['13/sticker_01.png','13/sticker_02.png','13/sticker_03.png','13/sticker_04.png'], mascot:'13/mascot.png', news:'11/1：澎湖跑 42K' },
+    { id:'14', name:'David 正哥', title:'Hash Virus 會長', dept:'絕望傳承：Hash 角頭父子檔', type:'扮豬吃老虎', c:[2,5], s:4, o:3, photo:'14.jpg', feats:['226','113 x2','雪巴','北南','西進武嶺','如來神掌','超馬','雪山','玉山'], skills:['42K 多場','捷兔會長（Hash Virus）'], style:'隱藏實力、一擊必殺', tactic:'偽裝弱者、博取同情', flaw:'容易因過度謹慎而錯失良機', trait:'Hash Virus 會長，據說他的補給包永遠多放一根香蕉。', cut:[['越野跑','14/cut-1.webp'],['單車','14/cut-2.webp']], stickers:['14/sticker_01.png','14/sticker_02.png','14/sticker_03.png','14/sticker_04.png'], mascot:'14/mascot.png' },
+    { id:'15', name:'阿俊', title:'正哥子', dept:'絕望傳承：Hash 角頭父子檔', type:'扮豬吃老虎', c:[2,5], s:3, o:3, photo:'15.jpg', feats:['113 x2','雪山','武嶺','如來神掌'], style:'隱藏實力、一擊必殺', tactic:'偽裝弱者、博取同情', flaw:'容易因過度謹慎而錯失良機', trait:'大二的正哥子，年輕人的體力是老爸的參考答案。' },
+    { id:'16', name:'Ryan', title:'長距離拉扯專員', dept:'瘋子級暴力破風部', type:'強大卻卑鄙', c:[4,4], s:2, o:3, photo:'16.jpg', feats:['雙塔','如來神掌'], skills:['海外傭兵'], style:'正面碾壓 + 骯髒手段', tactic:'戰術欺騙、心理垃圾話', flaw:'自大、喜歡玩弄對手導致翻車', trait:'長距離拉扯專員，最大的興趣是問你要不要再一圈。', cut:[['單車','16/cut-1.webp'],['單車 2','16/cut-2.webp']], stickers:['16/sticker_01.png','16/sticker_02.png','16/sticker_03.png','16/sticker_04.png'], mascot:'16/mascot.png' },
+    { id:'17', name:'Ady', title:'海外引進傭兵', dept:'瘋子級暴力破風部', type:'空白牌騙子', c:[2,2], s:4, o:3, photo:'17.jpg', feats:['21K','42K','萬眾騎 BIKE 中彰'], skills:['國際化痛苦指標'], style:'毫無戰力、全靠氣場', tactic:'虛張聲勢、偽造神蹟', flaw:'一旦謊言被當場拆穿就完蛋', trait:'海外傭兵，帶來最新國際痛苦指標，據說會用英文喊加油。' },
+    { id:'18', score:99, name:'莎拉', title:'226 外掛', dept:'戰略核武外掛與高價值資產', type:'扮豬吃老虎', c:[1,5], s:5, o:4, photo:'18.jpg', feats:['226（2026 CT 13:04:56）','226（2026 IRONMAN 澎湖 14:13:25）','113 墾丁','42K x8','北高','越野跑','泳渡基隆嶼','泳渡日月潭','泳渡澎湖灣 5K'], skills:['2027 普悠瑪 226 目標 12:30'], style:'隱藏實力、一擊必殺', tactic:'偽裝弱者（假裝墊底）', flaw:'容易因過度謹慎而錯失良機', trait:'226 超外掛，別人在喘氣，她在看風景。', cut:[['路跑','18/web-sara-run.webp'],['單車','18/web-sara-bike.webp'],['澎湖單車','18/cut-3.webp'],['澎湖路跑','18/cut-4.webp']], stickers:['18/sticker_sara_01.png','18/sticker_sara_02.png','18/sticker_sara_03.png','18/sticker_sara_04.png','18/sticker_sara_05.png','18/sticker_sara_06.png','18/sticker_sara_07.png','18/sticker_sara_08.png'], mascot:'18/sticker_photo1_01.png', news:'11/1：完成 Ironman 113（墾丁）' },
+    { id:'19', name:'水母', title:'A 級鐵肺豬仔', dept:'戰略核武外掛與高價值資產', type:'扮豬吃老虎', c:[2,5], s:2, o:4, photo:'19.jpg', feats:['113 x4','515 x5','東三','雙塔','越野跑','泳渡基隆嶼'], style:'隱藏實力、一擊必殺', tactic:'偽裝弱者、博取同情', flaw:'容易因過度謹慎而錯失良機', trait:'鐵肺豬仔，平地像魚，上坡就變成水母飄起來。', cut:[['單車','19/cut-1.webp']], stickers:['19/sticker_01.png','19/sticker_02.png','19/sticker_03.png','19/sticker_04.png'], mascot:'19/mascot.png', news:'10/31、11/1：二進七星山、跑陽明山 5K' },
+    { id:'20', name:'雅菁', title:'頂級耐力豬仔', dept:'戰略核武外掛與高價值資產', type:'空白牌騙子', c:[3,3], s:2, o:4, photo:'20.jpg', feats:['IRONMAN 70.3 墾丁','113 x2','515 x2','21K x3','環島'], style:'毫無戰力、全靠氣場', tactic:'虛張聲勢（裝死）', flaw:'一旦謊言被當場拆穿就完蛋', trait:'耐力怪獸，裝死的功力一流，醒來還能再騎一輪。', cut:[['單車','20/cut-1.webp'],['牽車','20/cut-2.webp']], stickers:['20/sticker_01.png','20/sticker_02.png','20/sticker_03.png','20/sticker_04.png'], mascot:'20/mascot.png', news:'11/1：完成 Ironman 113，成績 08:19:08' },
+    { id:'21', name:'小宛', title:'連坐夫妻', dept:'絕望傳承：連坐法受害夫妻', type:'空白牌騙子', c:[2,2], s:4, o:2, photo:'21.jpg', feats:['42K x5','萬金石馬拉松','北高','515','泳渡日月潭','玉山 x10'], skills:['痛苦擔當','2027 普悠瑪 113 備戰中'], style:'毫無戰力、全靠氣場', tactic:'虛張聲勢、崩潰表情', flaw:'一旦謊言被當場拆穿就完蛋', trait:'買一送一的痛苦擔當，崩潰表情拿過三次金獎。', cut:[['單車','21/cut-1.webp'],['單車 2','21/cut-2.webp']], stickers:['21/sticker_01.png','21/sticker_02.png','21/sticker_03.png','21/sticker_04.png'], mascot:'21/mascot.png', news:'11/1：騎車 150K' },
+    { id:'22', name:'碗公', title:'連坐夫妻', dept:'絕望傳承：連坐法受害夫妻', type:'空白牌騙子', c:[5,5], s:5, o:2, photo:'22.jpg', feats:['四極點','北高','515','泳渡日月潭','42K x3','萬金石馬拉松','玉山 x10'], skills:['勞力擔當','2027 普悠瑪 113 備戰中'], style:'毫無戰力、全靠氣場', tactic:'虛張聲勢、偽造神蹟', flaw:'一旦謊言被當場拆穿就完蛋', trait:'練武奇才，據說在山頂打過一套太極，連風都讓他三分。', cut:[['單車','22/cut-1.webp'],['半身','22/cut-2.webp']], stickers:['22/sticker_01.png','22/sticker_02.png','22/sticker_03.png','22/sticker_04.png'], mascot:'22/mascot.png' },
+    { id:'23', name:'Rick', title:'新鮮肝臟', dept:'戰略核武外掛與高價值資產', type:'空白牌騙子', c:[3,3], s:2, o:3, photo:'23.jpg', cut:[['單車','23/cut-1.webp']], feats:['北高 14h'], style:'毫無戰力、全靠氣場', tactic:'虛張聲勢、偽造神蹟', flaw:'一旦謊言被當場拆穿就完蛋', trait:'碗公的朋友，北高 14 小時後仍能笑著說「還好」。' },
+    { id:'24', name:'阿彬哥', title:'親屬連坐受害者', dept:'絕望傳承：首腦家屬', type:'空白牌騙子', c:[3,3], s:2, o:3, photo:'24.jpg', cut:[['生活照','24/cut-1.webp']], feats:['玉山單攻（2026/11/23）'], style:'毫無戰力、全靠氣場', tactic:'被親弟弟推坑、無辜入園', flaw:'一旦謊言被當場拆穿就完蛋', trait:'被親弟弟阿彬推入園區的無辜苦主，依然順利完成高海拔考驗。' },
+    { id:'25', score:90, name:'Benson', title:'13 號新進員工', dept:'新進員工試用期', type:'空白牌騙子', c:[3,3], s:2, o:3, photo:'25.jpg', cut:[['HARCO 沙袋','25/cut-1.webp'],['HARCO 拉繩','25/cut-2.webp']], feats:['113 x2','玉山單攻（2026/11/23）','HARCO 2026 台北 個人組 34:47（總排 79/351）'], style:'毫無戰力、全靠氣場', tactic:'毫無防備被拉入職', flaw:'一旦謊言被當場拆穿就完蛋', trait:'報到第一天直接被送去單攻玉山，體驗園區最樸實無華的試用期。' }
+  ];
+
+  // 綜合戰力：依「名冊登錄戰績的累計公里數」換算。score 欄位有填的人用指定分數。
+  // 每項的公里數是估計值，要調整改這張表即可（由上往下比對，第一個符合的算數）。
+  const KM = [
+    [/HARCO|會長|目標/, 0], [/226/, 226], [/70\.3|113/, 113], [/515/, 51.5], [/21\s*K/i, 21.1], [/42\s*K|馬拉松/i, 42.2],
+    [/360|北高/, 360], [/180/, 180], [/四極點/, 620], [/環台|環島/, 1070], [/三塔/, 900], [/雙塔/, 520], [/東三/, 550], [/西三/, 600],
+    [/萬眾騎/, 100], [/北南/, 330], [/超馬/, 100], [/如來神掌/, 100], [/武嶺/, 55], [/玉山/, 30], [/雪巴/, 30], [/雪山/, 22], [/越野跑/, 20],
+    [/基隆嶼|澎湖灣/, 5], [/日月潭/, 3]
+  ];
+  const kmOf = m => Math.round(m.feats.reduce((a, f) => { const r = KM.find(x => x[0].test(f)); const n = /x\s*(\d+)/i.exec(f); return a + (r ? r[1] * (n ? +n[1] : 1) : 0); }, 0));
+  const power = m => m.score != null ? m.score : Math.min(98, Math.round(40 + 20 * Math.log10(1 + kmOf(m) / 10)));
+  const featN = m => m.feats.reduce((a, f) => { const x = /x\s*(\d+)/i.exec(f); return a + (x ? +x[1] : 1); }, 0);
+  const ranked = M.slice().sort((a, b) => power(b) - power(a) || a.id.localeCompare(b.id));
+  const placeOf = m => ranked.findIndex(x => power(x) === power(m)) + 1;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const stars = n => '★'.repeat(n) + '<span class="text-slateLight">' + '★'.repeat(5 - n) + '</span>';
+
+  // 放射環：四個象限各 5 格，一格 1 星
+  const C = 260, R1 = 150, R2 = 212;
+  const pt = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)];
+  function arc(a0, a1) {
+    const [x0, y0] = pt(R2, a0), [x1, y1] = pt(R2, a1), [x2, y2] = pt(R1, a1), [x3, y3] = pt(R1, a0);
+    return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${R2} ${R2} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${R1} ${R1} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;
+  }
+  function drawRing(m) {
+    const hidden = m.c[0] !== m.c[1];
+    const quads = [
+      { label: hidden ? '真實戰力' : '戰鬥力', sub: hidden ? '上卡後的輸出' : '表裡一致', v: m.c[1], color: '#A61C1C' },
+      { label: '詐術', sub: '話術與心理戰', v: m.s, color: '#D92B2B' },
+      { label: '內臟健康度', sub: m.o <= 2 ? '重點觀察名單' : '5 ＝最新鮮', v: m.o, color: '#E86A6A' },
+      { label: hidden ? '表面戰力' : '戰績場次', sub: hidden ? '出發前自稱' : '名冊登錄', v: hidden ? m.c[0] : Math.min(5, featN(m)), raw: hidden ? null : featN(m), color: '#5C5852' }
+    ];
+    const deg = Math.PI / 180, gap = 1.6 * deg, qgap = 5 * deg;
+    let h = `<circle cx="${C}" cy="${C}" r="${R2 + 14}" fill="none" stroke="#D6D1C7" stroke-dasharray="2 5"/>`;
+    quads.forEach((q, k) => {
+      const start = -90 * deg + k * 90 * deg + qgap / 2, span = (90 * deg - qgap) / 5;
+      for (let i = 0; i < 5; i++) h += `<path d="${arc(start + i * span + gap / 2, start + (i + 1) * span - gap / 2)}" fill="${i < q.v ? q.color : '#E4E0D8'}"><title>${q.label} ${q.raw != null ? q.raw : q.v + ' / 5'}</title></path>`;
+      const mid = start + 2.5 * span, [lx, ly] = pt(R2 + 8, mid), [tx, ty] = pt(R2 + 30, mid), right = Math.cos(mid) > 0;
+      h += `<line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#141414" stroke-width="1"/>
+        <text x="${(tx + (right ? 4 : -4)).toFixed(1)}" y="${(ty - 2).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}" font-size="15" font-weight="900" fill="#141414">${q.label} <tspan fill="#D92B2B">${q.raw != null ? q.raw : q.v}</tspan></text>
+        <text x="${(tx + (right ? 4 : -4)).toFixed(1)}" y="${(ty + 14).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}" font-size="11" font-weight="700" fill="#8C8881">${q.sub}</text>`;
+    });
+    h += `<defs><clipPath id="faceClip"><circle cx="${C}" cy="${C}" r="${R1 - 12}"/></clipPath></defs>
+      <circle cx="${C}" cy="${C}" r="${R1 - 12}" fill="#F0EDE6" stroke="#141414" stroke-width="1.5"/>
+      <text x="${C}" y="${C + 38}" text-anchor="middle" font-size="110" font-weight="900" fill="#D8D4CC" font-family="'Playfair Display','Noto Serif TC',serif">${esc(m.name.charAt(0))}</text>`;
+    if (m.cut) { $('ringSvg').innerHTML = h.replace(/<text x="260" y="298"[\s\S]*$/, ''); $('ringSvg').setAttribute('aria-label', `${m.name} 的戰力放射環`); return; }
+    if (m.photo) h += `<image href="${PHOTO_DIR}${m.photo}" x="${C - R1 + 12}" y="${C - R1 + 12}" width="${2 * (R1 - 12)}" height="${2 * (R1 - 12)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#faceClip)" onerror="this.remove()"/><circle cx="${C}" cy="${C}" r="${R1 - 12}" fill="none" stroke="#141414" stroke-width="1.5"/>`;
+    $('ringSvg').innerHTML = h;
+    $('ringSvg').setAttribute('aria-label', `${m.name} 的戰力放射環`);
+  }
+
+  let cur = 0, pose = 0;
+  function drawCut(m) {
+    const w = $('cutWrap'), b = $('poseBtns');
+    if (!m.cut) { w.style.display = 'none'; b.style.display = 'none'; return; }
+    w.style.display = ''; $('cutImg').src = PHOTO_DIR + m.cut[pose][1]; $('cutImg').alt = `${m.name}${m.cut[pose][0]}去背照`;
+    b.style.display = m.cut.length > 1 ? '' : 'none';
+    b.innerHTML = m.cut.map((c, k) => `<button type="button" data-pose="${k}" class="px-3 py-1 ${k === pose ? 'bg-ink text-white' : 'hover:bg-newsprintDark'}">${esc(c[0])}</button>`).join('');
+  }
+  function drawStickers(m) {
+    const has = m.stickers && m.stickers.length;
+    $('stickerCount').textContent = has ? `${m.stickers.length} 張` : '尚未製作';
+    $('stickerMascot').innerHTML = m.mascot ? `<img src="${PHOTO_DIR}${m.mascot}" alt="" class="w-16 h-16 object-contain">` : '';
+    $('stickers').innerHTML = has
+      ? m.stickers.map((s, k) => `<figure class="bg-white border border-ruleLine p-2 flex items-center justify-center aspect-square"><img src="${PHOTO_DIR}${s}" alt="${esc(m.name)} LINE 貼圖 ${k + 1}" loading="lazy" class="max-w-full max-h-full object-contain"></figure>`).join('')
+      : `<p class="col-span-full text-sm text-slateMute py-6 text-center border border-dashed border-slateLight">${esc(m.name)}的 LINE 貼圖還沒做。做好後放進 kk-assets/${m.id}/ 就會顯示在這裡。</p>`;
+  }
+  function show(i, push) {
+    cur = (i + M.length) % M.length;
+    const m = M[cur], p = power(m), n = featN(m), hidden = m.c[0] !== m.c[1], place = placeOf(m);
+    document.title = `${m.name}｜KK 園區 4.0 個人戰力分析`;
+    $('tagNo').textContent = '#' + m.id; $('tagPos').textContent = `${cur + 1} / ${M.length}`;
+    $('kicker').textContent = `No.${m.id} • ${m.title} • ${m.dept}`;
+    $('mName').textContent = m.name;
+    $('mSummary').innerHTML = `${esc(m.name)}屬於「<strong>${esc(m.type)}</strong>」型。${hidden ? `表面戰力 ${m.c[0]} 星，上卡後終值 <strong>${m.c[1]} 星</strong>，差了 ${m.c[1] - m.c[0]} 星。` : `表裡一致，戰力 <strong>${m.c[1]} 星</strong>。`}綜合戰力 <strong class="text-crimson">${p} 分</strong>，園區第 ${place} 名。`;
+    const row = (k, v, hi) => `<tr class="border-b border-ruleLine ${hi ? 'bg-crimson/10' : ''}"><th class="text-left font-black py-2 pr-2">${k}</th><td class="text-right py-2 whitespace-nowrap ${hi ? 'font-black text-crimson' : 'text-crimson'}">${v}</td></tr>`;
+    $('statTable').innerHTML = row('綜合戰力', `${p} / 100`, true) + (hidden ? row('表面戰力', stars(m.c[0])) + row('真實戰力', stars(m.c[1])) : row('戰鬥力', stars(m.c[1]))) + row('詐術', stars(m.s)) + row('內臟健康度', stars(m.o)) + row('園區排名', `第 ${place} 名`) + row('戰績場次', `${n} 場`) + row('累計公里', m.score != null ? `約 ${kmOf(m).toLocaleString()} km・指定分數` : `約 ${kmOf(m).toLocaleString()} km`);
+    const ri = ranked.indexOf(m), from = Math.max(0, Math.min(ri - 2, ranked.length - 5));
+    $('neighbors').innerHTML = ranked.slice(from, from + 5).map(x => { const me = x === m; return `<button type="button" data-id="${x.id}" class="w-full text-left py-2 px-1.5 flex items-center gap-2 ${me ? 'bg-crimson/10' : 'hover:bg-newsprintDark'}"><span class="text-xs font-black w-6 ${me ? 'text-crimson' : 'text-slateMute'}">${String(placeOf(x)).padStart(2, '0')}</span><span class="text-sm font-black flex-1 truncate">${esc(x.name)}</span><span class="w-14 h-1.5 bg-slateLight"><span class="block h-full ${me ? 'bg-crimson' : 'bg-ink'}" style="width:${power(x)}%"></span></span><span class="text-sm font-black w-7 text-right ${me ? 'text-crimson' : ''}">${power(x)}</span></button>`; }).join('');
+    $('mTrait').textContent = `「${m.trait}」`;
+    $('ringTitle').textContent = `綜合戰力 ${p} / 園區第 ${place} 名`;
+    $('ringCaption').textContent = `${m.name} • #${m.id} • ${m.type}`;
+    drawRing(m);
+    pose = 0; drawCut(m); drawStickers(m);
+    $('typeTag').textContent = m.type;
+    const dd = (k, v) => `<div><dt class="font-black">${k}</dt><dd class="text-ink/85">${esc(v)}</dd></div>`;
+    $('tactics').innerHTML = dd('戰鬥風格', m.style) + dd('慣用詐術', m.tactic) + dd('致命弱點', m.flaw);
+    $('kPower').textContent = p; $('kPlace').textContent = place; $('kOf').textContent = `共 ${M.length} 人`; $('kFeat').textContent = n;
+    $('feats').innerHTML = (m.feats.length ? `<ul class="divide-y divide-ruleLine">${m.feats.map(f => `<li class="py-1.5 font-bold">${esc(f)}</li>`).join('')}</ul>` : '<p class="text-slateMute py-1.5">名冊尚未登錄賽事戰績。</p>') + (m.skills ? `<div class="flex flex-wrap gap-1.5 mt-2">${m.skills.map(s => `<span class="text-xs font-black bg-ink text-white px-2 py-0.5">${esc(s)}</span>`).join('')}</div>` : '');
+    $('newsWrap').style.display = m.news ? '' : 'none'; $('news').textContent = m.news || '';
+    $('roster').innerHTML = M.map(x => `<button type="button" data-id="${x.id}" class="px-2 py-1 text-sm font-bold border ${x === m ? 'bg-ink text-white border-ink' : 'bg-white border-ink/25 hover:border-ink'}">${x.id} ${esc(x.name)}</button>`).join('');
+    $('chart').style.gridTemplateColumns = $('chartNames').style.gridTemplateColumns = `repeat(${M.length}, minmax(0, 1fr))`;
+    $('chart').innerHTML = M.map(x => `<button type="button" data-id="${x.id}" class="flex flex-col items-center justify-end h-full" title="${esc(x.name)}：${power(x)} 分"><span class="text-xs font-black mb-1 ${x === m ? 'text-crimson' : ''}">${power(x)}</span><span class="block w-full max-w-[26px] ${x === m ? 'bg-crimson' : x.type === m.type ? 'bg-ink' : 'bg-slateMute'}" style="height:${power(x) * 0.8}%"></span></button>`).join('');
+    $('chartNames').innerHTML = M.map(x => `<span class="text-[11px] leading-tight font-black text-center break-all ${x === m ? 'text-crimson' : 'text-ink'}">${esc(x.name.replace(/^David /, '').split(' ')[0])}</span>`).join('');
+    if (push !== false) { try { history.replaceState(null, '', '#' + m.id); } catch (e) { location.hash = m.id; } }
+  }
+  const idx = id => Math.max(0, M.findIndex(x => x.id === id));
+  document.addEventListener('click', e => { const pb = e.target.closest('[data-pose]'); if (pb) { pose = +pb.dataset.pose; drawCut(M[cur]); return; } const b = e.target.closest('[data-id]'); if (b) { show(idx(b.dataset.id)); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+  $('btnPrev').onclick = () => show(cur - 1); $('btnNext').onclick = () => show(cur + 1);
+  window.addEventListener('hashchange', () => show(idx(location.hash.slice(1)), false));
+  show(idx(location.hash.slice(1)), false);
+})();
+</script>
+</body>
+</html>
