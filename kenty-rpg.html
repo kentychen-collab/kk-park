@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KENTY｜渣打全馬＋HARCO 10 週備賽 RPG 戰報</title>
+<meta name="description" content="Kenty（#1083）2027/01/10 渣打臺北全馬與 2/13 HARCO 的 10 週課表、Strava 現況與 RPG 戰力面板，可打卡。">
+<script>
+(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('kenty-rpg-theme');}catch(e){}
+if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Inter:wght@400;600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens ===== */
+:root{
+  --fs-12:.75rem;--fs-14:.875rem;--fs-16:1rem;--fs-18:1.125rem;--fs-20:1.25rem;--fs-24:1.5rem;--fs-32:2rem;--fs-40:2.5rem;--fs-56:3.5rem;
+  --fs-mast:clamp(4rem,12vw,8.5rem);--fs-hero:clamp(3.5rem,9vw,6rem);
+  --lh-body:1.65;
+  --sp-4:4px;--sp-8:8px;--sp-12:12px;--sp-16:16px;--sp-24:24px;--sp-32:32px;--sp-40:40px;--sp-48:48px;--sp-64:64px;
+  --varsity:Anton,Oswald,"Noto Sans TC",sans-serif;--cond:Oswald,"Noto Sans TC",sans-serif;
+  --font:Inter,"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;
+}
+html[data-theme="light"]{
+  --paper:#F2F1ED;--card:#FAF9F6;--deep:#E5E2DA;--ink:#1A1A1A;--mute:#5B5852;--dot:#9A958C;
+  --red:#B3122E;--red-dk:#7E0B20;--on-red:#FFFFFF;--hi:#F2C14E;--on-hi:#1A1A1A;--grid:rgba(179,18,46,.05);
+}
+html[data-theme="dark"]{
+  --paper:#111113;--card:#1A1A1D;--deep:#2A2A2F;--ink:#F2EFE9;--mute:#ADA89F;--dot:#5A5650;
+  --red:#FF5A6E;--red-dk:#FF8494;--on-red:#16070A;--hi:#F2C14E;--on-hi:#1A1A1A;--grid:rgba(255,90,110,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:var(--fs-16);line-height:var(--lh-body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(var(--grid) 1px,transparent 0);background-size:16px 16px;transition:background-color .3s,color .3s}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--sp-24)}
+.db{border-bottom:2px dotted var(--dot)}.dt{border-top:2px dotted var(--dot)}
+.lbl{font-family:var(--cond);font-weight:700;font-size:var(--fs-12);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rule{display:flex;align-items:center;gap:var(--sp-12)}
+.rule::before,.rule::after{content:"";flex:1;border-bottom:2px dotted var(--dot)}
+
+/* ===== Top bar ===== */
+.bar{position:sticky;top:0;z-index:40;height:56px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--deep)}
+.bar .wrap{height:100%;display:flex;align-items:center;gap:var(--sp-16)}
+.bar .home{display:inline-flex;align-items:center;gap:var(--sp-8);min-height:40px;font-weight:900;text-decoration:none;font-size:var(--fs-14);white-space:nowrap}
+.bar .home b{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--red);color:var(--on-red);font-family:var(--varsity);font-weight:400;font-size:var(--fs-14)}
+.bar nav{display:flex;gap:var(--sp-4);margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--sp-12);font-size:var(--fs-14);font-weight:700;color:var(--mute);text-decoration:none;white-space:nowrap}
+.bar nav a:hover{color:var(--ink)}
+.tbtn{flex:none;min-height:40px;padding:0 var(--sp-16);border:1px solid var(--dot);background:var(--card);font-weight:800;font-size:var(--fs-14);cursor:pointer}
+
+/* ===== Masthead ===== */
+.mast{padding-top:var(--sp-32)}
+.mast-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--sp-16);padding-bottom:var(--sp-8)}
+.mast .eyebrow{font-size:var(--fs-12);font-weight:900;letter-spacing:.2em;color:var(--red)}
+h1{font-family:var(--varsity);font-weight:400;font-size:var(--fs-mast);line-height:.9;letter-spacing:-.005em;color:var(--red);margin:var(--sp-4) 0 0;text-transform:uppercase}
+.mast .sub{margin:var(--sp-8) 0 0;font-size:var(--fs-14);font-weight:700;color:var(--mute)}
+.idx{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-8)}
+@media(min-width:900px){.idx{align-items:flex-end}}
+.idx-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4)}
+.idx-row button{min-width:40px;min-height:40px;padding:0 var(--sp-8);border:0;background:none;font-family:var(--cond);font-weight:700;font-size:var(--fs-14);color:var(--mute);cursor:pointer}
+.idx-row button:hover{color:var(--red)}
+.idx-row button.key{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.idx-row button.final{width:40px;border-radius:50%;background:var(--hi);color:var(--on-hi);border:2px solid var(--red);font-weight:900}
+.pill{display:inline-flex;align-items:center;gap:var(--sp-8);padding:var(--sp-4) var(--sp-16);border-radius:999px;background:#1A1A1A;color:#FFFFFF;font-size:var(--fs-14);font-weight:800}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--hi);animation:pulse 1.6s infinite}
+.pill b{font-family:var(--cond);color:var(--hi);font-size:var(--fs-16)}
+@keyframes pulse{50%{opacity:.35}}
+.summ{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-16) var(--sp-24);padding:var(--sp-12) 0}
+.no{display:flex;align-items:baseline;gap:var(--sp-8);padding-right:var(--sp-24);border-right:2px dotted var(--dot)}
+.no span{font-family:var(--cond);font-weight:700;font-size:var(--fs-18);color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.no b{font-family:var(--varsity);font-weight:400;font-size:var(--fs-56);line-height:1;color:transparent;-webkit-text-stroke:2px var(--red)}
+.summ p{flex:1;min-width:280px;margin:0;font-size:var(--fs-14);max-width:80ch}
+
+/* ===== Poster grid ===== */
+.poster{display:grid;grid-template-columns:4fr 8fr;gap:var(--sp-24);padding:var(--sp-24) 0;align-items:start}
+.panel{background:var(--card);border:1px solid var(--deep);padding:var(--sp-16)}
+.poses{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--red);border:1px solid var(--red);margin-bottom:var(--sp-12)}
+.poses button{min-height:40px;white-space:nowrap;padding:0 var(--sp-8);border:0;background:var(--card);color:var(--red);font-weight:900;font-size:var(--fs-14);cursor:pointer}
+.poses button[aria-pressed="true"]{background:var(--red);color:var(--on-red)}
+.stage{position:relative;height:420px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:linear-gradient(to bottom,var(--paper),var(--deep))}
+.stage .wm{position:absolute;top:var(--sp-12);left:var(--sp-12);font-family:var(--varsity);font-size:var(--fs-56);line-height:1;color:var(--red);opacity:.12;user-select:none}
+.stage .badge{position:absolute;top:var(--sp-12);right:var(--sp-12);z-index:2;padding:var(--sp-4) var(--sp-8);background:var(--hi);color:var(--on-hi);font-size:var(--fs-12);font-weight:900;letter-spacing:.06em}
+.stage img{position:relative;z-index:1;height:96%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 20px rgba(0,0,0,.25));transition:opacity .25s}
+.cap{display:flex;justify-content:space-between;gap:var(--sp-8);margin-top:var(--sp-8);padding-top:var(--sp-8);border-top:2px dotted var(--dot);font-size:var(--fs-12);font-weight:700;color:var(--mute)}
+.cap strong{color:var(--red)}
+
+.char{margin-top:var(--sp-16);border:2px solid var(--red)}
+.char-h{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-8);padding-bottom:var(--sp-8);margin-bottom:var(--sp-12);border-bottom:2px dotted var(--dot)}
+.lv{display:flex;align-items:center;gap:var(--sp-8)}
+.lv span{padding:var(--sp-4) var(--sp-8);background:var(--red);color:var(--on-red);font-family:var(--varsity);font-size:var(--fs-18);line-height:1.1}
+.lv b{display:block;font-size:var(--fs-14);font-weight:900;color:var(--red);line-height:1.3}
+.lv small{display:block;font-size:var(--fs-12);font-weight:700;color:var(--mute)}
+.rank{padding:var(--sp-4) var(--sp-8);background:color-mix(in srgb,var(--hi) 35%,transparent);font-size:var(--fs-12);font-weight:900}
+.meter{margin-bottom:var(--sp-12)}
+.meter .t{display:flex;justify-content:space-between;gap:var(--sp-8);font-size:var(--fs-12);font-weight:800;margin-bottom:var(--sp-4)}
+.meter .t span:first-child{color:var(--red)}
+.track{height:10px;background:var(--deep);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--red),var(--hi));transition:width .6s ease}
+.meter p{margin:var(--sp-4) 0 0;font-size:var(--fs-12);color:var(--mute)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-8);padding-top:var(--sp-12);border-top:2px dotted var(--dot)}
+.duo div{background:var(--paper);border:1px solid var(--deep);padding:var(--sp-8) var(--sp-12)}
+.duo small{display:block;font-size:var(--fs-12);font-weight:800;color:var(--mute)}
+.duo b{display:block;font-family:var(--varsity);font-weight:400;font-size:var(--fs-24);color:var(--red);line-height:1.2}
+.duo em{display:block;font-style:normal;font-size:var(--fs-12);font-weight:700}
+
+/* Right column */
+.tier{padding-bottom:var(--sp-24);margin-bottom:var(--sp-24);border-bottom:2px dotted var(--dot)}
+.tier-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--sp-8);margin-bottom:var(--sp-16)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--sp-16);font-size:var(--fs-12);font-weight:800}
+.legend span{display:inline-flex;align-items:center;gap:var(--sp-4)}
+.legend i{width:12px;height:12px;display:inline-block}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-16)}
+.ring{text-align:center}
+.ring svg{width:100%;max-width:160px;height:auto;display:block;margin:0 auto}
+.ring b{display:block;margin-top:var(--sp-8);font-family:var(--cond);font-size:var(--fs-14);font-weight:700;letter-spacing:.08em;color:var(--red)}
+.ring small{display:block;font-size:var(--fs-12);color:var(--mute)}
+.attrs{margin-top:var(--sp-16);background:var(--card);border:1px solid var(--deep);padding:var(--sp-12)}
+.attrs-h{display:flex;justify-content:space-between;gap:var(--sp-8);font-size:var(--fs-12);font-weight:900;color:var(--red);margin-bottom:var(--sp-8)}
+.attr-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--sp-8)}
+.attr{min-height:72px;padding:var(--sp-8);border:1px solid var(--deep);background:var(--paper);text-align:left;cursor:pointer}
+.attr[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.attr small{display:block;font-size:var(--fs-12);font-weight:800;color:var(--mute)}
+.attr b{display:block;font-family:var(--varsity);font-weight:400;font-size:var(--fs-24);line-height:1.2;color:var(--red)}
+.attr-desc{margin:var(--sp-12) 0 0;padding-top:var(--sp-8);border-top:2px dotted var(--dot);font-size:var(--fs-14);max-width:72ch}
+.hero-stat{display:grid;grid-template-columns:7fr 5fr;align-items:center;gap:var(--sp-24)}
+.hero-stat .big{text-align:right;padding-right:var(--sp-24);border-right:2px dotted var(--dot)}
+.hero-stat .big b{display:block;font-family:var(--varsity);font-weight:400;font-size:var(--fs-hero);line-height:1;color:var(--red)}
+.hero-stat .big p{margin:var(--sp-8) 0 0;font-size:var(--fs-14);font-weight:800}
+.hero-stat .big mark{background:color-mix(in srgb,var(--hi) 45%,transparent);color:var(--ink);padding:0 var(--sp-4)}
+.side{display:flex;flex-direction:column;gap:var(--sp-16)}
+.side b{display:block;font-family:var(--varsity);font-weight:400;font-size:var(--fs-40);line-height:1;color:var(--red)}
+.side small{display:block;margin-top:var(--sp-4);font-size:var(--fs-12);font-weight:800;letter-spacing:.08em;color:var(--mute)}
+.medals{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-16)}
+.medal{background:var(--card);border:1px solid var(--deep);padding:var(--sp-16) var(--sp-12);text-align:center}
+.medal .ic{width:72px;height:72px;margin:0 auto var(--sp-12);border-radius:50%;display:grid;place-items:center;background:var(--red);color:var(--on-red);font-size:var(--fs-32)}
+.medal .ic.gold{background:var(--hi);color:var(--on-hi)}
+.medal h3{margin:0 0 var(--sp-8);font-family:var(--cond);font-weight:700;font-size:var(--fs-14);letter-spacing:.06em;color:var(--red)}
+.medal ul{list-style:none;margin:0;padding:0;text-align:left;font-size:var(--fs-12)}
+.medal li{display:flex;justify-content:space-between;gap:var(--sp-8);padding:var(--sp-4) 0;border-bottom:1px dotted var(--deep)}
+.medal li strong{color:var(--red);text-align:right;white-space:nowrap}
+
+/* ===== Telemetry ===== */
+section{padding:var(--sp-32) 0}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--sp-16);margin-bottom:var(--sp-16)}
+h2{font-family:var(--varsity);font-weight:400;font-size:var(--fs-40);line-height:1.1;color:var(--red);margin:var(--sp-4) 0 0;letter-spacing:.01em}
+.sec-h p{margin:var(--sp-4) 0 0;font-size:var(--fs-14);color:var(--mute);max-width:60ch}
+.charts{display:grid;grid-template-columns:repeat(4,1fr)}
+.chart{padding:0 var(--sp-16)}
+.chart+.chart{border-left:2px dotted var(--dot)}
+.chart:first-child{padding-left:0}.chart:last-child{padding-right:0}
+.chart-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-8)}
+.chart-h b{font-family:var(--varsity);font-weight:400;font-size:var(--fs-32);color:var(--red);line-height:1.1}
+.bars{display:flex;align-items:flex-end;gap:var(--sp-4);height:140px;margin-top:var(--sp-12);border-bottom:2px solid var(--ink)}
+.bars button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;padding:0;background:none;cursor:pointer;min-width:0}
+.bars button i{display:block;width:100%;background:var(--hi);min-height:2px;transition:filter .2s}
+.bars button.peak i{background:color-mix(in srgb,var(--red) 70%,var(--hi))}
+.bars button.on i{background:var(--red);outline:2px solid var(--ink);outline-offset:1px}
+.bars button:hover i{filter:brightness(1.08)}
+.bars button span{font-size:var(--fs-12);font-weight:800;line-height:1.4}
+.xax{display:flex;gap:var(--sp-4);margin-top:var(--sp-4)}
+.xax span{flex:1;text-align:center;font-size:var(--fs-12);font-weight:700;color:var(--mute);min-width:0}
+
+/* ===== Strava ===== */
+.strava{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-16)}
+.sv{background:var(--card);border:1px solid var(--deep);padding:var(--sp-16)}
+.sv small{display:block;font-size:var(--fs-12);font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.sv b{display:block;font-family:var(--varsity);font-weight:400;font-size:var(--fs-32);color:var(--red);line-height:1.2;margin-top:var(--sp-4)}
+.sv p{margin:var(--sp-8) 0 0;font-size:var(--fs-14)}
+.zones{margin-top:var(--sp-16);width:100%;border-collapse:collapse;font-size:var(--fs-14);background:var(--card)}
+.zones th,.zones td{text-align:left;padding:var(--sp-8) var(--sp-12);border-bottom:1px solid var(--deep);vertical-align:top}
+.zones th{font-size:var(--fs-12);letter-spacing:.08em;color:var(--mute);border-bottom:2px solid var(--ink)}
+.zones td:first-child{font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* ===== Schedule ===== */
+.races{display:flex;flex-wrap:wrap;gap:var(--sp-8);margin-bottom:var(--sp-16)}
+.races button{min-height:40px;padding:0 var(--sp-16);border:1px solid var(--red);background:var(--card);color:var(--red);font-weight:800;font-size:var(--fs-14);cursor:pointer}
+.races button.go{background:var(--red);color:var(--on-red)}
+.weeks{display:flex;gap:var(--sp-4);overflow-x:auto;padding-bottom:var(--sp-8);scrollbar-width:thin}
+.weeks button{flex:none;min-height:40px;padding:0 var(--sp-12);border:1px solid var(--deep);background:var(--card);font-weight:800;font-size:var(--fs-14);cursor:pointer;white-space:nowrap}
+.weeks button.past{color:var(--mute)}
+.weeks button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cal{margin-top:var(--sp-12);background:var(--card);border:2px solid var(--red)}
+.cal-h{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-12) var(--sp-16);border-bottom:2px dotted var(--dot)}
+.cal-h button{width:40px;height:40px;border:1px solid var(--deep);background:var(--paper);font-size:var(--fs-20);font-weight:900;cursor:pointer}
+.cal-h button:disabled{opacity:.35;cursor:not-allowed}
+.cal-h .ttl{flex:1}
+.cal-h .ttl b{display:block;font-size:var(--fs-18);font-weight:900}
+.cal-h .ttl span{font-size:var(--fs-14);color:var(--mute)}
+.now{display:inline-block;margin-right:var(--sp-8);padding:0 var(--sp-8);background:var(--hi);color:var(--on-hi);font-size:var(--fs-12);font-weight:900;vertical-align:2px}
+.days{display:grid;grid-template-columns:repeat(7,1fr)}
+.day{padding:var(--sp-12);border-right:1px dotted var(--dot);display:flex;flex-direction:column;gap:var(--sp-8);min-height:200px}
+.day:last-child{border-right:0}
+.day.we{background:color-mix(in srgb,var(--deep) 40%,transparent)}
+.day.today{box-shadow:inset 0 0 0 3px var(--red)}
+.day .d{display:flex;align-items:baseline;gap:var(--sp-8);flex-wrap:wrap}
+.day .d b{font-family:var(--cond);font-weight:700;font-size:var(--fs-18)}
+.day .d span{font-size:var(--fs-12);font-weight:700;color:var(--mute)}
+.day .d em{font-style:normal;font-size:var(--fs-12);font-weight:900;color:var(--red)}
+.chip{align-self:flex-start;padding:0 var(--sp-8);font-size:var(--fs-12);font-weight:800;line-height:1.7;color:#FFFFFF}
+.chip.race{color:#1A1A1A}
+.day p{margin:0;font-size:var(--fs-14);line-height:1.6;flex:1}
+.day label{display:flex;align-items:center;gap:var(--sp-8);min-height:40px;font-size:var(--fs-14);font-weight:800;cursor:pointer}
+.day input{width:20px;height:20px;accent-color:var(--red)}
+.day.done p{text-decoration:line-through;opacity:.6}
+.cal-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-12);padding:var(--sp-12) var(--sp-16);border-top:2px dotted var(--dot);font-size:var(--fs-14);font-weight:700}
+.cal-f .lg{display:flex;flex-wrap:wrap;gap:var(--sp-8)}
+.note{margin-top:var(--sp-16);font-size:var(--fs-14);color:var(--mute);max-width:80ch}
+.tools{display:flex;gap:var(--sp-8);flex-wrap:wrap}
+.tools button{min-height:40px;padding:0 var(--sp-16);border:1px solid var(--dot);background:var(--card);font-weight:800;font-size:var(--fs-14);cursor:pointer}
+footer{padding:var(--sp-24) 0 var(--sp-48);border-top:2px dotted var(--dot);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-12);font-size:var(--fs-14);color:var(--mute)}
+footer nav{display:flex;gap:var(--sp-16);flex-wrap:wrap}
+footer a{font-weight:800;color:var(--ink)}
+
+/* ===== RWD ===== */
+@media(max-width:1024px){
+  .poster{grid-template-columns:1fr}
+  .stage{height:380px}
+  .medals,.strava{grid-template-columns:repeat(2,1fr)}
+  .charts{grid-template-columns:repeat(2,1fr);row-gap:var(--sp-32)}
+  .chart:nth-child(3){border-left:0;padding-left:0}
+  .chart:nth-child(2){padding-right:0}
+  .attr-grid{grid-template-columns:repeat(3,1fr)}
+  .days{grid-template-columns:1fr}
+  .day{border-right:0;border-bottom:1px dotted var(--dot);min-height:0}
+  .day:last-child{border-bottom:0}
+}
+@media(max-width:640px){
+  .wrap{padding:0 var(--sp-16)}
+  .bar .home span{display:none}
+  .no{border-right:0;padding-right:0}
+  .hero-stat{grid-template-columns:1fr}
+  .hero-stat .big{text-align:center;padding-right:0;border-right:0;padding-bottom:var(--sp-16);border-bottom:2px dotted var(--dot)}
+  .side{flex-direction:row;justify-content:space-around;text-align:center}
+  .side b{font-size:var(--fs-32)}
+  .rings{gap:var(--sp-8)}
+  .attr-grid{grid-template-columns:repeat(2,1fr)}
+  .medals,.strava,.charts{grid-template-columns:1fr}
+  .chart{padding:0!important;border-left:0!important}
+  h2{font-size:var(--fs-32)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  .bar,.poses,.races,.weeks,.tools,.idx,.pill{display:none!important}
+  body{background:#fff;color:#000}
+  .days{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="home" href="../kk-home.html"><b>KK</b><span>園區首頁</span></a>
+    <nav aria-label="頁內分區">
+      <a href="#status">戰力</a><a href="#telemetry">訓練量</a><a href="#strava">現況</a><a href="#schedule">課表</a>
+    </nav>
+    <button class="tbtn" id="themeBtn" type="button">深色</button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <!-- 1. Masthead -->
+  <header class="mast">
+    <div class="mast-top db">
+      <div>
+        <div class="eyebrow">KK PARK RPG SCOUTING REPORT • 2027 TAIPEI 42K × HARCO</div>
+        <h1>KENTY</h1>
+        <p class="sub">IRU CHEN #1083｜2027/01/10 渣打臺北全馬 ＋ 02/13 HARCO・10 週備賽課表與戰報</p>
+      </div>
+      <div class="idx">
+        <div class="idx-row" id="idxRow" aria-label="跳到週次"></div>
+        <div class="pill"><span class="dot"></span><span id="cdLabel">距 01/10 渣打鳴槍</span><b id="cdText">-- 天</b></div>
+      </div>
+    </div>
+    <div class="summ db">
+      <div class="no"><span>No.</span><b>1083</b></div>
+      <p><strong>【戰力評估總結】</strong>兩場 226（澎湖 14:46:14、CT）、四極點 585K、一日北高 382K 的超長距離底子還在，但跑步這三個月只跑了 20 次、121 公里，最長 21.2K。這一期不衝破四：<strong>1/10 渣打以 5 小時內、配速 7:00–7:10/km 完賽為目標</strong>，接著轉進 2/13 HARCO 的 8 關混合體能賽。破四（5:41/km）留給下一個完整週期。</p>
+    </div>
+  </header>
+
+  <!-- 2. Poster grid -->
+  <section class="poster" id="status" aria-label="角色與戰力">
+    <!-- Left -->
+    <div>
+      <div class="panel">
+        <div class="poses" role="group" aria-label="切換戰姿" id="poses"></div>
+        <div class="stage">
+          <div class="wm" aria-hidden="true">#1083<br>226×2</div>
+          <div class="badge" id="poseBadge">RUN SPEC • 42.2K</div>
+          <img id="poseImg" src="../kk-assets/00/cut-1.webp" alt="Kenty 路跑戰姿">
+        </div>
+        <div class="cap"><span>CLASS：<strong>文書魔王・攝影狙擊手</strong></span><span>所屬：<strong>殘酷影像與檔案管理部</strong></span></div>
+      </div>
+
+      <div class="panel char">
+        <div class="char-h">
+          <div class="lv"><span id="lvTag">LV.40</span><div><b>KENTY｜角色狀態欄</b><small>稱號：585K 四極點文書魔王</small></div></div>
+          <span class="rank">園區戰力 78</span>
+        </div>
+        <div class="meter">
+          <div class="t"><span>經驗值 EXP（勾選課表自動累積）</span><span id="expTxt">0 / 0</span></div>
+          <div class="track"><i id="expBar"></i></div>
+        </div>
+        <div class="meter">
+          <div class="t"><span>長跑耐力 HP</span><span id="hpTxt">21.2 / 42.2 km</span></div>
+          <div class="track"><i id="hpBar"></i></div>
+          <p>以最長一次長跑計算；勾完 12/20 的 28K 會自動升到 28K。</p>
+        </div>
+        <div class="meter">
+          <div class="t"><span>配速熟練 MP</span><span>7:06 → 7:00 /km</span></div>
+          <div class="track"><i style="width:98%" class="mp"></i></div>
+          <p>12/13 Strava 5K 均速 7:06/km，目標馬拉松配速 7:00/km。</p>
+        </div>
+        <div class="duo">
+          <div><small>疲勞值 FATIGUE</small><b id="fatVal">--</b><em id="fatTxt">依近 7 天勾選計算</em></div>
+          <div><small>下一場關卡</small><b id="nextVal">--</b><em id="nextTxt">--</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div>
+      <div class="tier">
+        <div class="tier-h">
+          <span class="lbl">核心戰鬥屬性 • 現況 vs 本期目標</span>
+          <div class="legend"><span><i style="background:var(--hi)"></i>目前</span><span><i style="background:var(--red)"></i>本期目標</span></div>
+        </div>
+        <div class="rings" id="rings"></div>
+        <div class="attrs">
+          <div class="attrs-h"><span>RPG 六維屬性（遊戲化評分，非實測值）</span><span>點一項看依據</span></div>
+          <div class="attr-grid" id="attrGrid"></div>
+          <p class="attr-desc" id="attrDesc"></p>
+        </div>
+      </div>
+
+      <div class="tier">
+        <div class="rule lbl" style="margin-bottom:var(--sp-16)">TARGET FINISH • 本期目標完賽</div>
+        <div class="hero-stat">
+          <div class="big">
+            <b>4:59:59</b>
+            <p>1/10 渣打全馬目標｜個人全馬 PR <mark>4:28:21</mark>（2021/12/19）</p>
+          </div>
+          <div class="side">
+            <div><b id="totRun">--</b><small>10 週課表總跑量 KM</small></div>
+            <div><b>3:59:59</b><small>終極目標・破四（下個週期）</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="medals">
+        <div class="medal">
+          <div class="ic gold" aria-hidden="true">⚔</div>
+          <h3>戰鬥技能 • COMBAT</h3>
+          <ul>
+            <li><span>開放水域游</span><strong>2:24–2:30/100m</strong></li>
+            <li><span>長途單車</span><strong>北高 28.0 km/h</strong></li>
+            <li><span>全馬配速</span><strong>7:00/km</strong></li>
+            <li><span>半馬實績</span><strong>21.2K 6:57</strong></li>
+          </ul>
+        </div>
+        <div class="medal">
+          <div class="ic" aria-hidden="true">✚</div>
+          <h3>生活技能 • LIFE</h3>
+          <ul>
+            <li><span>長跑補水</span><strong>每 5K 一次</strong></li>
+            <li><span>能量膠</span><strong>每 40 分 1 包</strong></li>
+            <li><span>騎車強度</span><strong>心率＋體感</strong></li>
+            <li><span>賽前兩天</span><strong>提高碳水</strong></li>
+          </ul>
+        </div>
+        <div class="medal">
+          <div class="ic" aria-hidden="true">♥</div>
+          <h3>劇情好感度 • AFFINITY</h3>
+          <ul>
+            <li><span>KK 園區詐騙團</span><strong>上卡不退</strong></li>
+            <li><span>莎拉</span><strong>玉山貼身保母</strong></li>
+            <li><span>水母</span><strong>鯨魚池泳伴</strong></li>
+            <li><span>相機</span><strong>從不離身</strong></li>
+          </ul>
+        </div>
+        <div class="medal">
+          <div class="ic" aria-hidden="true">★</div>
+          <h3>戰役里程碑</h3>
+          <ul>
+            <li><span>12/20 最長 28K</span><strong>W2</strong></li>
+            <li><span>12/28 開始減量</span><strong>W4</strong></li>
+            <li><span>01/10 渣打全馬</span><strong>W5</strong></li>
+            <li><span>02/13 HARCO</span><strong>W10</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Telemetry -->
+  <section id="telemetry" class="dt">
+    <div class="sec-h">
+      <div><span class="lbl">10-WEEK TRAINING TELEMETRY</span><h2>10 週訓練量曲線</h2><p>由課表文字自動換算。點任一根長條，直接跳到那一週的課表。</p></div>
+      <div class="legend"><span><i style="background:var(--hi)"></i>一般週</span><span><i style="background:color-mix(in srgb,var(--red) 70%,var(--hi))"></i>最高週</span><span><i style="background:var(--red)"></i>目前選取</span></div>
+    </div>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <!-- 4. Strava -->
+  <section id="strava" class="dt">
+    <div class="sec-h">
+      <div><span class="lbl">STRAVA • 2026/09/15 – 12/14</span><h2>近三個月實際狀況</h2><p>課表的起點值依這段紀錄排定。單車已排除雙裝置重複上傳的紀錄。</p></div>
+    </div>
+    <div class="strava">
+      <div class="sv"><small>跑步</small><b>20 次・121 km</b><p>多數是 5K、約 7:00/km；最長 11/29 Garmin Run 21.2K，6:57/km。12/12 試跑 10K 6:12/km 是三個月最快。</p></div>
+      <div class="sv"><small>單車</small><b>約 2,570 km</b><p>48 次。11/06 四極點 585.7K（26.0 km/h）、11/13 一日北高 382.4K（28.0 km/h）。</p></div>
+      <div class="sv"><small>游泳</small><b>5 次・11.6 km</b><p>9/26 泳渡基隆嶼約 5K（2:25/100m）；9 月泳池 2:24–2:30/100m。</p></div>
+      <div class="sv"><small>個人紀錄 PR</small><b>全馬 4:28:21</b><p>半馬 2:08:55、10K 56:01、5K 26:32，都是 2021–2022 年的紀錄。</p></div>
+    </div>
+    <div class="scroll">
+      <table class="zones">
+        <thead><tr><th>課表用語</th><th>跑步</th><th>單車（無功率計）</th></tr></thead>
+        <tbody>
+          <tr><td>輕鬆</td><td>7:10–7:30/km，能完整聊天</td><td>心率 Z2 112–138 bpm，體感 RPE 3–4</td></tr>
+          <tr><td>馬拉松配速</td><td>7:00/km（比賽配速 7:00–7:10）</td><td>—</td></tr>
+          <tr><td>中等／長騎</td><td>—</td><td>心率 Z2–Z3 上緣 ≤ 151 bpm，RPE 5，均速照平常</td></tr>
+          <tr><td>快跑（1 分鐘）</td><td>體感 RPE 7–8，心率進 Z4（152–165）即可</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">心率區間取自 Strava，是依年齡估算的最大心率換算，不是實測。若之後做過最大心率或乳酸閾值測試，請以實測值為準。</p>
+  </section>
+
+  <!-- 5. Schedule -->
+  <section id="schedule" class="dt">
+    <div class="sec-h">
+      <div><span class="lbl">10-WEEK PERIODIZED SCHEDULE • 2026.12.10 – 2027.02.13</span><h2>備賽課表與打卡</h2><p>打開會自動跳到本週。勾選結果存在這台裝置，和澎湖 226 頁第 09 節的課表打卡共用。</p></div>
+      <div class="tools"><button type="button" id="printBtn">列印課表</button></div>
+    </div>
+    <div class="races">
+      <button type="button" class="go" data-go="2027-01-10">01/10 渣打全馬</button>
+      <button type="button" data-go="2027-02-13">02/13 HARCO</button>
+      <button type="button" data-go="today">回到今天</button>
+    </div>
+    <div class="weeks" id="weeks" role="tablist" aria-label="週次"></div>
+    <div class="cal" id="cal"></div>
+    <p class="note">配速與里程是依 Strava 近三個月紀錄排的起點值，不是教練處方。單車沒有功率計，一律用心率和體感抓強度。W6 之後是賽後恢復與 HARCO 準備；HARCO 報的是個人組，重量與出發時段以 2027 簡章為準。「陪東四極」還沒定，沒有排進去。</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 KK 園區 4.0・Kenty #1083 RPG 戰報｜資料：Strava（2026/12/14 擷取）、澎湖 226 頁課表</span>
+  <nav><a href="kenty.html">澎湖 226 紀錄</a><a href="sarah-rpg.html">莎拉 RPG 戰報</a><a href="../kk-home.html">園區首頁</a></nav>
+</footer>
+
+<script>
+/* ===== 課表資料：與 kenty.html 第 09 節同一份 ===== */
+const PLAN = [{"w": "W1", "t": "起步", "d": [["2026-12-10", "rest", "今天開始。把跑鞋、補給、長跑路線先準備好"], ["2026-12-11", "run", "輕鬆跑 6K（7:10–7:20/km，能聊天的速度）"], ["2026-12-12", "ride", "輕鬆騎 60 分鐘（體感輕鬆、心率壓低），或完全休息"], ["2026-12-13", "long", "長跑 24K（7:15–7:30/km；每 5K 喝水、每 40 分鐘 1 包膠）"]]}, {"w": "W2", "t": "最長的一週", "d": [["2026-12-14", "rest", "完全休息＋伸展"], ["2026-12-15", "run", "輕鬆跑 6K（7:10/km）"], ["2026-12-16", "ride", "輕鬆騎 60 分鐘，或核心 20 分鐘"], ["2026-12-17", "run", "配速跑 8K：2K 暖身＋4K 馬拉松配速 7:00/km＋2K 緩和"], ["2026-12-18", "rest", "完全休息"], ["2026-12-19", "rest", "休息，或輕鬆騎 45 分鐘"], ["2026-12-20", "long", "長跑 28K（這次最長的一次；7:15/km，全程照比賽日的補給節奏）"]]}, {"w": "W3", "t": "配速週", "d": [["2026-12-21", "rest", "完全休息"], ["2026-12-22", "run", "輕鬆跑 6K"], ["2026-12-23", "ride", "輕鬆騎 60 分鐘"], ["2026-12-24", "run", "配速跑 10K：2K 暖身＋6K 7:00/km＋2K 緩和"], ["2026-12-25", "rest", "完全休息"], ["2026-12-26", "run", "輕鬆跑 4K＋4 趟 100m 漸速"], ["2026-12-27", "long", "長跑 20K（最後 5K 用 7:00/km）"]]}, {"w": "W4", "t": "減量第一週", "d": [["2026-12-28", "rest", "完全休息"], ["2026-12-29", "run", "輕鬆跑 6K"], ["2026-12-30", "ride", "輕鬆騎 45 分鐘"], ["2026-12-31", "run", "8K（中間 4K 用 7:00/km）"], ["2027-01-01", "rest", "元旦休息"], ["2027-01-02", "run", "輕鬆跑 4K"], ["2027-01-03", "long", "長跑 12K（輕鬆跑完，不追配速）"]]}, {"w": "W5", "t": "比賽週", "d": [["2027-01-04", "rest", "完全休息"], ["2027-01-05", "run", "輕鬆跑 6K（中間 2K 用 7:00/km）"], ["2027-01-06", "rest", "休息"], ["2027-01-07", "run", "輕鬆跑 5K＋4 趟 100m 漸速"], ["2027-01-08", "rest", "休息：多睡、提高碳水比例"], ["2027-01-09", "run", "開腿跑 3K＋領物、整理裝備"], ["2027-01-10", "race", "渣打臺北公益馬拉松 全馬｜目標 5 小時內，配速 7:00–7:10/km，前 10K 不要快"]]}, {"w": "W6", "t": "賽後恢復", "d": [["2027-01-11", "rest", "完全休息"], ["2027-01-12", "rest", "散步 30 分鐘"], ["2027-01-13", "rest", "完全休息"], ["2027-01-14", "ride", "輕鬆騎 40 分鐘"], ["2027-01-15", "rest", "完全休息"], ["2027-01-16", "run", "輕鬆跑 4K（腿不痠才跑）"], ["2027-01-17", "ride", "輕鬆騎 60–90 分鐘"]]}, {"w": "W7", "t": "回到規律", "d": [["2027-01-18", "rest", "完全休息"], ["2027-01-19", "run", "輕鬆跑 6K"], ["2027-01-20", "gym", "HARCO 動作熟悉 30 分鐘：藥球投擲、負重弓箭步、農夫走路各 3 組（輕重量，先把動作做對）"], ["2027-01-21", "run", "輕鬆跑 8K"], ["2027-01-22", "rest", "完全休息"], ["2027-01-23", "ride", "騎 2 小時（體感輕鬆到中等）"], ["2027-01-24", "run", "輕鬆跑 10K"]]}, {"w": "W8", "t": "維持", "d": [["2027-01-25", "rest", "完全休息"], ["2027-01-26", "run", "輕鬆跑 8K"], ["2027-01-27", "gym", "HARCO 動作 40 分鐘：滑雪機 500m、划船機 500m、藥球投擲 2×25 下、波比跳遠 2×20m"], ["2027-01-28", "run", "8K（含 6 趟 1 分鐘快跑，中間慢跑 2 分鐘）"], ["2027-01-29", "rest", "完全休息"], ["2027-01-30", "ride", "長騎 80K（均速照平常）"], ["2027-01-31", "run", "輕鬆跑 12K"]]}, {"w": "W9", "t": "過年前後", "d": [["2027-02-01", "rest", "完全休息"], ["2027-02-02", "run", "輕鬆跑 8K"], ["2027-02-03", "gym", "HARCO 模擬半套：每關前跑 400m，做 4 關（滑雪機、波比跳遠、農夫走路、藥球投擲）；有雪橇就加練推與拉"], ["2027-02-04", "run", "輕鬆跑 10K"], ["2027-02-05", "rest", "完全休息"], ["2027-02-06", "ride", "初一：輕鬆騎 60 分鐘，或休息"], ["2027-02-07", "run", "輕鬆跑 10K"]]}, {"w": "W10", "t": "HARCO 週", "d": [["2027-02-08", "rest", "完全休息"], ["2027-02-09", "run", "輕鬆跑 6K"], ["2027-02-10", "ride", "輕鬆騎 45 分鐘"], ["2027-02-11", "run", "輕鬆跑 3K＋4 趟 400m（比賽節奏，中間走 1 分鐘）"], ["2027-02-12", "rest", "完全休息"], ["2027-02-13", "race", "HARCO 比賽日・個人組｜南港展覽館二館｜8 趟 400m 跑＋8 關：滑雪機→推雪橇→拉雪橇→波比跳遠→划船機→農夫走路→負重弓箭步→藥球投擲。前三關不要衝"]]}];
+const RACE = [{ d:'2027-01-10', t:'渣打全馬' }, { d:'2027-02-13', t:'HARCO' }];
+const TYPE = { run:['路跑','#1E7A4C'], long:['長跑','#0E5A35'], ride:['單車','#8A5300'], gym:['重訓','#6A3FD6'], rest:['休息','#5A5752'], race:['比賽','#F2C14E'] };
+const KEY = 'kenty_plan_v1';
+const WD = ['日','一','二','三','四','五','六'];
+const $ = s => document.querySelector(s);
+
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {} };
+
+const pad = n => ('0' + n).slice(-2);
+const isoTW = () => { const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
+const today = isoTW();
+const md = s => s.slice(5,7) + '/' + s.slice(8,10);
+const wd = s => WD[new Date(s + 'T00:00:00').getDay()];
+const dayDiff = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5);
+
+/* ===== 主題 ===== */
+(function(){
+  const root = document.documentElement, b = $('#themeBtn');
+  const paint = () => { b.textContent = root.dataset.theme === 'dark' ? '白底' : '深色'; b.setAttribute('aria-label', '切換為' + b.textContent); };
+  paint();
+  b.addEventListener('click', () => {
+    const n = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = n; paint();
+    try { localStorage.setItem('kenty-rpg-theme', n); } catch(e) {}
+    try { const u = new URL(location.href); u.searchParams.set('theme', n); history.replaceState(null, '', u); } catch(e) {}
+  });
+})();
+
+/* ===== 由課表文字換算訓練量 ===== */
+function runKm(d) {
+  const [, type, txt] = d;
+  if (type === 'race') return /全馬/.test(txt) ? 42.2 : /HARCO/.test(txt) ? 3.2 : 0;
+  if (type !== 'run' && type !== 'long') return 0;
+  const m = txt.match(/(\d+(?:\.\d+)?)\s*K/); return m ? +m[1] : 0;
+}
+function rideMin(d) {
+  const [, type, txt] = d;
+  if (type !== 'ride') return 0;
+  let m = txt.match(/(\d+)(?:–(\d+))?\s*分鐘/); if (m) return +(m[2] || m[1]);
+  m = txt.match(/(\d+(?:\.\d+)?)\s*小時/); if (m) return +m[1] * 60;
+  m = txt.match(/(\d+)\s*K/); if (m) return Math.round(+m[1] / 25 * 60);
+  return 0;
+}
+const WK = PLAN.map(w => ({
+  w: w.w, t: w.t, start: w.d[0][0], end: w.d[w.d.length - 1][0],
+  run: +w.d.reduce((a, d) => a + runKm(d), 0).toFixed(1),
+  long: Math.max(0, ...w.d.map(runKm)),
+  ride: w.d.reduce((a, d) => a + rideMin(d), 0),
+  sess: w.d.filter(d => d[1] !== 'rest').length
+}));
+const ALL = PLAN.flatMap(w => w.d);
+$('#totRun').textContent = Math.round(WK.reduce((a, w) => a + w.run, 0));
+
+let cur = today < WK[0].start ? 0 : WK.reduce((k, w, i) => w.start <= today ? i : k, 0);
+
+/* ===== 頂部週次索引＋倒數 ===== */
+const KEYW = { W2:'最長 28K', W5:'01/10 渣打全馬', W10:'02/13 HARCO' };
+$('#idxRow').innerHTML = WK.map((w, i) => `<button type="button" data-i="${i}" class="${w.w === 'W10' ? 'final' : KEYW[w.w] ? 'key' : ''}" title="${KEYW[w.w] || w.t}">${w.w}</button>`).join('') + '<span aria-hidden="true" title="完賽" style="font-size:var(--fs-20);padding:0 var(--sp-4)">🏆</span>';
+$('#idxRow').addEventListener('click', e => { const b = e.target.closest('button'); if (b) jump(+b.dataset.i); });
+(function(){
+  const next = RACE.find(r => r.d >= today);
+  if (!next) { $('#cdLabel').textContent = '兩場都完成了'; $('#cdText').textContent = 'GG'; return; }
+  const n = dayDiff(today, next.d);
+  $('#cdLabel').textContent = `距 ${md(next.d)} ${next.t}`;
+  $('#cdText').textContent = n === 0 ? '今天' : n + ' 天';
+})();
+
+/* ===== 戰姿 ===== */
+const POSES = [
+  ['路跑','../kk-assets/00/cut-1.webp','RUN SPEC • 42.2K'],
+  ['單車','../kk-assets/00/cut-2.webp','BIKE SPEC • 585K'],
+  ['公路車','../kk-assets/00/cut-3.webp','ROAD • 北高 382K'],
+  ['IRONMAN 澎湖','../kk-assets/00/cut-4.webp','226 • 14:46:14']
+];
+$('#poses').innerHTML = POSES.map((p, i) => `<button type="button" aria-pressed="${i === 0}" data-i="${i}">${p[0]}</button>`).join('');
+$('#poses').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = POSES[+b.dataset.i], img = $('#poseImg');
+  document.querySelectorAll('#poses button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  img.style.opacity = 0;
+  setTimeout(() => { img.src = p[1]; img.alt = `Kenty ${p[0]}戰姿`; $('#poseBadge').textContent = p[2]; img.style.opacity = 1; }, 150);
+});
+
+/* ===== 屬性環 ===== */
+function ring(now, goal, label, sub, nowTxt) {
+  const R = 64, C = 2 * Math.PI * R;
+  const arc = (v, color, w, r) => `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" stroke-dasharray="${(C * r / R) * Math.min(v,1)} ${C * r / R}" transform="rotate(-90 80 80)" stroke-linecap="butt"/>`;
+  return `<div class="ring"><svg viewBox="0 0 160 160" role="img" aria-label="${label} 目前 ${nowTxt}">
+    <circle cx="80" cy="80" r="64" fill="none" stroke="var(--deep)" stroke-width="16"/>
+    ${arc(goal, 'var(--red)', 16, 64)}${arc(now, 'var(--hi)', 10, 64)}
+    <text x="80" y="88" text-anchor="middle" font-family="Anton,Oswald,sans-serif" font-size="30" fill="var(--ink)">${nowTxt}</text></svg>
+    <b>${label}</b><small>${sub}</small></div>`;
+}
+function drawRings(stat) {
+  $('#rings').innerHTML =
+    ring(stat.longest / 28, 1, '長跑距離', `目前最長 ${stat.longest}K／目標 28K`, Math.round(stat.longest / 28 * 100) + '%') +
+    ring(420 / 426, 1, '配速熟練', '7:06 → 7:00 /km', '98%') +
+    ring(stat.rate, 1, '課表完成率', `${stat.ok} / ${ALL.length} 堂`, Math.round(stat.rate * 100) + '%');
+}
+
+/* ===== 六維屬性 ===== */
+const ATTR = [
+  ['耐力', 96, '兩場 226（澎湖 14:46:14、CT）、四極點 585.7K、一日北高 382.4K。長時間輸出是最強的屬性。'],
+  ['單車', 88, '近三個月約 2,570 km。北高均速 28.0 km/h、四極點 26.0 km/h。沒有功率計，強度一律看心率與體感。'],
+  ['游泳', 74, '開放水域 2:24–2:30/100m，9/26 完成泳渡基隆嶼約 5K。這一期不排游泳課。'],
+  ['跑速', 58, '近三個月多數 5K、約 7:00/km；12/12 試跑 10K 6:12/km。全馬 PR 4:28:21 是 2021 年。破四需要 5:41/km，差距最大的一項。'],
+  ['肌力', 52, '近三個月只有 1 次重訓紀錄。HARCO 有雪橇、負重弓箭步、農夫走路，W7 起每週一堂動作課補這塊。'],
+  ['影像', 99, '園區文書紀錄攝影組。邊騎邊拍、還能超車到前面拍大家崩潰的表情。']
+];
+$('#attrGrid').innerHTML = ATTR.map((a, i) => `<button type="button" class="attr" aria-pressed="${i === 3}" data-i="${i}"><small>${a[0]}</small><b>${a[1]}</b></button>`).join('');
+const showAttr = i => { $('#attrDesc').innerHTML = `<strong>${ATTR[i][0]} ${ATTR[i][1]}</strong>｜${ATTR[i][2]}`; };
+showAttr(3);
+$('#attrGrid').addEventListener('click', e => {
+  const b = e.target.closest('.attr'); if (!b) return;
+  document.querySelectorAll('.attr').forEach(x => x.setAttribute('aria-pressed', x === b)); showAttr(+b.dataset.i);
+});
+
+/* ===== 訓練量圖 ===== */
+const CH = [
+  ['WEEKLY RUN KM', '跑量（km）', 'run'],
+  ['LONG RUN KM', '最長一跑（km）', 'long'],
+  ['RIDE MIN', '單車（分鐘）', 'ride'],
+  ['SESSIONS', '訓練堂數', 'sess']
+];
+function drawCharts() {
+  $('#charts').innerHTML = CH.map(c => {
+    const vals = WK.map(w => w[c[2]]), max = Math.max(...vals) || 1, tot = c[2] === 'long' ? max : vals.reduce((a, b) => a + b, 0);
+    return `<div class="chart"><div class="chart-h"><span class="lbl">${c[0]}</span><b>${Math.round(tot)}</b></div>
+      <div style="font-size:var(--fs-12);font-weight:700;color:var(--mute)">${c[1]}・${c[2] === 'long' ? '最高' : '10 週合計'}</div>
+      <div class="bars">${WK.map((w, i) => `<button type="button" data-i="${i}" class="${i === cur ? 'on' : ''}${vals[i] === max ? ' peak' : ''}" aria-label="${w.w} ${c[1]} ${vals[i]}"><span>${vals[i] ? Math.round(vals[i]) : ''}</span><i style="height:${vals[i] / max * 100}%"></i></button>`).join('')}</div>
+      <div class="xax">${WK.map(w => `<span>${w.w.slice(1)}</span>`).join('')}</div></div>`;
+  }).join('');
+}
+$('#charts').addEventListener('click', e => { const b = e.target.closest('.bars button'); if (b) { jump(+b.dataset.i); } });
+
+/* ===== 課表 ===== */
+const chip = t => `<span class="chip ${t}" style="background:${TYPE[t][1]}">${TYPE[t][0]}</span>`;
+function drawCal() {
+  const w = PLAN[cur], k = WK[cur], isNow = today >= k.start && today <= k.end;
+  $('#weeks').innerHTML = WK.map((x, i) => `<button type="button" role="tab" aria-selected="${i === cur}" data-i="${i}" class="${i === cur ? 'on' : x.end < today ? 'past' : ''}">${x.w} ${md(x.start)}起</button>`).join('');
+  const on = $('#weeks .on'); if (on) $('#weeks').scrollLeft = Math.max(0, on.offsetLeft - $('#weeks').offsetLeft - 60);
+  $('#cal').innerHTML = `<div class="cal-h"><button type="button" data-s="-1" aria-label="上一週"${cur === 0 ? ' disabled' : ''}>‹</button>
+    <div class="ttl"><b>${isNow ? '<span class="now">本週</span>' : ''}${w.w}｜${md(k.start)} – ${md(k.end)}</b><span>${w.t}・跑量約 ${k.run} km・單車 ${k.ride} 分鐘</span></div>
+    <button type="button" data-s="1" aria-label="下一週"${cur === PLAN.length - 1 ? ' disabled' : ''}>›</button></div>
+    <div class="days">${w.d.map(d => { const n = wd(d[0]); return `<div class="day${d[0] === today ? ' today' : ''}${n === '六' || n === '日' ? ' we' : ''}${done[d[0]] ? ' done' : ''}">
+      <div class="d"><b>${md(d[0])}</b><span>週${n}</span>${d[0] === today ? '<em>今天</em>' : ''}</div>${chip(d[1])}<p>${d[2]}</p>
+      <label><input type="checkbox" data-d="${d[0]}"${done[d[0]] ? ' checked' : ''}>完成</label></div>`; }).join('')}</div>
+    <div class="cal-f"><div class="lg">${Object.keys(TYPE).map(chip).join('')}</div><span id="progTxt"></span></div>`;
+}
+function stats() {
+  const ok = ALL.filter(d => done[d[0]]).length;
+  const longest = Math.max(21.2, ...ALL.filter(d => done[d[0]] && (d[1] === 'long' || d[1] === 'race')).map(runKm));
+  const past7 = ALL.filter(d => d[1] !== 'rest' && d[0] <= today && dayDiff(d[0], today) < 7);
+  const load = past7.filter(d => done[d[0]]).reduce((a, d) => a + (d[1] === 'long' || d[1] === 'race' ? 3 : 1), 0);
+  return { ok, rate: ok / ALL.length, longest, load };
+}
+function drawStatus() {
+  const s = stats();
+  $('#expTxt').textContent = `${s.ok * 150} / ${ALL.length * 150}`;
+  $('#expBar').style.width = (s.rate * 100) + '%';
+  $('#lvTag').textContent = 'LV.' + (40 + Math.floor(s.ok / 4));
+  $('#hpTxt').textContent = `${s.longest} / 42.2 km`;
+  $('#hpBar').style.width = (s.longest / 42.2 * 100) + '%';
+  document.querySelector('.mp').style.width = '98%';
+  const f = Math.min(95, 15 + s.load * 9);
+  $('#fatVal').textContent = f + '%';
+  $('#fatTxt').textContent = f < 40 ? '狀態良好・可吃課表' : f < 70 ? '中度疲勞・照表操課' : '高疲勞・優先休息';
+  const nx = ALL.find(d => d[0] >= today && d[1] !== 'rest');
+  if (nx) { $('#nextVal').textContent = md(nx[0]); $('#nextTxt').textContent = TYPE[nx[1]][0] + '｜' + nx[2].split(/[（，｜]/)[0]; }
+  else { $('#nextVal').textContent = '完成'; $('#nextTxt').textContent = '本期課表全數結束'; }
+  const p = $('#progTxt'); if (p) p.textContent = `已完成 ${s.ok} / ${ALL.length} 堂（${Math.round(s.rate * 100)}%）`;
+  drawRings(s);
+}
+function jump(i, scroll = true) {
+  cur = Math.max(0, Math.min(PLAN.length - 1, i));
+  drawCal(); drawCharts(); drawStatus();
+  if (scroll) document.getElementById('schedule').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+$('#weeks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) jump(+b.dataset.i, false); });
+$('#cal').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b && !b.disabled) jump(cur + +b.dataset.s, false); });
+$('#cal').addEventListener('change', e => {
+  const c = e.target.closest('input[data-d]'); if (!c) return;
+  if (c.checked) done[c.dataset.d] = 1; else delete done[c.dataset.d];
+  save(); c.closest('.day').classList.toggle('done', c.checked); drawStatus();
+});
+document.querySelector('.races').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset.go === 'today' ? today : b.dataset.go;
+  jump(d < WK[0].start ? 0 : WK.reduce((k, w, i) => w.start <= d ? i : k, 0), false);
+});
+addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowLeft') jump(cur - 1, false);
+  if (e.key === 'ArrowRight') jump(cur + 1, false);
+});
+$('#printBtn').addEventListener('click', () => print());
+
+jump(cur, false);
+</script>
+</body>
+</html>

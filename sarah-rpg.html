@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SARAH LIN｜226 超級鐵人戰鬥力與三個月備賽戰報</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Anton, Oswald, Playfair Display, Inter, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            varsity: ['Anton', 'Oswald', '"Noto Sans TC"', 'sans-serif'],
+            condensed: ['Oswald', '"Noto Sans TC"', 'sans-serif'],
+            editorial: ['"Playfair Display"', '"Noto Sans TC"', 'serif'],
+            sans: ['Inter', '"Noto Sans TC"', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F2F1ED',
+            paperCard: '#FAF9F6',
+            paperDeep: '#E7E4DC',
+            lakerPurple: '#4B1D70',
+            lakerPurpleDark: '#341152',
+            lakerGold: '#F5B82E',
+            lakerGoldDark: '#D99B16',
+            ink: '#1E1B24',
+            mutedInk: '#5F5B66',
+            dotRule: '#9C96A4'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Shaquille O'Neal #34 Lakers Editorial Infographic Aesthetic
+       ========================================================================== */
+    :root {
+      --bg-paper: #F2F1ED;
+      --bg-card: #FAF9F6;
+      --purple: #4B1D70;
+      --purple-dark: #341152;
+      --gold: #F5B82E;
+      --ink: #1E1B24;
+      --muted: #5F5B66;
+      --dot: #9C96A4;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      font-variant-numeric: tabular-nums;
+      background-image: radial-gradient(rgba(75, 29, 112, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Classic Shaq Infographic Dotted Rules */
+    .dotted-b {
+      border-bottom: 2px dotted var(--dot);
+    }
+    .dotted-t {
+      border-top: 2px dotted var(--dot);
+    }
+    .dotted-r {
+      border-right: 2px dotted var(--dot);
+    }
+    .dotted-l {
+      border-left: 2px dotted var(--dot);
+    }
+
+    /* Outlined Varsity Number ("No. 1041") */
+    .varsity-outline {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--purple);
+      letter-spacing: 0.02em;
+    }
+
+    /* Centered Label Interrupting a Dotted Horizontal Rule (e.g., --- POINTS ---) */
+    .rule-label-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .rule-label-wrap::before,
+    .rule-label-wrap::after {
+      content: "";
+      flex: 1;
+      border-bottom: 2px dotted var(--dot);
+    }
+    .rule-label-text {
+      padding: 0 12px;
+      font-family: 'Oswald', 'Noto Sans TC', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Cutout Athlete Shadow */
+    .athlete-cutout {
+      filter: drop-shadow(0 14px 20px rgba(30, 27, 36, 0.22));
+      transition: transform 0.3s ease;
+    }
+    .athlete-cutout:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Interactive Bar Columns */
+    .shaq-bar-col {
+      cursor: pointer;
+    }
+    .shaq-bar-col:hover .shaq-bar-rect {
+      filter: brightness(1.08);
+      outline: 2px solid var(--purple);
+    }
+    .shaq-bar-col.active-week .shaq-bar-rect {
+      background-color: var(--purple) !important;
+      outline: 2px solid var(--gold);
+    }
+
+    /* Discipline Chips */
+    .type-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    /* Checkbox Strike */
+    .workout-check:checked + .workout-label {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-lakerGold selection:text-lakerPurpleDark">
+
+  <!-- ========================================================================
+       MAIN POSTER CONTAINER (Shaquille O'Neal #34 Infographic Proportion)
+       ======================================================================== -->
+  <div class="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ======================================================================
+         1. MASTHEAD HEADER ("SARAH LIN" + Milestone Index Strip + "No. 1041")
+         ====================================================================== -->
+    <header class="mb-6">
+      <!-- Top Row: Giant Purple Condensed Title + Weekly Milestone Index Strip -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-2 dotted-b">
+        <div>
+          <div class="text-[11px] font-extrabold tracking-[0.2em] uppercase text-lakerPurple/80 mb-0.5">
+            TAIPEI TRIATHLON RPG SCOUTING REPORT • 2027 PUYUMA 226
+          </div>
+          <h1 class="font-varsity text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.92] tracking-tight text-lakerPurple uppercase">
+            SARAH LIN
+          </h1>
+          <p class="text-xs sm:text-sm font-bold text-mutedInk mt-1">
+            林妤珊｜2027 臺東普悠瑪 226 超級鐵人・全屬性戰鬥力與三個月備賽戰報
+          </p>
+        </div>
+
+        <!-- Right: Weekly Milestone Index Strip (Echoing Shaq's 13 22 25 32 33 (34) 42 44 52 🏆) -->
+        <div class="flex flex-col items-start lg:items-end gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-condensed font-bold text-mutedInk">
+            <button type="button" onclick="jumpToWeek(1)" class="hover:text-lakerPurple px-1">W1</button>
+            <button type="button" onclick="jumpToWeek(3)" class="hover:text-lakerPurple px-1" title="12/26 盲人環台">W3</button>
+            <button type="button" onclick="jumpToWeek(5)" class="hover:text-lakerPurple px-1" title="110K 長騎突破">W5</button>
+            <button type="button" onclick="jumpToWeek(8)" class="hover:text-lakerPurple px-1" title="140K + 24K 耐力週">W8</button>
+            <button type="button" onclick="jumpToWeek(10)" class="hover:text-lakerPurple px-1" title="02/13 HARCO">W10</button>
+            <button type="button" onclick="jumpToWeek(11)" class="hover:text-lakerPurple px-1" title="17hr 巔峰最大量">W11</button>
+            <button type="button" onclick="jumpToWeek(14)" class="hover:text-lakerPurple px-1" title="03/12 HYROX">W14</button>
+            <!-- Highlighted W15 Circle -->
+            <button type="button" onclick="jumpToWeek(15)" class="w-8 h-8 rounded-full bg-lakerGold border-2 border-lakerPurple text-lakerPurple font-black flex items-center justify-center shadow-sm" title="03/27 普悠瑪 226 決戰週">
+              W15
+            </button>
+            <!-- Championship Trophy SVG -->
+            <span class="inline-flex items-center justify-center w-7 h-7 text-lakerPurple" title="SUB 12:30 完賽獎盃">
+              <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+                <path d="M5 3h14v2h3v4c0 2.76-2.24 5-5 5h-.35A6.99 6.99 0 0 1 13 16.92V19h4v2H7v-2h4v-2.08A6.99 6.99 0 0 1 7.35 14H7c-2.76 0-5-2.24-5-5V5h3V3zm0 4H4v2c0 1.66 1.34 3 3 3h.05A6.96 6.96 0 0 1 7 11V7H5zm14 0v4c0 .34-.02.67-.05 1H19c1.66 0 3-1.34 3-3V7h-3z"/>
+              </svg>
+            </span>
+          </div>
+
+          <!-- Live Countdown Pill to 2027.03.27 -->
+          <div class="inline-flex items-center gap-2 bg-lakerPurple text-white px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-lakerGold animate-pulse"></span>
+            <span>距 2027.03.27 鳴槍倒數</span>
+            <span id="liveCountdownText" class="font-condensed text-lakerGold text-sm tracking-wide">--天 --:--:--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-Masthead Bar ("No. 1041 | Scouting Summary") -->
+      <div class="py-3 dotted-b flex flex-col md:flex-row md:items-center gap-3 md:gap-5">
+        <div class="flex items-baseline gap-1.5 shrink-0 md:pr-5 md:dotted-r">
+          <span class="font-condensed font-bold text-lg text-lakerPurple underline decoration-2 underline-offset-4">No.</span>
+          <span class="font-varsity text-4xl sm:text-5xl varsity-outline leading-none">1041</span>
+        </div>
+        <p class="text-xs sm:text-[13px] leading-relaxed text-ink/90">
+          <strong>【戰力評估總結】</strong> 2027 年 3 月 27 日，<strong>Sarah Lin（林妤珊 / #1041）</strong> 將站上臺東活水湖普悠瑪 226 超級鐵人起跑線。本戰報整合其 <strong>2026 CT 226 基準（13:04:56）</strong> 與 12/08 <strong>162K 長騎</strong> 實戰數據，透過 RPG 全維度角色能力建模與 <strong>15 週週期化課表</strong>，精準削減 <strong class="text-lakerPurple font-black">34 分 56 秒</strong>，全力衝擊 <strong class="bg-lakerGold/40 px-1.5 py-0.5 text-lakerPurpleDark font-black">SUB 12:30:00</strong> 巔峰殿堂。
+        </p>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         2. MAIN ASYMMETRIC TWO-COLUMN POSTER GRID (Shaq Portrait Left + Data Right)
+         ====================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start pb-7 dotted-b">
+
+      <!-- --------------------------------------------------------------------
+           LEFT COLUMN (4 Cols on Desktop): Full-Length Cutout Portrait + RPG Core Vitals
+           -------------------------------------------------------------------- -->
+      <div class="lg:col-span-4 flex flex-col gap-4">
+
+        <!-- Athlete Cutout Showcase Frame -->
+        <div class="bg-paperCard border border-ink/15 p-3 sm:p-4 relative">
+          <!-- Pose Switcher -->
+          <div class="no-print flex flex-wrap items-center justify-between gap-1.5 mb-2 pb-2 dotted-b text-[11px]">
+            <div class="inline-flex rounded overflow-hidden border border-lakerPurple">
+              <button type="button" id="btnPoseRun" onclick="switchPose('run')" class="px-2.5 py-1 font-black bg-lakerPurple text-white transition">
+                🏃‍♀️ 路跑戰姿 #1041
+              </button>
+              <button type="button" id="btnPoseBike" onclick="switchPose('bike')" class="px-2.5 py-1 font-black bg-white text-lakerPurple hover:bg-lakerPurple/10 transition">
+                🚴‍♀️ 單車戰姿 #1041
+              </button>
+            </div>
+          </div>
+
+          <!-- Portrait Stage -->
+          <div class="relative w-full h-[350px] sm:h-[410px] flex items-end justify-center overflow-hidden bg-gradient-to-b from-paper to-paperDeep/60 pt-3">
+            <!-- Subtle Background Varsity Watermark -->
+            <div class="absolute top-3 left-3 font-varsity text-6xl text-lakerPurple/10 select-none leading-none">
+              #1041<br>LV.44
+            </div>
+            <div id="poseBadge" class="absolute top-3 right-3 bg-lakerGold text-lakerPurpleDark text-[10px] font-black px-2 py-0.5 uppercase tracking-wider">
+              RUN SPEC • 42.2K
+            </div>
+
+            <!-- 莎拉去背相片：images/web-sara-run.webp／web-sara-bike.webp -->
+            <img
+              id="athleteMainImg"
+              src=""
+              alt="Sarah Lin 林妤珊 #1041 運動戰姿"
+              class="h-[96%] w-auto max-w-full object-contain object-bottom athlete-cutout z-10"
+            />
+          </div>
+
+          <!-- Caption Bar -->
+          <div class="mt-2 pt-2 dotted-t flex items-center justify-between text-[11px] font-bold text-mutedInk">
+            <span>CLASS: <strong class="text-lakerPurple">226 超級鐵人全能戰士</strong></span>
+            <span>組別: <strong class="text-ink">女 40–44</strong></span>
+          </div>
+        </div>
+
+        <!-- RPG 核心角色狀態與資源面板 (LV, EXP, HP, MP, 疲勞值, 金錢) -->
+        <div class="bg-paperCard border-2 border-lakerPurple p-3.5 sm:p-4 shadow-sm">
+          <div class="flex items-center justify-between pb-2 mb-3 dotted-b">
+            <div class="flex items-center gap-2">
+              <span class="bg-lakerPurple text-lakerGold font-varsity text-base px-2 py-0.5 tracking-wider">LV. 44</span>
+              <div>
+                <div class="text-xs font-black text-lakerPurple leading-none">SARAH LIN｜角色狀態欄</div>
+                <div class="text-[10px] font-bold text-mutedInk mt-0.5">稱號：162K 破風女武神</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-black bg-lakerGold/30 text-lakerPurpleDark px-2 py-0.5 rounded">
+              S-RANK 戰力
+            </span>
+          </div>
+
+          <!-- EXP Bar (Dynamically synced with 15-week workout checklist!) -->
+          <div class="mb-3">
+            <div class="flex justify-between text-[11px] font-extrabold mb-1">
+              <span class="text-lakerPurple">經驗值 EXP（勾選下方課表自動升級）</span>
+              <span id="rpgExpText" class="text-ink">18,450 / 20,000</span>
+            </div>
+            <div class="w-full h-2.5 bg-paperDeep rounded-full overflow-hidden border border-lakerPurple/30">
+              <div id="rpgExpBar" class="h-full bg-gradient-to-r from-lakerPurple to-lakerGold transition-all duration-300" style="width: 92%;"></div>
+            </div>
+          </div>
+
+          <!-- HP & MP Bars -->
+          <div class="grid grid-cols-2 gap-2.5 mb-3">
+            <div class="bg-paper p-2 border border-ink/10">
+              <div class="flex justify-between text-[10px] font-black mb-1">
+                <span class="text-emerald-800">生命值 HP</span>
+                <span id="rpgHpText" class="text-ink">3,450 / 3,450</span>
+              </div>
+              <div class="w-full h-2 bg-paperDeep rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-600" style="width: 100%;"></div>
+              </div>
+              <div class="text-[9px] text-mutedInk mt-1">13hr 連續耐力血條</div>
+            </div>
+
+            <div class="bg-paper p-2 border border-ink/10">
+              <div class="flex justify-between text-[10px] font-black mb-1">
+                <span class="text-lakerPurple">魔法值 MP</span>
+                <span id="rpgMpText" class="text-ink">1,280 / 1,280</span>
+              </div>
+              <div class="w-full h-2 bg-paperDeep rounded-full overflow-hidden">
+                <div class="h-full bg-lakerPurple" style="width: 100%;"></div>
+              </div>
+              <div class="text-[9px] text-mutedInk mt-1">肝醣儲備與專注能量</div>
+            </div>
+          </div>
+
+          <!-- Fatigue & Gold Economy Row -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2 dotted-t text-xs">
+            <div class="flex items-center justify-between bg-paper px-2.5 py-2 border border-ink/10">
+              <div>
+                <div class="text-[10px] font-extrabold text-mutedInk">疲勞值 FATIGUE</div>
+                <div id="rpgFatigueStatus" class="text-[10px] font-bold text-emerald-700">狀態極佳・可吃課表</div>
+              </div>
+              <span id="rpgFatigueVal" class="font-varsity text-xl text-lakerPurple">22%</span>
+            </div>
+
+            <div class="flex items-center justify-between bg-paper px-2.5 py-2 border border-ink/10">
+              <div>
+                <div class="text-[10px] font-extrabold text-mutedInk">軍費金錢 GOLD</div>
+                <div class="text-[10px] font-bold text-mutedInk">能量膠・單車維保</div>
+              </div>
+              <span class="font-varsity text-xl text-lakerGoldDark">48,500 G</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------------------
+           RIGHT COLUMN (8 Cols on Desktop): Shaq Infographic Data Tiers 1, 2 & 3
+           -------------------------------------------------------------------- -->
+      <div class="lg:col-span-8 flex flex-col gap-5">
+
+        <!-- ==================================================================
+             TIER 1: THREE OCTAGONAL PERCENTAGE RINGS + 6 RPG COMBAT ATTRIBUTES
+             (Mirroring Shaq's 49% POINTS / 47% REBOUNDS / 47% BLOCKS)
+             ================================================================== -->
+        <div class="pb-5 dotted-b">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="text-xs font-condensed font-bold tracking-[0.14em] uppercase text-mutedInk">
+              PERCENTAGE OF COMBAT ATTRIBUTES • 核心戰鬥屬性佔比
+            </div>
+            <!-- Duo-Tone Legend (Gold vs Purple) -->
+            <div class="flex items-center gap-4 text-[10px] font-extrabold uppercase tracking-wider">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-2.5 bg-lakerGold inline-block"></span>
+                2026 CT 基準實力
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-2.5 bg-lakerPurple inline-block"></span>
+                2027 普悠瑪目標強化
+              </span>
+            </div>
+          </div>
+
+          <!-- Three Thick Octagonal Rings (94% 體質 / 96% 精神 / 88% 力量) -->
+          <div id="octagonalRingsRow" class="grid grid-cols-3 gap-3 sm:gap-6 my-2"></div>
+
+          <!-- Full 6-Attribute RPG Stat Strip (力量, 體質, 敏捷/靈巧, 智力/智慧, 精神, 綜合武力值) -->
+          <div class="mt-4 bg-paperCard border border-ink/15 p-3">
+            <div class="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-lakerPurple mb-2">
+              <span>RPG 六維基礎屬性矩陣（CORE RPG ATTRIBUTES）</span>
+              <span>點擊單項檢視戰術解析</span>
+            </div>
+            <div id="sixAttrGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+            <div id="sixAttrDesc" class="mt-2.5 pt-2 dotted-t text-xs text-ink/90 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TIER 2: GIANT HERO STAT CALLOUT
+             (Mirroring Shaq's 13,895 POINTS | 6,090 REBOUNDS / 1,278 BLOCKS)
+             ================================================================== -->
+        <div class="pb-5 dotted-b">
+          <div class="rule-label-wrap mb-3">
+            <span class="rule-label-text">TARGET FINISH &amp; COMBAT POWER RATING</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+            <!-- Left Giant Condensed Purple Number: 12:30:00 -->
+            <div class="md:col-span-7 text-center md:text-right md:pr-6 md:dotted-r">
+              <div class="font-varsity text-6xl sm:text-7xl xl:text-[5.25rem] leading-none text-lakerPurple tracking-tight">
+                12:30:00
+              </div>
+              <div class="text-xs font-black text-ink mt-1.5">
+                2027 普悠瑪 226 目標完賽｜較 2026 CT（13:04:56）削去 <span class="text-lakerPurple bg-lakerGold/40 px-1.5 py-0.5">-34:56</span>
+              </div>
+            </div>
+
+            <!-- Right Stacked Secondary Big Numbers -->
+            <div class="md:col-span-5 flex flex-row md:flex-col justify-around md:justify-center gap-4 md:pl-4">
+              <div class="text-center md:text-left">
+                <div class="font-varsity text-4xl sm:text-5xl leading-none text-lakerPurple">
+                  88,650
+                </div>
+                <div class="text-[11px] font-extrabold tracking-widest uppercase text-mutedInk mt-1">
+                  COMBAT POWER 綜合武力總值
+                </div>
+              </div>
+
+              <div class="w-px md:w-24 h-10 md:h-px border-l-2 md:border-l-0 md:border-t-2 border-dotted border-dotRule"></div>
+
+              <div class="text-center md:text-left">
+                <div class="font-varsity text-4xl sm:text-5xl leading-none text-lakerPurple">
+                  <span id="totalHoursNum">182.5</span> <span class="text-2xl">HRS</span>
+                </div>
+                <div class="text-[11px] font-extrabold tracking-widest uppercase text-mutedInk mt-1">
+                  15-WEEK VOLUME 三個月總訓練時數
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TIER 3: FOUR PURPLE & GOLD MEDALLIONS
+             (Combat Skills, Life Skills, Story Affinity 好感度, Campaign Milestones)
+             ================================================================== -->
+        <div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+            <!-- Medallion 1 (Gold): 戰鬥技能等級 COMBAT SKILLS -->
+            <div class="flex flex-col items-center text-center bg-paperCard border border-ink/15 p-3">
+              <div class="w-20 h-20 rounded-full border-4 border-lakerGold bg-paper flex items-center justify-center mb-2.5 shadow-sm">
+                <svg viewBox="0 0 64 64" class="w-12 h-12 fill-lakerGold">
+                  <path d="M32 6l6 14 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2 6-14z"/>
+                  <rect x="16" y="50" width="32" height="5" rx="2" fill="#4B1D70"/>
+                </svg>
+              </div>
+              <div class="font-condensed font-bold text-sm uppercase tracking-wider text-lakerPurple mb-1.5">
+                戰鬥技能等級 • COMBAT
+              </div>
+              <ul class="w-full text-left text-[11px] space-y-1 text-ink/90">
+                <li class="flex justify-between"><span>🏊‍♀️ 活水湖破浪</span><strong class="text-lakerPurple">Lv.7 (2:22/100m)</strong></li>
+                <li class="flex justify-between"><span>🚴‍♀️ 台11線破風</span><strong class="text-lakerPurple">Lv.9 (29.2 km/h)</strong></li>
+                <li class="flex justify-between"><span>🏃‍♀️ 馬亨亨長跑</span><strong class="text-lakerPurple">Lv.8 (6:37 /km)</strong></li>
+                <li class="flex justify-between"><span>⚡ 閃電轉換區</span><strong class="text-lakerPurple">Lv.6 (T1+T2 11分)</strong></li>
+              </ul>
+            </div>
+
+            <!-- Medallion 2 (Purple): 生活技能等級 LIFE SKILLS -->
+            <div class="flex flex-col items-center text-center bg-paperCard border border-ink/15 p-3">
+              <div class="w-20 h-20 rounded-full bg-lakerPurple flex items-center justify-center mb-2.5 shadow-sm">
+                <svg viewBox="0 0 64 64" class="w-11 h-11 fill-lakerGold">
+                  <path d="M44.7 19.3a11 11 0 0 0-14.2-1.8l7.3 7.3-4.2 4.2-7.3-7.3a11 11 0 0 0 1.8 14.2c3.5 3.5 8.6 4.2 12.8 2.1l11.2 11.2 4.2-4.2-11.2-11.2c2.1-4.2 1.4-9.3-2.1-12.8z"/>
+                </svg>
+              </div>
+              <div class="font-condensed font-bold text-sm uppercase tracking-wider text-lakerPurple mb-1.5">
+                生活技能等級 • LIFE SKILLS
+              </div>
+              <ul class="w-full text-left text-[11px] space-y-1 text-ink/90">
+                <li class="flex justify-between"><span>🥤 碳水補給調配</span><strong class="text-lakerGoldDark">Lv.8 (70g/hr)</strong></li>
+                <li class="flex justify-between"><span>🔧 單車機械維保</span><strong class="text-lakerGoldDark">Lv.7 (變速/補胎)</strong></li>
+                <li class="flex justify-between"><span>💆‍♀️ 筋膜恢復術</span><strong class="text-lakerGoldDark">Lv.8 (深層排酸)</strong></li>
+                <li class="flex justify-between"><span>🎒 六袋收納術</span><strong class="text-lakerGoldDark">Lv.9 (零遺漏)</strong></li>
+              </ul>
+            </div>
+
+            <!-- Medallion 3 (Purple): 劇情好感度 AFFINITY -->
+            <div class="flex flex-col items-center text-center bg-paperCard border border-ink/15 p-3">
+              <div class="w-20 h-20 rounded-full bg-lakerPurple flex items-center justify-center mb-2.5 shadow-sm">
+                <svg viewBox="0 0 64 64" class="w-11 h-11 fill-lakerGold">
+                  <path d="M32 54S10 40.2 10 23.5C10 16.6 15.4 11 22 11c4.1 0 7.7 2.1 10 5.3C34.3 13.1 37.9 11 42 11c6.6 0 12 5.6 12 12.5C54 40.2 32 54 32 54z"/>
+                </svg>
+              </div>
+              <div class="font-condensed font-bold text-sm uppercase tracking-wider text-lakerPurple mb-1.5">
+                劇情好感度 • AFFINITY
+              </div>
+              <ul class="w-full text-left text-[11px] space-y-1 text-ink/90">
+                <li class="flex justify-between"><span>🤝 三鐵陪騎戰友團</span><strong class="text-rose-600">♥ 98% (162K羈絆)</strong></li>
+                <li class="flex justify-between"><span>🌊 台東活水湖賽道</span><strong class="text-rose-600">♥ 92% (主場親和)</strong></li>
+                <li class="flex justify-between"><span>🧠 自我配速心流</span><strong class="text-rose-600">♥ 95% (冷靜抗壓)</strong></li>
+                <li class="flex justify-between"><span>🥤 能量膠與可樂</span><strong class="text-rose-600">♥ 88% (腸胃適應)</strong></li>
+              </ul>
+            </div>
+
+            <!-- Medallion 4 (Purple Trophy): 關鍵戰役年表 CAMPAIGN BOSSES -->
+            <div class="flex flex-col items-center text-center bg-paperCard border border-ink/15 p-3">
+              <div class="w-20 h-20 rounded-full bg-lakerPurple flex items-center justify-center mb-2.5 shadow-sm">
+                <svg viewBox="0 0 64 64" class="w-11 h-11 fill-lakerGold">
+                  <path d="M18 10h28v14c0 7.7-6.3 14-14 14s-14-6.3-14-14V10zm-6 4h4v10c0 1.4.2 2.8.6 4H12c-2.2 0-4-1.8-4-4v-6c0-2.2 1.8-4 4-4zm40 0c2.2 0 4 1.8 4 4v6c0 2.2-1.8 4-4 4h-4.6c.4-1.2.6-2.6.6-4V14h4zM26 42h12v6h6v6H20v-6h6v-6z"/>
+                </svg>
+              </div>
+              <div class="font-condensed font-bold text-sm uppercase tracking-wider text-lakerPurple mb-1.5">
+                三個月戰役里程碑
+              </div>
+              <ul class="w-full text-left text-[11px] space-y-1 text-ink/90">
+                <li class="flex justify-between"><span>12/26 盲人環台 AED</span><strong class="text-lakerPurple">W3 公益</strong></li>
+                <li class="flex justify-between"><span>02/13 HARCO 個人組</span><strong class="text-lakerPurple">W10 實戰</strong></li>
+                <li class="flex justify-between"><span>03/12 HYROX 台北</span><strong class="text-lakerPurple">W14 控強</strong></li>
+                <li class="flex justify-between"><span>03/27 普悠瑪 226</span><strong class="text-lakerGoldDark">W15 決戰</strong></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. BOTTOM FOUR-COLUMN WEEKLY VOLUME BAR CHARTS (W1–W15)
+         (Mirroring Shaq's PTS 27.0 | REBS 11.8 | BLKS 2.5 | FG% 57.5%)
+         ====================================================================== -->
+    <section class="py-6 dotted-b">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[11px] font-black uppercase tracking-[0.18em] text-lakerPurple">
+            15-WEEK TRAINING TELEMETRY • 三個月訓練量曲線（W1 – W15）
+          </span>
+          <p class="text-xs text-mutedInk">點擊任一週次長條柱，可直接跳轉並高亮該週每日課表。</p>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-bold">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-lakerGold inline-block"></span>常規週訓練量</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-lakerPurple inline-block"></span>巔峰大磚 / 決戰週</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-0">
+        <!-- Chart 1: WEEKLY HRS -->
+        <div id="chartBoxHours" class="xl:pr-4 xl:dotted-r"></div>
+
+        <!-- Chart 2: SWIM KM -->
+        <div id="chartBoxSwim" class="xl:px-4 xl:dotted-r"></div>
+
+        <!-- Chart 3: BIKE KM -->
+        <div id="chartBoxBike" class="xl:px-4 xl:dotted-r"></div>
+
+        <!-- Chart 4: RUN KM -->
+        <div id="chartBoxRun" class="xl:pl-4"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. 2026 CT vs 2027 PUYUMA TIME-CUT & 3-MONTH (15-WEEK) TRAINING SCHEDULE
+         ====================================================================== -->
+    <section id="scheduleSection" class="pt-7 pb-10">
+
+      <!-- Section Title & 2026 CT Baseline Comparison Strip -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 dotted-b mb-5">
+        <div>
+          <div class="text-[11px] font-black uppercase tracking-[0.18em] text-lakerPurple">
+            3-MONTH PERIODIZED SCHEDULE • 2026.12.09 – 2027.03.27
+          </div>
+          <h2 class="font-varsity text-3xl sm:text-4xl text-lakerPurple tracking-wide mt-0.5">
+            接下來三個月備賽課表（15 週全紀錄與打卡）
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="bg-paperCard border-2 border-lakerPurple px-3.5 py-2 flex items-center gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase text-mutedInk">15 週課表完成度</div>
+              <div id="scheduleProgressLabel" class="font-varsity text-xl text-lakerPurple leading-none">0% (0/105)</div>
+            </div>
+            <div class="w-24 sm:w-32 h-2.5 bg-paperDeep rounded-full overflow-hidden">
+              <div id="scheduleProgressBar" class="h-full bg-lakerGold transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <button type="button" onclick="window.print()" class="no-print px-4 py-2.5 bg-lakerPurple text-white hover:bg-lakerPurpleDark transition text-xs font-black tracking-wider uppercase">
+            🖨️ 列印 / 存成 PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact 2026 CT -> 2027 Target Split Comparison Bar -->
+      <div class="bg-paperCard border border-ink/15 p-3.5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-black text-lakerPurple">⏱️ 減秒拆解總表：2026 CT (13:04:56) → 2027 普悠瑪目標 (12:30:00)</span>
+          <span class="text-[11px] font-bold text-mutedInk">轉換區優化即貢獻 -15:54（45.5% 差距）</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+          <div class="bg-paper p-2 border-l-4 border-[#2563EB]">
+            <div class="font-bold text-mutedInk text-[11px]">🏊‍♀️ 游泳 3.8K</div>
+            <div class="font-black text-ink">1:38:09 → 1:30:00</div>
+            <div class="font-black text-lakerPurple">省 -08:09（2:22/100m）</div>
+          </div>
+          <div class="bg-lakerGold/20 p-2 border-l-4 border-lakerGold">
+            <div class="font-bold text-mutedInk text-[11px]">🔄 T1 游→騎</div>
+            <div class="font-black text-ink">17:25 → 07:00</div>
+            <div class="font-black text-lakerPurple">省 -10:25（流程演練）</div>
+          </div>
+          <div class="bg-paper p-2 border-l-4 border-lakerPurple">
+            <div class="font-bold text-mutedInk text-[11px]">🚴‍♀️ 單車 180K</div>
+            <div class="font-black text-ink">6:18:26 → 6:10:00</div>
+            <div class="font-black text-lakerPurple">省 -08:26（29.2 km/h）</div>
+          </div>
+          <div class="bg-lakerGold/20 p-2 border-l-4 border-lakerGold">
+            <div class="font-bold text-mutedInk text-[11px]">🔄 T2 騎→跑</div>
+            <div class="font-black text-ink">09:29 → 04:00</div>
+            <div class="font-black text-lakerPurple">省 -05:29（免綁鞋帶）</div>
+          </div>
+          <div class="bg-paper p-2 border-l-4 border-[#059669] col-span-2 sm:col-span-1">
+            <div class="font-bold text-mutedInk text-[11px]">🏃‍♀️ 路跑 42.2K</div>
+            <div class="font-black text-ink">4:41:24 → 4:39:00</div>
+            <div class="font-black text-lakerPurple">省 -02:24（6:37 /km）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase Filter Tabs & Key Race Quick Jump -->
+      <div class="no-print flex flex-col xl:flex-row xl:items-center justify-between gap-3 mb-4">
+        <div id="phaseTabsContainer" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-phase="all" class="phase-btn px-3.5 py-2 text-xs font-black border-2 border-lakerPurple bg-lakerPurple text-white transition">
+            全部 15 週 (W1–W15)
+          </button>
+          <button type="button" data-phase="1" class="phase-btn px-3.5 py-2 text-xs font-black border-2 border-lakerPurple bg-white text-lakerPurple hover:bg-lakerPurple/10 transition">
+            Phase 1｜W1–W4 有氧打底
+          </button>
+          <button type="button" data-phase="2" class="phase-btn px-3.5 py-2 text-xs font-black border-2 border-lakerPurple bg-white text-lakerPurple hover:bg-lakerPurple/10 transition">
+            Phase 2｜W5–W9 耐力強化
+          </button>
+          <button type="button" data-phase="3" class="phase-btn px-3.5 py-2 text-xs font-black border-2 border-lakerPurple bg-white text-lakerPurple hover:bg-lakerPurple/10 transition">
+            Phase 3｜W10–W13 巔峰磚式
+          </button>
+          <button type="button" data-phase="4" class="phase-btn px-3.5 py-2 text-xs font-black border-2 border-lakerPurple bg-white text-lakerPurple hover:bg-lakerPurple/10 transition">
+            Phase 4｜W14–W15 賽前減量
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[11px] font-black text-mutedInk mr-1">賽事定位：</span>
+          <button type="button" onclick="jumpToWeek(3)" class="px-2.5 py-1 rounded-full border border-lakerPurple/40 bg-white hover:bg-lakerGold/30 font-bold transition">12/26 盲人環台</button>
+          <button type="button" onclick="jumpToWeek(10)" class="px-2.5 py-1 rounded-full border border-lakerPurple/40 bg-white hover:bg-lakerGold/30 font-bold transition">02/13 HARCO</button>
+          <button type="button" onclick="jumpToWeek(14)" class="px-2.5 py-1 rounded-full border border-lakerPurple/40 bg-white hover:bg-lakerGold/30 font-bold transition">03/12 HYROX</button>
+          <button type="button" onclick="jumpToWeek(15)" class="px-2.5 py-1 rounded-full border border-lakerPurple bg-lakerGold text-lakerPurpleDark font-black transition">03/27 普悠瑪 226</button>
+        </div>
+      </div>
+
+      <!-- Discipline Legend + Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-3 py-2 bg-paperDeep/70 border border-ink/10 text-xs">
+        <div id="disciplineLegendStrip" class="flex flex-wrap items-center gap-1.5"></div>
+        <button type="button" onclick="resetScheduleChecks()" class="no-print text-[11px] font-bold text-mutedInk hover:text-lakerPurple underline">
+          重設打卡紀錄
+        </button>
+      </div>
+
+      <!-- 15-Week Workout Cards Grid -->
+      <div id="weeklyCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Editorial Broadsheet Footer -->
+    <footer class="pt-4 dotted-t flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-bold text-mutedInk">
+      <div>SARAH LIN #1041 • 226 SUPER TRIATHLON RPG COMBAT &amp; TRAINING REPORT</div>
+      <div>成績、分段與課表為實際資料；LV、HP、MP、金錢、好感度與六維屬性是趣味設定，不是實測值。</div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & DATA ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. ATHLETE VECTOR CUTOUTS (圖三 Run & 圖四 Bike) + LOCAL PHOTO UPLOAD
+         ====================================================================== */
+      let currentPose = 'run';
+      const customPhotos = {
+        run: 'images/web-sara-run.webp',
+        bike: 'images/web-sara-bike.webp'
+      };
+
+      const athleteMainImg = document.getElementById('athleteMainImg');
+      const poseBadge = document.getElementById('poseBadge');
+      const btnPoseRun = document.getElementById('btnPoseRun');
+      const btnPoseBike = document.getElementById('btnPoseBike');
+
+      window.switchPose = function (pose) {
+        currentPose = pose;
+        athleteMainImg.src = customPhotos[pose];
+        if (pose === 'run') {
+          poseBadge.textContent = 'RUN SPEC • 42.2K';
+          btnPoseRun.className = 'px-2.5 py-1 font-black bg-lakerPurple text-white transition';
+          btnPoseBike.className = 'px-2.5 py-1 font-black bg-white text-lakerPurple hover:bg-lakerPurple/10 transition';
+        } else {
+          poseBadge.textContent = 'BIKE SPEC • 180K (29.2 KM/H)';
+          btnPoseBike.className = 'px-2.5 py-1 font-black bg-lakerPurple text-white transition';
+          btnPoseRun.className = 'px-2.5 py-1 font-black bg-white text-lakerPurple hover:bg-lakerPurple/10 transition';
+        }
+      };
+
+      /* ======================================================================
+         2. LIVE COUNTDOWN TO 2027.03.27 06:00:00
+         ====================================================================== */
+      function updateCountdown() {
+        const target = new Date('2027-03-27T06:00:00+08:00').getTime();
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+
+        const days = Math.floor(diff / 86400000);
+        const hrs = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+
+        document.getElementById('liveCountdownText').textContent = `${days}天 ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      }
+
+      /* ======================================================================
+         3. OCTAGONAL RINGS (94% VIT, 96% SPI, 88% STR) & 6 RPG ATTRIBUTES
+         ====================================================================== */
+      function renderOctagonalRings() {
+        const ringsData = [
+          { pct: 94, label: '體質 VIT', sub: '226KM 耐力續航' },
+          { pct: 96, label: '精神 SPI', sub: '13HR 高壓意志' },
+          { pct: 88, label: '力量 STR', sub: '180K 巡航功率' }
+        ];
+
+        // Octagon polygon vertices in 120x120 viewBox
+        const outerPts = '38,6 82,6 114,38 114,82 82,114 38,114 6,82 6,38';
+        const innerPts = '44,20 76,20 100,44 100,76 76,100 44,100 20,76 20,44';
+
+        const container = document.getElementById('octagonalRingsRow');
+        container.innerHTML = ringsData.map((item, idx) => {
+          const clipId = `octClip_${idx}`;
+          // Angle where Gold meets Purple to visually reflect percentage split
+          const goldSweepDeg = Math.round((item.pct / 100) * 360);
+          return `
+            <div class="flex flex-col items-center text-center">
+              <div class="relative w-24 h-24 sm:w-32 sm:h-32">
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <defs>
+                    <clipPath id="${clipId}">
+                      <polygon points="${outerPts}" />
+                    </clipPath>
+                  </defs>
+                  <!-- Base Purple Octagon -->
+                  <polygon points="${outerPts}" fill="#4B1D70" />
+                  <!-- Gold Arc Fill Clipped to Octagon -->
+                  <g clip-path="url(#${clipId})">
+                    <circle cx="60" cy="60" r="32" fill="none" stroke="#F5B82E" stroke-width="64"
+                      stroke-dasharray="${((goldSweepDeg / 360) * 201).toFixed(1)} 201"
+                      transform="rotate(-90 60 60)" />
+                  </g>
+                  <!-- Inner Cutout Octagon Matching Paper Background -->
+                  <polygon points="${innerPts}" fill="#F2F1ED" />
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="font-varsity text-2xl sm:text-4xl text-lakerPurple tracking-tight">${item.pct}%</span>
+                </div>
+              </div>
+              <div class="font-condensed font-bold text-xs sm:text-sm uppercase tracking-wider text-ink mt-1.5">${item.label}</div>
+              <div class="text-[10px] font-bold text-mutedInk">${item.sub}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const sixAttributes = [
+        { key: 'str', name: '力量 STR', val: 88, rank: 'S', desc: '【力量 STR 88】180K 海線單車高功率踩踏與逆風破風能力，目標均速 29.2 km/h（較 2026 CT 再快 8 分 26 秒）。' },
+        { key: 'vit', name: '體質 VIT', val: 94, rank: 'S+', desc: '【體質 VIT 94】具備單日 162K 長騎完賽體能底蘊，肌耐力與心肺恢復速率極高，支撐全天 12.5 小時連續作戰。' },
+        { key: 'agi', name: '敏捷/靈巧 AGI', val: 85, rank: 'A+', desc: '【敏捷/靈巧 AGI/DEX 85】T1 與 T2 轉換區動作流暢度，透過免綁鞋帶與動線演練，預計從 26:54 壓縮至 11 分鐘（現賺 15:54）。' },
+        { key: 'int', name: '智力/智慧 INT', val: 90, rank: 'S', desc: '【智力/智慧 INT/WIS 90】精準配速演算與每小時 60–80g 碳水、鹽錠補給策略規劃，杜絕後半程低血糖撞牆。' },
+        { key: 'spi', name: '精神 SPI', val: 96, rank: 'S+', desc: '【精神 SPI 96】最高單項屬性！面對 HARCO、HYROX 與 226 多線戰役冷靜控速，馬亨亨大道高溫下仍能保持專注心流。' },
+        { key: 'pwr', name: '綜合武力值', val: 88.6, rank: 'S', desc: '【綜合武力值 88.6 / 總戰力 88,650】三項均衡無短板，只要維持既定 15 週課表節奏，具備極高機率達成 SUB 12:30 目標。' }
+      ];
+
+      let activeAttrKey = 'spi';
+
+      function renderSixAttributes() {
+        const grid = document.getElementById('sixAttrGrid');
+        const descBox = document.getElementById('sixAttrDesc');
+
+        grid.innerHTML = sixAttributes.map((attr) => {
+          const isAct = attr.key === activeAttrKey;
+          return `
+            <button type="button" data-attr="${attr.key}" class="text-left p-2 border transition ${isAct ? 'bg-lakerPurple text-white border-lakerPurple' : 'bg-paper text-ink border-ink/15 hover:border-lakerPurple'}">
+              <div class="flex items-center justify-between text-[10px] font-bold ${isAct ? 'text-lakerGold' : 'text-mutedInk'}">
+                <span>${attr.name}</span>
+                <span>${attr.rank}</span>
+              </div>
+              <div class="font-varsity text-xl leading-tight mt-0.5 ${isAct ? 'text-white' : 'text-lakerPurple'}">${attr.val}</div>
+            </button>
+          `;
+        }).join('');
+
+        const current = sixAttributes.find((a) => a.key === activeAttrKey) || sixAttributes[0];
+        descBox.textContent = current.desc;
+
+        grid.querySelectorAll('button[data-attr]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeAttrKey = btn.dataset.attr;
+            renderSixAttributes();
+          });
+        });
+      }
+
+      /* ======================================================================
+         4. 15-WEEK TRAINING DATA (W1 – W15, All 105 Days)
+         ====================================================================== */
+      const trainingWeeks = [
+        {
+          week: 1, phase: 1, dates: '12/09–12/15', hours: 9.5, swimKm: 3.8, bikeKm: 50, runKm: 14,
+          focus: '162K 賽後恢復 & 技術啟動',
+          days: [
+            { day: '週三 12/09', text: '完全休息 / 泡澡伸展按摩（恢復昨日 162K 疲勞）' },
+            { day: '週四 12/10', text: '🏊‍♀️ 游泳 1,800m：輕鬆技術分解（單手划、握水感）' },
+            { day: '週五 12/11', text: '🏃‍♀️ 輕鬆跑 6K（Zone 2 心率）＋ 核心棒式 15 分鐘' },
+            { day: '週六 12/12', text: '🚴‍♀️ 河濱輕鬆排酸騎 50K（高迴轉速 90rpm）' },
+            { day: '週日 12/13', text: '🏊‍♀️ 游泳 2,000m 連續游 ＋ 🏃‍♀️ 輕鬆跑 8K' },
+            { day: '週一 12/14', text: '休息日（充足睡眠 8 小時）' },
+            { day: '週二 12/15', text: '💪 全身功能性肌力 40 分鐘（深蹲、單腿硬舉、臀橋）' }
+          ]
+        },
+        {
+          week: 2, phase: 1, dates: '12/16–12/22', hours: 10.5, swimKm: 4.2, bikeKm: 120, runKm: 25,
+          focus: '建立 Zone 2 有氧心率區間',
+          days: [
+            { day: '週三 12/16', text: '🏊‍♀️ 游泳 2,200m（主課表 400m x 4 趟，休 30 秒）' },
+            { day: '週四 12/17', text: '🚴‍♀️ 訓練台 75 分鐘（甜區 Sweet Spot 10 分鐘 x 3）' },
+            { day: '週五 12/18', text: '🏃‍♀️ 有氧耐力跑 10K（配速 6:20–6:30/km）' },
+            { day: '週六 12/19', text: '🚴‍♀️ 外騎 85K（平路巡航＋緩坡，練習每小時 1 包膠）' },
+            { day: '週日 12/20', text: '🏃‍♀️ 長距離慢跑 LSD 15K（嚴格控管心率在 Zone 2）' },
+            { day: '週一 12/21', text: '休息日 / 滾筒放鬆大腿與小腿筋膜' },
+            { day: '週二 12/22', text: '🏊‍♀️ 游泳 2,000m ＋ 💪 核心與上肢划水肌力 30 分鐘' }
+          ]
+        },
+        {
+          week: 3, phase: 1, dates: '12/23–12/29', hours: 11.5, swimKm: 4.7, bikeKm: 135, runKm: 27,
+          focus: '單車休息把姿勢 & 跑姿節奏',
+          days: [
+            { day: '週三 12/23', text: '🏊‍♀️ 游泳 2,500m（500m x 4 趟，配速 2:25/100m，比 CT 的 2:35 快 10 秒）' },
+            { day: '週四 12/24', text: '🚴‍♀️ 訓練台 80 分鐘（練習趴休息把巡航 15 分鐘 x 3）' },
+            { day: '週五 12/25', text: '🏃‍♀️ 節奏跑 10K（含 4K 目標馬拉松配速 6:25/km）' },
+            { day: '週六 12/26', text: '📌 盲人環台 AED（活動日）｜原訂外騎 95K 取消；當天若有騎，里程算進本週長騎' },
+            { day: '週日 12/27', text: '🏃‍♀️ 長距離慢跑 LSD 17K ＋ 伸展 15 分鐘' },
+            { day: '週一 12/28', text: '休息日' },
+            { day: '週二 12/29', text: '🏊‍♀️ 游泳 2,200m ＋ 💪 下肢穩定度肌力 35 分鐘' }
+          ]
+        },
+        {
+          week: 4, phase: 1, dates: '12/30–01/05', hours: 10.0, swimKm: 4.5, bikeKm: 60, runKm: 20,
+          focus: 'Phase 1 減量恢復週（吸收訓練）',
+          days: [
+            { day: '週三 12/30', text: '🏊‍♀️ 游泳 2,000m（輕鬆游＋每 200m 抬頭定位練習）' },
+            { day: '週四 12/31', text: '🏃‍♀️ 跨年輕鬆跑 8K（不看配速、享受跑步）' },
+            { day: '週五 01/01', text: '🚴‍♀️ 元旦輕鬆騎 60K（與車友喝咖啡敘舊，低強度）' },
+            { day: '週六 01/02', text: '🏊‍♀️ 游泳 2,500m 連續不間斷測試（模擬活水湖長泳）' },
+            { day: '週日 01/03', text: '🏃‍♀️ 基礎有氧跑 12K ＋ 核心訓練 20 分鐘' },
+            { day: '週一 01/04', text: '休息日' },
+            { day: '週二 01/05', text: '💪 輕重量肌力維持 30 分鐘 ＋ 全身瑜珈伸展' }
+          ]
+        },
+        {
+          week: 5, phase: 2, dates: '01/06–01/12', hours: 13.0, swimKm: 5.1, bikeKm: 195, runKm: 16,
+          focus: '長騎突破 110K & 首次小磚訓練',
+          days: [
+            { day: '週三 01/06', text: '🏊‍♀️ 游泳 2,600m（800m x 3 趟，休 45 秒）' },
+            { day: '週四 01/07', text: '🚴‍♀️ 訓練台 90 分鐘（226 比賽目標瓦數巡航 20 分鐘 x 3）' },
+            { day: '週五 01/08', text: '🏃‍♀️ 乳酸閾值間歇跑 10K（熱身 3K + 1K快/1K慢 x 3）' },
+            { day: '週六 01/09', text: '🚴‍♀️ 長騎 110K（練習每小時 65g 碳水＋鹽錠實測）' },
+            { day: '週日 01/10', text: '🧱 小磚式訓練：🚴‍♀️ 40K 巡航 ➡️ 🏃‍♀️ 跑 6K（T2 計時，目標 4 分內，CT 是 9:29）' },
+            { day: '週一 01/11', text: '休息日' },
+            { day: '週二 01/12', text: '🏊‍♀️ 游泳 2,500m ＋ 💪 核心抗旋轉肌力 30 分鐘' }
+          ]
+        },
+        {
+          week: 6, phase: 2, dates: '01/13–01/19', hours: 13.5, swimKm: 5.3, bikeKm: 165, runKm: 31,
+          focus: '半馬距離耐力建構',
+          days: [
+            { day: '週三 01/13', text: '🏊‍♀️ 游泳 2,800m（1,000m x 2 + 400m x 2）' },
+            { day: '週四 01/14', text: '🚴‍♀️ 訓練台 90 分鐘（低迴轉速 65rpm 大齒比肌力訓練）' },
+            { day: '週五 01/15', text: '🏃‍♀️ 輕鬆有氧跑 10K' },
+            { day: '週六 01/16', text: '🚴‍♀️ 長騎 120K（西濱或北海岸來回，練習長時段休息把）' },
+            { day: '週日 01/17', text: '🏃‍♀️ 長距離慢跑 LSD 21K（半馬距離測試路跑補給胃口）' },
+            { day: '週一 01/18', text: '休息日 / 按摩放鬆' },
+            { day: '週二 01/19', text: '🏊‍♀️ 游泳 2,500m ＋ 💪 下肢穩定度訓練' }
+          ]
+        },
+        {
+          week: 7, phase: 2, dates: '01/20–01/26', hours: 14.5, swimKm: 5.5, bikeKm: 225, runKm: 20,
+          focus: '游泳 3K 門檻與高里程累積',
+          days: [
+            { day: '週三 01/20', text: '🏊‍♀️ 游泳 3,000m（1,500m x 2 趟，配速 2:25/100m，模擬活水湖單圈距離）' },
+            { day: '週四 01/21', text: '🚴‍♀️ 訓練台 90 分鐘（比賽配速節奏騎）' },
+            { day: '週五 01/22', text: '🏃‍♀️ 穩態跑 12K（配速 6:20/km，練習高步頻 175+）' },
+            { day: '週六 01/23', text: '🚴‍♀️ 長騎 130K（累積總爬升約 1,000m，強化大腿續航）' },
+            { day: '週日 01/24', text: '🧱 磚式訓練：🚴‍♀️ 50K ➡️ 🏃‍♀️ 轉換跑 8K（練習 T2 換鞋）' },
+            { day: '週一 01/25', text: '休息日' },
+            { day: '週二 01/26', text: '🏊‍♀️ 游泳 2,500m ＋ 核心伸展' }
+          ]
+        },
+        {
+          week: 8, phase: 2, dates: '01/27–02/02', hours: 15.0, swimKm: 5.7, bikeKm: 185, runKm: 34,
+          focus: '春節前夕大里程週（關鍵耐力期）',
+          days: [
+            { day: '週三 01/27', text: '🏊‍♀️ 游泳 3,200m（主課表 2,000m 連續長游）' },
+            { day: '週四 01/28', text: '🚴‍♀️ 訓練台 90 分鐘（甜區間歇維持心肺刺激）' },
+            { day: '週五 01/29', text: '🏃‍♀️ 輕鬆跑 10K ＋ 跑姿協調性練習' },
+            { day: '週六 01/30', text: '🚴‍♀️ 長騎 140K（完整模擬 5 小時連續踩踏與補給節奏）' },
+            { day: '週日 01/31', text: '🏃‍♀️ 長距離慢跑 LSD 24K（建立後半程抗疲勞心理素質）' },
+            { day: '週一 02/01', text: '休息日' },
+            { day: '週二 02/02', text: '🏊‍♀️ 游泳 2,500m ＋ 全身筋膜放鬆' }
+          ]
+        },
+        {
+          week: 9, phase: 2, dates: '02/03–02/09', hours: 11.5, swimKm: 5.0, bikeKm: 90, runKm: 26,
+          focus: '春節年假調整週（彈性保持手感）',
+          days: [
+            { day: '週三 02/03', text: '🏊‍♀️ 游泳 2,500m（輕鬆技術維持）' },
+            { day: '週四 02/04', text: '🏃‍♀️ 節奏跑 12K（配速 6:15–6:25/km）' },
+            { day: '週五 02/05', text: '休息日（年節採買/陪伴家人）' },
+            { day: '週六 02/06', text: '🚴‍♀️ 春節團騎 90K（維持有氧手感，享受騎車樂趣）' },
+            { day: '週日 02/07', text: '🏃‍♀️ 輕鬆跑 14K（消化年菜熱量！）' },
+            { day: '週一 02/08', text: '🏊‍♀️ 游泳 2,500m' },
+            { day: '週二 02/09', text: '休息日（準備進入 Phase 3 巔峰期）' }
+          ]
+        },
+        {
+          week: 10, phase: 3, dates: '02/10–02/16', hours: 11.5, swimKm: 6.0, bikeKm: 105, runKm: 11,
+          focus: 'HARCO 比賽週：長課讓路，大磚移到 W12',
+          days: [
+            { day: '週三 02/10', text: '🏊‍♀️ 游泳 3,500m（模擬完整比賽距離 90%，每 300m 定位）' },
+            { day: '週四 02/11', text: '🚴‍♀️ 訓練台 90 分鐘（226 比賽目標均速 29 km/h 定速巡航）' },
+            { day: '週五 02/12', text: '🏃‍♀️ 賽前輕鬆跑 6K ＋ 4 趟 400m 比賽節奏（不做核心，留腿）' },
+            { day: '週六 02/13', text: '🏁 HARCO 比賽日・個人組（南港展覽館二館｜8 趟 400m 跑＋8 關）' },
+            { day: '週日 02/14', text: '🚴‍♀️ 賽後恢復騎 60K（Zone 2，不做磚式；關鍵大磚 1 移到 02/27，疲勞腿長跑 22K 取消）' },
+            { day: '週一 02/15', text: '完全休息日（重點補充蛋白質與睡眠）' },
+            { day: '週二 02/16', text: '🏊‍♀️ 游泳 2,500m 輕鬆排酸游' }
+          ]
+        },
+        {
+          week: 11, phase: 3, dates: '02/17–02/23', hours: 17.0, swimKm: 6.3, bikeKm: 195, runKm: 44,
+          focus: '最大訓練量週：150K 全仿真磚式',
+          days: [
+            { day: '週三 02/17', text: '🏊‍♀️ 游泳 3,800m（完整 226 距離測試，目標 1:30 內，CT 是 1:38）' },
+            { day: '週四 02/18', text: '🚴‍♀️ 訓練台 90 分鐘（甜區巡航＋核心穩定）' },
+            { day: '週五 02/19', text: '🏃‍♀️ 輕鬆恢復跑 8K' },
+            { day: '週六 02/20', text: '🧱 關鍵大磚 2（全仿真）：🚴‍♀️ 150K（穿賽服/補給）➡️ 🏃‍♀️ 跑 10K（T2 計時 4 分內）' },
+            { day: '週日 02/21', text: '🏃‍♀️ 長距離慢跑 LSD 26K（本週期最長跑量，建立信心！）' },
+            { day: '週一 02/22', text: '完全休息日 / 運動按摩' },
+            { day: '週二 02/23', text: '🏊‍♀️ 游泳 2,500m ＋ 全身伸展' }
+          ]
+        },
+        {
+          week: 12, phase: 3, dates: '02/24–03/02', hours: 17.0, swimKm: 5.7, bikeKm: 185, runKm: 42,
+          focus: '比賽配速精準化訓練',
+          days: [
+            { day: '週三 02/24', text: '🏊‍♀️ 游泳 3,200m（1,000m x 3 趟，比賽配速 2:22/100m）＋ T1 全流程演練計時' },
+            { day: '週四 02/25', text: '🚴‍♀️ 訓練台 90 分鐘（比賽配速 30 分鐘 x 2）' },
+            { day: '週五 02/26', text: '🏃‍♀️ 馬拉松配速跑 14K（精準抓穩 6:30–6:38/km 體感）' },
+            { day: '週六 02/27', text: '🧱 關鍵大磚 1（由 02/13 移來）：🚴‍♀️ 140K 外騎 ➡️ 🏃‍♀️ 轉換跑 8K（T2 計時 4 分內）' },
+            { day: '週日 02/28', text: '🏃‍♀️ 疲勞腿長跑 20K（穿比賽跑鞋；原 60K 磚式改為長跑）' },
+            { day: '週一 03/01', text: '休息日' },
+            { day: '週二 03/02', text: '🏊‍♀️ 游泳 2,500m ＋ 核心肌力 25 分鐘' }
+          ]
+        },
+        {
+          week: 13, phase: 3, dates: '03/03–03/09', hours: 13.5, swimKm: 5.2, bikeKm: 135, runKm: 36,
+          focus: '巔峰期收尾：中長距離磚式整合',
+          days: [
+            { day: '週三 03/03', text: '🏊‍♀️ 游泳 3,000m（穿賽服試游）＋ T1 全流程演練，目標 7 分內（CT 是 17:25）' },
+            { day: '週四 03/04', text: '🚴‍♀️ 訓練台 75 分鐘（輕快高迴轉速）' },
+            { day: '週五 03/05', text: '🏃‍♀️ 輕鬆跑 10K' },
+            { day: '週六 03/06', text: '🧱 賽前最後長磚：🚴‍♀️ 100K ➡️ 🏃‍♀️ 轉換跑 8K' },
+            { day: '週日 03/07', text: '🏃‍♀️ 長距離慢跑 LSD 18K（輕鬆完跑，保留體力）' },
+            { day: '週一 03/08', text: '休息日' },
+            { day: '週二 03/09', text: '🏊‍♀️ 游泳 2,200m ＋ 單車全車大保養送檢' }
+          ]
+        },
+        {
+          week: 14, phase: 4, dates: '03/10–03/16', hours: 8.0, swimKm: 4.0, bikeKm: 70, runKm: 16,
+          focus: '賽前減量 Taper ＋ HYROX（當強度課，不拚成績）',
+          days: [
+            { day: '週三 03/10', text: '🏊‍♀️ 游泳 2,200m（400m x 4 趟，維持水感不求快）' },
+            { day: '週四 03/11', text: '🚴‍♀️ 訓練台 40 分鐘輕鬆轉腿（HYROX 前一天不做強度）' },
+            { day: '週五 03/12', text: '🏁 HYROX 台北（南港展覽館）｜8 趟 1K 跑＋8 個功能站。距 226 只剩 15 天，控制強度、不拚成績' },
+            { day: '週六 03/13', text: '🚴‍♀️ 恢復騎 50K（Zone 1–2，順便測試保養後的變速與煞車）' },
+            { day: '週日 03/14', text: '🏃‍♀️ 輕鬆跑 8K（腿還痠就改快走）＋ 開始整理轉換袋與補給清單' },
+            { day: '週一 03/15', text: '休息日（增加碳水化合物比例，睡眠充足）' },
+            { day: '週二 03/16', text: '🏊‍♀️ 游泳 1,800m 輕鬆游' }
+          ]
+        },
+        {
+          week: 15, phase: 4, dates: '03/17–03/27', hours: 6.5, swimKm: 5.8, bikeKm: 205, runKm: 52,
+          focus: '比賽週 Race Week！滿血破 12:30',
+          days: [
+            { day: '週三 03/17', text: '🏊‍♀️ 游泳 1,500m ＋ 🏃‍♀️ 輕鬆跑 6K' },
+            { day: '週四 03/18', text: '🚴‍♀️ 訓練台 45 分鐘（輕鬆踩踏維持神經連結）' },
+            { day: '週五 03/19', text: '休息日（打包單車攜車箱與所有三鐵裝備）' },
+            { day: '週六 03/20 – 週三 03/24', text: '隔日 20–30 分鐘超輕鬆慢跑或游泳，肝醣超補與充分補水' },
+            { day: '週四 03/25', text: '抵達臺東！組裝單車、試騎台 11 線 15 分鐘確認變速' },
+            { day: '週五 03/26', text: '報到領物資、活水湖試游 10 分鐘、下午交車掛轉換袋，21:00 就寢' },
+            { day: '週六 03/27 🏆', text: '06:00 普悠瑪 226 鳴槍起跑！穩紮穩打，帥氣衝線破 12:30！' }
+          ]
+        }
+      ];
+
+      /* ======================================================================
+         5. BOTTOM 4-COLUMN SHAQ-STYLE BAR CHARTS (PTS / REBS / BLKS / FG% STYLE)
+         ====================================================================== */
+      function renderFourBottomCharts() {
+        const chartSpecs = [
+          {
+            boxId: 'chartBoxHours',
+            title: 'WEEKLY HRS',
+            unit: 'HRS/WK', digits: 1,
+            getVal: (w) => w.hours,
+            formatVal: (v) => v.toFixed(1),
+            maxVal: 18
+          },
+          {
+            boxId: 'chartBoxSwim',
+            title: 'SWIM (KM)',
+            unit: 'KM/WK', digits: 1,
+            getVal: (w) => w.swimKm,
+            formatVal: (v) => v.toFixed(1),
+            maxVal: 6.8
+          },
+          {
+            boxId: 'chartBoxBike',
+            title: 'BIKE (KM)',
+            unit: 'KM/WK', digits: 0,
+            getVal: (w) => w.bikeKm,
+            formatVal: (v) => String(v),
+            maxVal: 235
+          },
+          {
+            boxId: 'chartBoxRun',
+            title: 'RUN (KM)',
+            unit: 'KM/WK', digits: 1,
+            getVal: (w) => w.runKm,
+            formatVal: (v) => String(v),
+            maxVal: 55
+          }
+        ];
+
+        chartSpecs.forEach((spec) => {
+          const box = document.getElementById(spec.boxId);
+          if (!box) return;
+
+          const barsHtml = trainingWeeks.map((w) => {
+            const val = spec.getVal(w);
+            const pct = Math.max(12, Math.round((val / spec.maxVal) * 100));
+            const isPeakOrRace = w.phase === 3 || w.week === 15;
+            return `
+              <div onclick="jumpToWeek(${w.week})" class="shaq-bar-col flex flex-col items-center justify-end h-full" title="W${w.week} (${w.dates}): ${spec.formatVal(val)}">
+                <span class="text-[8px] font-bold text-mutedInk mb-1 leading-none">${spec.formatVal(val)}</span>
+                <div class="shaq-bar-rect w-full max-w-[13px] transition-all ${isPeakOrRace ? 'bg-lakerPurple' : 'bg-lakerGold'}" style="height: ${pct}%;"></div>
+              </div>
+            `;
+          }).join('');
+
+          box.innerHTML = `
+            <div class="flex items-baseline justify-between pb-1.5 mb-2 dotted-b">
+              <span class="font-condensed font-bold text-sm uppercase tracking-wider text-mutedInk">${spec.title}</span>
+              <span class="font-varsity text-xl text-lakerPurple">${(trainingWeeks.reduce((a, w) => a + spec.getVal(w), 0) / trainingWeeks.length).toFixed(spec.digits)} ${spec.unit}</span>
+            </div>
+            <div class="h-32 grid gap-1 items-end pt-3" style="grid-template-columns: repeat(15, minmax(0, 1fr));">
+              ${barsHtml}
+            </div>
+            <div class="flex justify-between text-[10px] font-black text-mutedInk mt-1.5 pt-1 border-t border-ink/20">
+              <span>W1</span>
+              <span>W5</span>
+              <span>W10</span>
+              <span class="text-lakerPurple">W15</span>
+            </div>
+          `;
+        });
+      }
+
+      /* ======================================================================
+         6. 15-WEEK INTERACTIVE SCHEDULE & RPG EXP / LEVEL / FATIGUE SYNC
+         ====================================================================== */
+      const STORAGE_KEY = 'sarah_226_rpg_workouts_v2';
+      let completedMap = {};
+      try {
+        completedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {
+        completedMap = {};
+      }
+
+      let activePhase = 'all';
+
+      const TYPE_META = {
+        swim:     { label: '游泳', color: '#2563EB' },
+        bike:     { label: '單車', color: '#4B1D70' },
+        run:      { label: '路跑', color: '#059669' },
+        strength: { label: '重訓', color: '#D97706' },
+        brick:    { label: '磚式', color: '#DC2626' },
+        race:     { label: '比賽', color: '#1E1B24' },
+        event:    { label: '活動', color: '#0D9488' },
+        rest:     { label: '休息', color: '#78716C' }
+      };
+
+      function getDisciplineKeys(text) {
+        if (/🏆|🏁|鳴槍起跑/.test(text)) return ['race'];
+        if (text.includes('📌')) return ['event'];
+        if (/^(完全)?休息/.test(text.trim())) return ['rest'];
+        const list = [];
+        if (text.includes('🧱')) list.push('brick');
+        if (text.includes('🏊')) list.push('swim');
+        if (text.includes('🚴')) list.push('bike');
+        if (text.includes('🏃')) list.push('run');
+        if (text.includes('💪')) list.push('strength');
+        return list.length ? list : ['rest'];
+      }
+
+      function renderDisciplineChips(text) {
+        return getDisciplineKeys(text).map((k) => {
+          const m = TYPE_META[k];
+          return `<span class="type-chip mr-1" style="background-color:${m.color}">${m.label}</span>`;
+        }).join('');
+      }
+
+      function renderDisciplineLegend() {
+        const el = document.getElementById('disciplineLegendStrip');
+        if (!el) return;
+        el.innerHTML = `<span class="font-black text-ink mr-1">訓練分類：</span>` +
+          Object.keys(TYPE_META).map((k) => {
+            const m = TYPE_META[k];
+            return `<span class="type-chip" style="background-color:${m.color}">${m.label}</span>`;
+          }).join('');
+      }
+
+      function syncProgressAndRpgStats() {
+        const totalDays = trainingWeeks.reduce((acc, w) => acc + w.days.length, 0);
+        const doneDays = trainingWeeks.reduce((acc, w) => acc + w.days.filter((_, idx) => completedMap[`w${w.week}_d${idx}`]).length, 0);
+        const pct = Math.round((doneDays / totalDays) * 100);
+
+        const th = document.getElementById('totalHoursNum');
+        if (th) th.textContent = trainingWeeks.reduce((a, w) => a + w.hours, 0).toFixed(1);
+        document.getElementById('scheduleProgressLabel').textContent = `${pct}% (${doneDays}/${totalDays})`;
+        document.getElementById('scheduleProgressBar').style.width = `${pct}%`;
+
+        // Sync RPG EXP Bar (Base 18,450 + 15 EXP per completed workout)
+        const currentExp = 18450 + doneDays * 15;
+        const maxExp = 20000;
+        const expPct = Math.min(100, Math.round((currentExp / maxExp) * 100));
+        document.getElementById('rpgExpText').textContent = `${currentExp.toLocaleString()} / ${maxExp.toLocaleString()}`;
+        document.getElementById('rpgExpBar').style.width = `${expPct}%`;
+
+        // Dynamic Fatigue adjustment
+        const fatigue = Math.min(68, 22 + Math.floor(doneDays * 0.4));
+        document.getElementById('rpgFatigueVal').textContent = `${fatigue}%`;
+        document.getElementById('rpgFatigueStatus').textContent = fatigue <= 45 ? '狀態極佳・可吃課表' : '高負荷累積・注意伸展';
+      }
+
+      function renderWeeklyCards() {
+        const grid = document.getElementById('weeklyCardsGrid');
+        const filtered = activePhase === 'all'
+          ? trainingWeeks
+          : trainingWeeks.filter((w) => String(w.phase) === String(activePhase));
+
+        grid.innerHTML = filtered.map((w) => {
+          const doneCount = w.days.filter((_, idx) => completedMap[`w${w.week}_d${idx}`]).length;
+          const allDone = doneCount === w.days.length;
+
+          return `
+            <article id="week-card-${w.week}" class="print-avoid-break bg-paperCard border ${allDone ? 'border-lakerPurple ring-1 ring-lakerGold' : 'border-ink/20'} flex flex-col justify-between transition">
+              <div>
+                <div class="px-3.5 py-2.5 dotted-b flex items-start justify-between gap-2 ${allDone ? 'bg-lakerPurple text-white' : 'bg-paperDeep/60'}">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 text-[11px] font-varsity tracking-wider ${allDone ? 'bg-lakerGold text-lakerPurpleDark' : 'bg-lakerPurple text-white'}">
+                        WEEK ${String(w.week).padStart(2, '0')}
+                      </span>
+                      <span class="text-xs font-bold ${allDone ? 'text-white/85' : 'text-mutedInk'}">${w.dates} • ${w.hours.toFixed(1)} hrs</span>
+                    </div>
+                    <h3 class="font-bold text-sm mt-1 ${allDone ? 'text-white' : 'text-ink'}">${w.focus}</h3>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 text-xs font-black ${allDone ? 'bg-lakerGold text-lakerPurpleDark' : 'bg-white text-lakerPurple border border-lakerPurple/30'}">
+                    ${doneCount}/${w.days.length}
+                  </span>
+                </div>
+
+                <div class="divide-y divide-ink/10 px-3 py-1">
+                  ${w.days.map((d, idx) => {
+                    const key = `w${w.week}_d${idx}`;
+                    const checked = completedMap[key] ? 'checked' : '';
+                    return `
+                      <label class="py-2 px-1 flex items-start gap-2 cursor-pointer hover:bg-paper transition select-none">
+                        <input
+                          type="checkbox"
+                          ${checked}
+                          onchange="window.toggleWorkoutItem('${key}')"
+                          class="workout-check mt-0.5 w-4 h-4 accent-lakerPurple cursor-pointer shrink-0"
+                        />
+                        <span class="workout-label text-xs leading-relaxed text-ink">
+                          <strong class="font-black text-lakerPurple mr-1">${d.day}</strong>
+                          ${renderDisciplineChips(d.text)}
+                          <span>${d.text}</span>
+                        </span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      window.toggleWorkoutItem = function (key) {
+        if (completedMap[key]) {
+          delete completedMap[key];
+        } else {
+          completedMap[key] = true;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap));
+        } catch (e) {}
+        syncProgressAndRpgStats();
+        renderWeeklyCards();
+      };
+
+      window.resetScheduleChecks = function () {
+        completedMap = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        syncProgressAndRpgStats();
+        renderWeeklyCards();
+      };
+
+      window.jumpToWeek = function (weekNum) {
+        if (activePhase !== 'all') {
+          activePhase = 'all';
+          document.querySelectorAll('.phase-btn').forEach((btn) => {
+            const isAll = btn.dataset.phase === 'all';
+            btn.classList.toggle('bg-lakerPurple', isAll);
+            btn.classList.toggle('text-white', isAll);
+            btn.classList.toggle('bg-white', !isAll);
+            btn.classList.toggle('text-lakerPurple', !isAll);
+          });
+          renderWeeklyCards();
+        }
+        const el = document.getElementById(`week-card-${weekNum}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('ring-2', 'ring-lakerGold');
+          setTimeout(() => el.classList.remove('ring-2', 'ring-lakerGold'), 1800);
+        }
+      };
+
+      document.querySelectorAll('.phase-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePhase = btn.dataset.phase;
+          document.querySelectorAll('.phase-btn').forEach((b) => {
+            const isAct = b === btn;
+            b.classList.toggle('bg-lakerPurple', isAct);
+            b.classList.toggle('text-white', isAct);
+            b.classList.toggle('bg-white', !isAct);
+            b.classList.toggle('text-lakerPurple', !isAct);
+          });
+          renderWeeklyCards();
+        });
+      });
+
+      /* ======================================================================
+         INITIALIZE PAGE ON LOAD
+         ====================================================================== */
+      switchPose('run');
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderOctagonalRings();
+      renderSixAttributes();
+      renderFourBottomCharts();
+      renderDisciplineLegend();
+      syncProgressAndRpgStats();
+      renderWeeklyCards();
+    })();
+  </script>
+</body>
+</html>
