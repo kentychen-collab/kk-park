@@ -203,6 +203,13 @@ footer{margin-top:36px;padding-top:16px;border-top:2px solid var(--ink);font-siz
 <script>
 // 同一個連結：本機開檔走本機路徑，線上走線上路徑
 (function(){var f=location.protocol==='file:';document.querySelectorAll('a[data-local]').forEach(function(a){a.href=f?a.dataset.local:a.dataset.online;});})();
+// 線上版：拿掉只有本機才打得開的東西（「本機」連結、名冊正本那張卡）
+(function(){if(location.protocol==='file:')return;
+  document.querySelectorAll('.links a').forEach(function(a){if(a.textContent.trim()==='本機')a.remove();});
+  document.querySelectorAll('.card').forEach(function(c){if(c.querySelector('a[href$=".md"]'))c.remove();});
+  var m=document.getElementById('map');if(m)m.remove();
+  document.querySelectorAll('nav a[href="#map"]').forEach(function(a){a.remove();});
+})();
 </script>
 </body>
 </html>
