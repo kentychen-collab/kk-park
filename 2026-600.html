@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四極點・休息點地圖（reel-048）</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('r048-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||'light')})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* ==========================================================================
+   日式生活誌手冊（SUUMO カウンター 免費誌）設計系統 + 雙主題
+   ========================================================================== */
+:root {
+  --frame-bg: #5EA82A;      /* 外框：清新亮葉綠 */
+  --green: #5EA82A;         /* 主色：亮葉綠 */
+  --green-dark: #3F7A17;    /* 深葉綠（強調與文字） */
+  --green-soft: #EBF5DE;    /* 柔和嫩綠底 */
+  --green-mid: #D6E9BC;     /* 嫩綠填色 */
+  --dotted: #A8C48A;        /* 綠色點虛線 */
+  --paper: #FFFFFF;         /* 純白手冊紙張 */
+  --surface: #FAFBF8;       /* 卡片微灰白底 */
+  --ink: #1A1A1A;           /* 炭黑文字與線條 */
+  --muted: #585B54;         /* 次要灰 */
+  --line: #E0E6DA;          /* 細邊框 */
+  --yellow: #F4C430;        /* 點綴暖黃 */
+
+  /* 類別與日夜識別色 */
+  --c711: #2E8B3C;
+  --cfm: #1E75B8;
+  --cother: #E06324;
+  --ctbd: #7A7D76;
+  --cplan: #7A4FD1;
+  --day-bg: #FFF7D6;
+  --day-ink: #9A5B00;
+  --night-bg: #E8ECF8;
+  --night-ink: #2C3E7B;
+
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+:root[data-theme="dark"] {
+  --frame-bg: #1D3310;
+  --green: #6BBF31;
+  --green-dark: #9BE368;
+  --green-soft: #25301F;
+  --green-mid: #2F4026;
+  --dotted: #4C693B;
+  --paper: #1C1B18;
+  --surface: #24231F;
+  --ink: #F2F0E9;
+  --muted: #A9A69D;
+  --line: #36352F;
+  --day-bg: #3D3314;
+  --day-ink: #FFD666;
+  --night-bg: #222940;
+  --night-ink: #9EB8FF;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--frame-bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  padding: 20px 14px 36px;
+  transition: background 0.2s;
+}
+button, input { font: inherit; color: inherit; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* 主手冊紙張容器 */
+.magazine-paper {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 28px;
+  padding: 28px 34px 32px;
+  box-shadow: 0 18px 46px rgba(18, 42, 6, 0.22);
+  position: relative;
+}
+:root[data-theme="dark"] .magazine-paper {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  border: 1.5px solid #304225;
+}
+
+/* 頂部資訊列 */
+.top-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.top-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.corner-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: none;
+  display: inline-block;
+}
+.top-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theme-toggle {
+  display: inline-flex;
+  border: 1.8px solid var(--green);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.theme-toggle button {
+  border: 0;
+  background: transparent;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.theme-toggle button[aria-pressed="true"] {
+  background: var(--green);
+  color: #FFFFFF;
+}
+.file-tag {
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border: 1.5px solid var(--green);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 招牌綠色方括號大標題 */
+.bracket-heading-wrap {
+  text-align: center;
+  margin: 4px 0 14px;
+}
+.bracket-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: clamp(22px, 3.4vw, 32px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+.bracket-heading::before,
+.bracket-heading::after {
+  content: "";
+  width: 10px;
+  height: 1.15em;
+  border: 3px solid var(--green);
+  flex: none;
+}
+.bracket-heading::before { border-right: 0; }
+.bracket-heading::after { border-left: 0; }
+.bracket-heading .hl { color: var(--green-dark); }
+
+.hero-sub {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 18px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.hero-sub strong { color: var(--ink); }
+
+/* ==========================================================================
+   新增：出發時間點選器（Departure Time Selector）
+   ========================================================================== */
+.depart-box {
+  background: var(--green-soft);
+  border: 2px solid var(--green);
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin: 0 auto 20px;
+}
+.depart-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.depart-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--green-dark);
+}
+.depart-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.depart-custom {
+  --red: #D7262E;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--red);
+}
+:root[data-theme="dark"] .depart-custom { --red: #FF6B6B; }
+.depart-custom-text { display: inline-flex; align-items: center; gap: 8px; }
+.depart-custom-text small {
+  font-size: 12px; font-weight: 900; letter-spacing: 0.04em;
+  background: var(--red); color: #FFFFFF; padding: 1px 9px; border-radius: 999px;
+}
+:root[data-theme="dark"] .depart-custom-text small { color: #1A1A1A; }
+.depart-custom input[type="datetime-local"] {
+  background: var(--paper);
+  border: 2.5px solid var(--red);
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-height: 46px;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--red);
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(215, 38, 46, 0.14);
+}
+.depart-custom input[type="datetime-local"]:hover,
+.depart-custom input[type="datetime-local"]:focus { box-shadow: 0 0 0 5px rgba(215, 38, 46, 0.28); }
+.alarm { width: 34px; height: 34px; flex: none; color: var(--red); overflow: visible; }
+.alarm-body { transform-origin: 24px 28px; animation: alarm-ring 2.4s ease-in-out infinite; }
+.alarm-wave { opacity: 0; animation: alarm-wave 2.4s ease-in-out infinite; }
+@keyframes alarm-ring {
+  0%, 46%, 100% { transform: rotate(0deg); }
+  4%, 12%, 20%, 28%, 36% { transform: rotate(-11deg); }
+  8%, 16%, 24%, 32%, 40% { transform: rotate(11deg); }
+}
+@keyframes alarm-wave {
+  0%, 46%, 100% { opacity: 0; }
+  6%, 38% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alarm-body, .alarm-wave { animation: none; }
+  .alarm-wave { opacity: 1; }
+}
+.depart-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.preset-chip {
+  background: var(--paper);
+  border: 1.6px solid var(--green);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s, color 0.15s;
+}
+.preset-chip:hover {
+  transform: translateY(-1px);
+  background: var(--green-mid);
+}
+.preset-chip[aria-pressed="true"] {
+  background: var(--green);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(94, 168, 42, 0.3);
+}
+.depart-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  background: var(--paper);
+  border: 1.5px dashed var(--green);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+.depart-summary-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+.depart-summary-items b {
+  font-family: var(--mono);
+  color: var(--green-dark);
+  font-size: 14.5px;
+}
+.depart-sep {
+  color: var(--dotted);
+  font-weight: 700;
+}
+.reset-btn {
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.reset-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.reset-btn[hidden] { display: none; }
+
+/* 綠色點虛線分隔 */
+.dotted-divider {
+  border: 0;
+  border-top: 2px dotted var(--dotted);
+  margin: 26px 0;
+}
+
+/* 5 類別篩選標籤 */
+.filter-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.filter-btn {
+  background: var(--surface);
+  border: 1.8px solid var(--line);
+  border-top: 4px solid var(--fc, var(--green));
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 0.12s, border-color 0.15s, background 0.15s;
+}
+.filter-btn:hover { transform: translateY(-2px); border-color: var(--fc, var(--green)); }
+.filter-btn[aria-selected="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #FFFFFF;
+}
+.filter-btn-text { display: grid; gap: 2px; min-width: 0; }
+.filter-btn b { font-family: var(--mono); font-size: 22px; line-height: 1.1; }
+.filter-btn b small { font-size: 12px; font-weight: 700; margin-left: 2px; }
+.filter-btn .f-name { font-size: 14px; font-weight: 900; }
+.filter-btn .f-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.filter-btn[aria-selected="true"] .f-sub { color: rgba(255, 255, 255, 0.88); }
+.filter-btn-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--green-soft);
+  border-radius: 8px;
+  padding: 3px;
+}
+.filter-btn[aria-selected="true"] .filter-btn-icon { background: rgba(255, 255, 255, 0.94); }
+
+/* 動態統計數據條 */
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.stats-strip li { display: flex; align-items: baseline; gap: 6px; }
+.stats-strip b { font-family: var(--mono); font-size: 17px; color: var(--green-dark); }
+.stats-strip span { color: var(--muted); }
+
+/* ==========================================================================
+   四極點燈塔巡禮（4 欄格網）
+   ========================================================================== */
+.lighthouse-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.lh-card {
+  background: var(--surface);
+  border: 1.8px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s;
+}
+.lh-card:hover { transform: translateY(-2px); border-color: var(--green); }
+.lh-card.active {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px var(--green-mid);
+  background: var(--green-soft);
+}
+.badge-title-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.num-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.num-eyebrow {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--green-dark);
+  line-height: 1;
+}
+.num-square {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--pc, var(--green));
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 900;
+}
+.num-square.zh { font-family: var(--sans); font-size: 17px; }
+.double-line-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.line-top {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.25;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.line-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 1.5px solid var(--line);
+  padding-bottom: 2px;
+}
+.lh-illus-box {
+  display: grid;
+  place-items: center;
+  padding: 4px 0;
+}
+.lh-eta-box {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: grid;
+  gap: 3px;
+  font-size: 12.5px;
+}
+.lh-eta-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--green-dark);
+  font-size: 13.5px;
+}
+.lh-eta-sub {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.lh-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   主舞台區：左側 Sticky 地圖 + 右側 16 站清單
+   ========================================================================== */
+.stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.map-column {
+  position: sticky;
+  top: 16px;
+}
+.map-shell {
+  border: 2.5px solid var(--green);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--green-soft);
+}
+#map {
+  height: min(76vh, 720px);
+  min-height: 440px;
+  width: 100%;
+  z-index: 0;
+}
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.92);
+}
+.map-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.map-toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.map-toggles input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
+.map-note {
+  margin: 8px 2px 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Leaflet 自訂標記 */
+.pin-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #FFFFFF;
+  border: 2px solid var(--pc);
+  border-radius: 999px;
+  padding: 2px 6px 2px 3px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.3);
+  transition: transform 0.14s;
+}
+.pin-wrap:hover { transform: scale(1.12); }
+.pin-wrap.tbd { border-style: dashed; border-color: #555555; }
+.pin-mini-ico { width: 20px; height: 20px; display: grid; place-items: center; flex: none; }
+.pin-num { font: 700 11.5px/1 var(--mono); color: var(--pc); }
+.pin-wrap.tbd .pin-num { color: #444444; }
+.pin-end {
+  display: inline-grid;
+  place-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #1A1A1A;
+  color: #FFFFFF;
+  font: 900 12px/1 var(--sans);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.pin-plan {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #7A4FD1;
+  border: 2px solid #7A4FD1;
+  font: 700 10px/1 var(--mono);
+}
+.lh-map-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+.lh-map-tag {
+  background: #1A1A1A;
+  color: #F4C430;
+  font: 900 10px/1.2 var(--sans);
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-top: -2px;
+}
+.leaflet-popup-content {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 14px;
+  color: #1A1A1A;
+}
+.popup-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px dotted #A8C48A;
+}
+.popup-ico {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  background: #EBF5DE;
+  border-radius: 10px;
+  padding: 3px;
+  display: grid;
+  place-items: center;
+}
+
+/* 右側 16 站清單卡片 */
+.stops-list {
+  display: grid;
+  gap: 12px;
+}
+.stop-card {
+  background: var(--surface);
+  border: 1.8px solid var(--line);
+  border-left: 5px solid var(--pc);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.12s, border-color 0.15s, background 0.15s;
+}
+.stop-card:hover { transform: translateX(2px); border-color: var(--pc); }
+.stop-card.active {
+  border-color: var(--green);
+  border-left-color: var(--pc);
+  background: var(--green-soft);
+  box-shadow: 0 4px 14px rgba(94, 168, 42, 0.15);
+}
+.stop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.stop-illus {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  transition: transform 0.15s;
+}
+.stop-card:hover .stop-illus { transform: translateY(-2px) rotate(-2deg); }
+
+/* 動態時間距離列 */
+.stop-schedule-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  background: var(--paper);
+  border: 1.4px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+}
+.eta-time {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--green-dark);
+  font-size: 13.5px;
+}
+.dn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.dn-badge.day { background: var(--day-bg); color: var(--day-ink); }
+.dn-badge.night { background: var(--night-bg); color: var(--night-ink); }
+.dist-chip {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.seg-chip {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.stop-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.tag-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 11.5px;
+  border: 1.5px solid var(--pc);
+  color: var(--pc);
+}
+.lv-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 11px;
+  color: #FFFFFF;
+}
+.lv-ok { background: #2E8B3C; }
+.lv-mid { background: #1E75B8; }
+.lv-hold { background: #C25E0A; }
+
+.stop-details {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 3.4em 1fr;
+  gap: 2px 8px;
+  font-size: 13px;
+}
+.stop-details dt { color: var(--muted); font-weight: 700; }
+.stop-details dd { margin: 0; }
+.stop-note-warn { color: #C25E0A; font-weight: 700; }
+:root[data-theme="dark"] .stop-note-warn { color: #F2A24B; }
+
+/* ==========================================================================
+   虛線對話框膠囊 + 底部雙欄編輯收尾
+   ========================================================================== */
+.bubble-divider-wrap {
+  position: relative;
+  text-align: center;
+  margin: 32px 0 24px;
+}
+.bubble-divider-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dotted var(--dotted);
+  z-index: 0;
+}
+.speech-capsule {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 18px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.editorial-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.bottom-left-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.bottom-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.bottom-title::before,
+.bottom-title::after {
+  content: "";
+  width: 6px;
+  height: 1.1em;
+  border: 2.2px solid var(--green);
+}
+.bottom-title::before { border-right: 0; }
+.bottom-title::after { border-left: 0; }
+
+.pill-pair { display: flex; gap: 6px; }
+.soft-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+.soft-pill.solid { background: var(--green); color: #FFFFFF; }
+
+.compare-table-wrap { overflow-x: auto; }
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.compare-table th,
+.compare-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.compare-table th {
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 2px solid var(--green);
+}
+.compare-table td:first-child { font-weight: 700; white-space: nowrap; }
+.est-finish-note {
+  display: block;
+  font-size: 11.5px;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+/* 右欄：搜尋條造型 + 超大等寬數字 + 待確認清單 */
+.search-style-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2.2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 12px 0 14px;
+  background: var(--paper);
+}
+.search-style-text {
+  padding: 6px 12px;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+}
+.search-style-icon {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 7px 12px;
+  display: grid;
+  place-items: center;
+}
+.big-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px dotted var(--dotted);
+}
+.metric-val {
+  font-family: var(--mono);
+  font-size: clamp(28px, 3.8vw, 38px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.metric-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-left: 4px;
+}
+.metric-sep { font-size: 24px; color: var(--dotted); }
+
+.tbd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.tbd-list li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.tbd-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border: 1.5px solid var(--green);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.paper-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 休息點相片：卡片下方一顆按鈕，點了在畫面中央開彈跳視窗 */
+.stop-photos { margin: -8px 0 2px 16px; min-width: 0; }
+.photos-none { margin: 0; padding: 5px 12px; font-size: 12px; font-weight: 700; color: var(--muted); border: 1.5px dotted var(--dotted); border-left: 5px solid var(--pc); border-radius: 0 0 12px 12px; }
+.photo-open {
+  display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; width: 100%;
+  padding: 6px 12px 6px 8px; text-align: left; cursor: pointer; background: var(--green-soft);
+  border: 1.5px dotted var(--green); border-left: 5px solid var(--pc); border-radius: 0 0 12px 12px;
+}
+.photo-open:hover { background: var(--green-mid); }
+.photo-open img { width: 48px; height: 36px; object-fit: cover; border-radius: 6px; border: 1.5px solid var(--green); display: block; }
+.photo-open span { font-size: 12.5px; }
+.photo-open b { font-size: 14px; font-weight: 900; margin-right: 8px; color: var(--green-dark); }
+.photo-open i { font-style: normal; font-size: 12px; font-weight: 900; background: var(--green); color: #FFFFFF; padding: 2px 12px; border-radius: 999px; }
+.pop-photo { margin-top: 6px; border: 0; cursor: pointer; font: 900 12px/1.6 var(--sans); background: #3F7A17; color: #FFFFFF; padding: 2px 12px; border-radius: 999px; }
+#lightbox { position: fixed; inset: 0; z-index: 9999; display: none; padding: 16px; align-items: center; justify-content: center; background: rgba(18, 30, 10, 0.55); }
+#lightbox.on { display: flex; }
+.lb-panel { width: min(760px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; background: var(--paper); color: var(--ink); border: 4px solid var(--green); border-radius: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); overflow: hidden; }
+.lb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 18px; border-bottom: 2px dotted var(--dotted); }
+.lb-head h2 { font-size: 17px; font-weight: 900; margin: 0; }
+#lbClose { flex: none; width: 40px; height: 40px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 22px; font-weight: 900; line-height: 1; cursor: pointer; }
+#lbClose:hover { background: var(--ink); color: var(--paper); }
+.lb-stage { position: relative; background: #111; display: grid; place-items: center; min-height: 200px; }
+.lb-stage img { max-width: 100%; max-height: 58vh; display: block; }
+.lb-stage button { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 64px; border: 0; background: var(--green); color: #FFFFFF; font-size: 28px; cursor: pointer; }
+.lb-stage .lb-prev { left: 0; border-radius: 0 12px 12px 0; }
+.lb-stage .lb-next { right: 0; border-radius: 12px 0 0 12px; }
+.lb-stage button[hidden], #lbThumbs[hidden] { display: none; }
+.lb-foot { padding: 10px 16px 14px; display: grid; gap: 8px; }
+.lb-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.lb-meta b { color: var(--green-dark); white-space: nowrap; }
+.lb-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#lbThumbs { display: flex; gap: 6px; }
+#lbThumbs button { padding: 0; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; cursor: pointer; background: #000; line-height: 0; }
+#lbThumbs button[aria-current="true"] { border-color: var(--green); box-shadow: 0 0 0 2px var(--green-mid); }
+#lbThumbs img { width: 64px; height: 48px; object-fit: cover; display: block; }
+#lbClose2 { margin-left: auto; border: 2px solid var(--green); background: var(--paper); color: var(--green-dark); font-weight: 900; font-size: 14px; padding: 6px 20px; border-radius: 999px; cursor: pointer; }
+#lbClose2:hover { background: var(--green); color: #FFFFFF; }
+
+/* 響應式斷點 */
+@media (max-width: 980px) {
+  .lighthouse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-grid, .editorial-bottom { grid-template-columns: 1fr; }
+  .map-column { position: static; }
+  #map { height: 58vh; min-height: 360px; }
+  .filter-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  body { padding: 10px 8px 24px; }
+  .magazine-paper { padding: 18px 16px 22px; border-radius: 20px; }
+  .lighthouse-grid { grid-template-columns: 1fr; }
+  .filter-tabs { grid-template-columns: 1fr; }
+  .stop-photos { margin-left: 0; }
+  .lb-stage img { max-height: 50vh; }
+}
+</style>
+</head>
+<body>
+<div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-panel">
+    <div class="lb-head"><h2 id="lbTitle"></h2><button type="button" id="lbClose" aria-label="關閉視窗">×</button></div>
+    <div class="lb-stage"><img id="lbImg" alt=""><button type="button" class="lb-prev" aria-label="上一張">‹</button><button type="button" class="lb-next" aria-label="下一張">›</button></div>
+    <div class="lb-foot">
+      <div class="lb-meta"><span id="lbCap"></span><b class="mono" id="lbCount"></b></div>
+      <div class="lb-row"><div id="lbThumbs"></div><button type="button" id="lbClose2">關閉</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="magazine-paper">
+  <!-- 頂部資訊列 -->
+  <header>
+    <div class="top-meta-bar">
+      <div class="top-meta-left">
+        <span class="corner-dot" aria-hidden="true"></span>
+        <span class="mono">reel-048・2026-12-14 更新</span>
+      </div>
+      <div class="top-meta-right">
+        <div class="theme-toggle" role="group" aria-label="切換紙張主題">
+          <button type="button" id="thLight" aria-pressed="true">手冊白紙</button>
+          <button type="button" id="thDark" aria-pressed="false">夜間深色</button>
+        </div>
+        <span class="file-tag">FILE: 048</span>
+      </div>
+    </div>
+
+    <div class="bracket-heading-wrap">
+      <h1 class="bracket-heading">四極點・<span class="hl">休息點地圖</span></h1>
+    </div>
+
+    <p class="hero-sub">
+      <strong>2026-11-06 17:50 福隆出發 → 11-08 03:14 墾丁完賽，585.7 km。</strong>
+      點選下方「出發時間」，即可依實際騎乘節奏即時試算抵達四極點燈塔與 16 個休息點的時間與距離。
+    </p>
+
+    <!-- 新增：互動式出發時間點選器 -->
+    <section class="depart-box" aria-label="出發時間點選器">
+      <div class="depart-top">
+        <div class="depart-title">
+          <span aria-hidden="true">⏱️</span>
+          <span>點選出發時間・即時試算各點到達時間與距離</span>
+        </div>
+        <label class="depart-custom">
+          <svg class="alarm" viewBox="0 0 48 48" aria-hidden="true">
+            <g class="alarm-body">
+              <path d="M9 12 L4 17 M39 12 L44 17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <path d="M16 40 L12 45 M32 40 L36 45" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="24" cy="26" r="16" fill="#FFFFFF" stroke="currentColor" stroke-width="4"/>
+              <path d="M24 16 V26 L31 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24" cy="8" r="3" fill="currentColor"/>
+            </g>
+            <path class="alarm-wave" d="M3 6 Q0 10 1 15 M45 6 Q48 10 47 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="depart-custom-text">自訂日期時間：<small>可以填寫</small></span>
+          <input type="datetime-local" id="departInput" value="2026-11-06T17:50">
+        </label>
+      </div>
+
+      <div class="depart-presets" id="departPresets" role="group" aria-label="快速切換出發時間"></div>
+
+      <div class="depart-summary">
+        <div class="depart-summary-items">
+          <span>出發：<b id="sumStart">11/06 17:50</b></span>
+          <span class="depart-sep">→</span>
+          <span>預計完賽：<b id="sumFinish">11/08 03:14</b></span>
+          <span class="depart-sep">｜</span>
+          <span>總距離 <b>585.7 km</b></span>
+          <span class="depart-sep">｜</span>
+          <span>總耗時 <b>33h 24m</b></span>
+        </div>
+        <button type="button" class="reset-btn" id="resetDepartBtn" hidden>還原原始時間</button>
+      </div>
+    </section>
+
+    <!-- 5 類別篩選標籤列 -->
+    <div class="filter-tabs" role="tablist" aria-label="休息點類別篩選" id="filterTabs"></div>
+
+    <!-- 動態統計數據條 -->
+    <ul class="stats-strip" id="statsStrip"></ul>
+  </header>
+
+  <hr class="dotted-divider">
+
+  <!-- 四極點燈塔巡禮 -->
+  <section aria-labelledby="lhTitle">
+    <div class="bracket-heading-wrap">
+      <h2 class="bracket-heading" id="lhTitle">四極點<span class="hl">燈塔巡禮</span></h2>
+    </div>
+    <div class="lighthouse-grid" id="lighthouseGrid"></div>
+  </section>
+
+  <hr class="dotted-divider">
+
+  <!-- 主舞台區：左側 Sticky 地圖 + 右側 16 站清單 -->
+  <section aria-labelledby="stopsTitle">
+    <div class="bracket-heading-wrap">
+      <h2 class="bracket-heading" id="stopsTitle">16 個休息點<span class="hl">與路線地圖</span></h2>
+    </div>
+
+    <div class="stage-grid">
+      <aside class="map-column">
+        <div class="map-shell">
+          <div id="map" role="region" aria-label="台灣四極點騎乘軌跡與 16 個休息點互動地圖"></div>
+        </div>
+
+        <div class="map-toggles">
+          <label>
+            <input type="checkbox" id="togglePlan">
+            <span>顯示行前規劃站點（每 50 km 一站）</span>
+          </label>
+          <label>
+            <input type="checkbox" id="toggleLighthouse" checked>
+            <span>顯示四極點燈塔</span>
+          </label>
+        </div>
+
+        <p class="map-note">
+          數字為休息順序。標「確定」「推測」者已置於店家實際座標；標「候選」者依軌跡里程內插。底圖優先載入內政部國土測繪中心臺灣通用電子地圖，失敗自動切換 Esri 街道圖，離線則顯示內建 SVG 路線圖。
+        </p>
+      </aside>
+
+      <div class="stops-list" id="stopsList"></div>
+    </div>
+  </section>
+
+  <!-- 虛線對話框膠囊 -->
+  <div class="bubble-divider-wrap">
+    <span class="speech-capsule">「前 250 km 大致照表，之後 20–40 km 就停一次，沒有長睡」</span>
+  </div>
+
+  <!-- 底部雙欄編輯收尾 -->
+  <section class="editorial-bottom" aria-label="規劃對照與數據總覽">
+    <div>
+      <div class="bottom-left-head">
+        <h2 class="bottom-title">規劃與實際對照</h2>
+        <div class="pill-pair">
+          <span class="soft-pill">行前規劃</span>
+          <span class="soft-pill solid">實際完賽</span>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>行前規劃</th>
+              <th>實際（與試算）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>距離</td><td class="mono">602.6 km</td><td class="mono">585.7 km</td></tr>
+            <tr><td>休息次數</td><td class="mono">12 站</td><td class="mono">16 次（不含起點）</td></tr>
+            <tr><td>第一次休息</td><td class="mono">50 km</td><td class="mono">92 km</td></tr>
+            <tr><td>最長一次停留</td><td class="mono">夜休 240 分 ×2</td><td class="mono">73 分（247 km）</td></tr>
+            <tr><td>總時間</td><td class="mono">40 小時 39 分</td><td class="mono">33 小時 24 分</td></tr>
+            <tr>
+              <td>完賽時刻</td>
+              <td class="mono">11/8 10:39</td>
+              <td class="mono" id="finishTimeCell">11/08 03:14</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="bottom-title">待確認與數據總覽</h2>
+
+      <div class="search-style-box" aria-label="Strava 活動編號 20903042125">
+        <span class="search-style-text">Strava 20903042125</span>
+        <span class="search-style-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+      </div>
+
+      <div class="big-metrics">
+        <div>
+          <span class="metric-val">585.7</span><span class="metric-lbl">km</span>
+        </div>
+        <span class="metric-sep">/</span>
+        <div>
+          <span class="metric-val">33:24</span><span class="metric-lbl">總耗時</span>
+        </div>
+      </div>
+
+      <ul class="tbd-list">
+        <li><span class="tbd-dot">1</span><span>標「候選」的 5 個點（1、3、11、14、16）附近不只一間，請看照片或發票確認。</span></li>
+        <li><span class="tbd-dot">2</span><span>第 1 站（92 km）：相片招牌是全家，淡水沙崙一帶有三間全家，分店待確認。第 2 站已確認是全家新豐休息站店。</span></li>
+        <li><span class="tbd-dot">3</span><span>第 14 站（527 km）：標註是「全家 枋山」，但停留位置正上方是加祿路 7-11；枋山唯一全家在南邊約 5 km。</span></li>
+        <li><span class="tbd-dot">4</span><span>第 9、13、15 站沒有照片，依位置推測；第 11 站（橋頭，19:07 停 39 分）可能不是超商。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="paper-footer">
+    <span class="corner-dot" aria-hidden="true"></span>
+    <span>資料來源：Strava 活動 20903042125、1106-620k.html 停留紀錄、Kenty 11/12 與 12/14 標註、siyuandian-plan.html。相片在 620k-stops/（34 張，每站最多 3 張）。</span>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function() {
+  /* ==========================================================================
+     1. Strava 實際騎乘軌跡座標
+     ========================================================================== */
+  const ROUTE = [[25.0172,121.9435],[25.0228,121.9285],[25.0302,121.9288],[25.0385,121.9273],[25.0470,121.9249],[25.0549,121.9244],[25.0615,121.9292],[25.0677,121.9241],[25.0742,121.9182],[25.0809,121.9143],[25.0891,121.9122],[25.0964,121.9166],[25.1044,121.9197],[25.1096,121.9184],[25.1122,121.9126],[25.1186,121.9175],[25.1238,121.9125],[25.1222,121.9041],[25.1200,121.8957],[25.1215,121.8869],[25.1228,121.8780],[25.1232,121.8693],[25.1248,121.8615],[25.1255,121.8527],[25.1268,121.8434],[25.1268,121.8342],[25.1217,121.8278],[25.1233,121.8195],[25.1301,121.8144],[25.1337,121.8066],[25.1397,121.8021],[25.1398,121.7928],[25.1449,121.7854],[25.1508,121.7792],[25.1521,121.7699],[25.1484,121.7621],[25.1409,121.7586],[25.1381,121.7499],[25.1318,121.7436],[25.1357,121.7413],[25.1437,121.7386],[25.1519,121.7367],[25.1575,121.7326],[25.1630,121.7284],[25.1642,121.7194],[25.1639,121.7104],[25.1695,121.7084],[25.1752,121.7051],[25.1799,121.6977],[25.1818,121.6890],[25.1882,121.6833],[25.1957,121.6826],[25.2009,121.6755],[25.2043,121.6672],[25.2084,121.6587],[25.2097,121.6501],[25.2159,121.6433],[25.2175,121.6346],[25.2250,121.6298],[25.2337,121.6296],[25.2412,121.6334],[25.2499,121.6347],[25.2586,121.6333],[25.2663,121.6286],[25.2729,121.6222],[25.2788,121.6151],[25.2818,121.6062],[25.2880,121.5996],[25.2911,121.5907],[25.2952,121.5822],[25.2974,121.5734],[25.2919,121.5675],[25.2913,121.5580],[25.2897,121.5490],[25.2898,121.5407],[25.2880,121.5318],[25.2855,121.5231],[25.2785,121.5179],[25.2723,121.5114],[25.2646,121.5070],[25.2609,121.4992],[25.2611,121.4899],[25.2633,121.4810],[25.2562,121.4755],[25.2504,121.4683],[25.2468,121.4595],[25.2385,121.4567],[25.2312,121.4517],[25.2225,121.4517],[25.2142,121.4505],[25.2058,121.4490],[25.1977,121.4464],[25.1928,121.4414],[25.1937,121.4319],[25.1859,121.4277],[25.1811,121.4207],[25.1732,121.4170],[25.1662,121.4118],[25.1598,121.4096],[25.1539,121.4024],[25.1486,121.3948],[25.1425,121.3914],[25.1406,121.3822],[25.1382,121.3731],[25.1352,121.3641],[25.1315,121.3553],[25.1280,121.3464],[25.1245,121.3376],[25.1219,121.3284],[25.1214,121.3187],[25.1220,121.3091],[25.1234,121.2998],[25.1184,121.2920],[25.1171,121.2826],[25.1165,121.2730],[25.1188,121.2637],[25.1178,121.2542],[25.1135,121.2458],[25.1110,121.2365],[25.1085,121.2272],[25.1060,121.2180],[25.1023,121.2092],[25.0969,121.2017],[25.0926,121.1933],[25.0873,121.1856],[25.0825,121.1776],[25.0798,121.1684],[25.0766,121.1594],[25.0753,121.1498],[25.0715,121.1412],[25.0701,121.1318],[25.0697,121.1221],[25.0661,121.1133],[25.0609,121.1056],[25.0561,121.0975],[25.0518,121.0891],[25.0472,121.0808],[25.0412,121.0737],[25.0377,121.0649],[25.0329,121.0569],[25.0266,121.0501],[25.0203,121.0433],[25.0141,121.0365],[25.0074,121.0303],[24.9996,121.0257],[24.9915,121.0218],[24.9830,121.0193],[24.9743,121.0175],[24.9662,121.0137],[24.9586,121.0088],[24.9529,121.0015],[24.9476,120.9938],[24.9404,120.9883],[24.9332,120.9827],[24.9266,120.9764],[24.9189,120.9719],[24.9103,120.9724],[24.9017,120.9713],[24.8956,120.9643],[24.8891,120.9579],[24.8807,120.9552],[24.8720,120.9536],[24.8634,120.9520],[24.8561,120.9468],[24.8495,120.9404],[24.8427,120.9343],[24.8354,120.9289],[24.8272,120.9275],[24.8193,120.9248],[24.8113,120.9211],[24.8038,120.9197],[24.7951,120.9195],[24.7867,120.9168],[24.7782,120.9145],[24.7694,120.9133],[24.7623,120.9081],[24.7540,120.9057],[24.7463,120.9014],[24.7411,120.8936],[24.7365,120.8854],[24.7312,120.8777],[24.7254,120.8705],[24.7171,120.8675],[24.7083,120.8672],[24.6999,120.8656],[24.6936,120.8592],[24.6870,120.8530],[24.6805,120.8465],[24.6741,120.8397],[24.6677,120.8332],[24.6644,120.8243],[24.6607,120.8157],[24.6549,120.8084],[24.6489,120.8018],[24.6443,120.7935],[24.6398,120.7854],[24.6335,120.7788],[24.6258,120.7742],[24.6200,120.7670],[24.6126,120.7617],[24.6103,120.7529],[24.6045,120.7456],[24.5971,120.7411],[24.5917,120.7336],[24.5852,120.7274],[24.5794,120.7203],[24.5717,120.7170],[24.5659,120.7108],[24.5584,120.7058],[24.5512,120.7002],[24.5430,120.6969],[24.5345,120.6942],[24.5259,120.6926],[24.5171,120.6916],[24.5085,120.6894],[24.5003,120.6859],[24.4933,120.6802],[24.4866,120.6782],[24.4838,120.6700],[24.4778,120.6631],[24.4698,120.6592],[24.4625,120.6540],[24.4572,120.6465],[24.4488,120.6438],[24.4413,120.6389],[24.4342,120.6331],[24.4280,120.6263],[24.4223,120.6194],[24.4139,120.6168],[24.4056,120.6135],[24.3984,120.6079],[24.3915,120.6020],[24.3868,120.5941],[24.3783,120.5917],[24.3729,120.5861],[24.3643,120.5855],[24.3559,120.5834],[24.3491,120.5771],[24.3421,120.5714],[24.3335,120.5692],[24.3249,120.5670],[24.3167,120.5638],[24.3095,120.5584],[24.3015,120.5544],[24.2930,120.5518],[24.2844,120.5496],[24.2759,120.5472],[24.2677,120.5437],[24.2595,120.5401],[24.2513,120.5366],[24.2430,120.5331],[24.2348,120.5296],[24.2266,120.5261],[24.2186,120.5227],[24.2105,120.5192],[24.2022,120.5157],[24.1944,120.5113],[24.1870,120.5061],[24.1795,120.5009],[24.1727,120.4949],[24.1660,120.4885],[24.1588,120.4839],[24.1532,120.4765],[24.1471,120.4696],[24.1389,120.4664],[24.1307,120.4628],[24.1231,120.4583],[24.1146,120.4559],[24.1063,120.4563],[24.0992,120.4508],[24.0908,120.4480],[24.0830,120.4440],[24.0745,120.4415],[24.0667,120.4371],[24.0593,120.4319],[24.0518,120.4311],[24.0488,120.4300],[24.0413,120.4250],[24.0345,120.4189],[24.0281,120.4123],[24.0218,120.4057],[24.0193,120.3967],[24.0142,120.3888],[24.0102,120.3803],[24.0059,120.3720],[23.9991,120.3658],[23.9922,120.3599],[23.9845,120.3551],[23.9761,120.3526],[23.9682,120.3484],[23.9602,120.3443],[23.9541,120.3376],[23.9501,120.3323],[23.9422,120.3279],[23.9344,120.3233],[23.9267,120.3188],[23.9194,120.3134],[23.9111,120.3103],[23.9028,120.3071],[23.8945,120.3035],[23.8864,120.2999],[23.8782,120.2963],[23.8698,120.2941],[23.8611,120.2953],[23.8523,120.2954],[23.8438,120.2930],[23.8353,120.2905],[23.8269,120.2877],[23.8184,120.2849],[23.8100,120.2821],[23.8014,120.2799],[23.7968,120.2749],[23.7900,120.2716],[23.7818,120.2682],[23.7732,120.2673],[23.7649,120.2648],[23.7565,120.2625],[23.7480,120.2628],[23.7412,120.2571],[23.7415,120.2475],[23.7375,120.2391],[23.7340,120.2303],[23.7291,120.2223],[23.7223,120.2165],[23.7177,120.2092],[23.7131,120.2012],[23.7093,120.1937],[23.7015,120.1893],[23.6931,120.1867],[23.6848,120.1835],[23.6770,120.1792],[23.6684,120.1780],[23.6598,120.1772],[23.6514,120.1743],[23.6429,120.1716],[23.6342,120.1696],[23.6256,120.1673],[23.6175,120.1647],[23.6090,120.1624],[23.6007,120.1589],[23.5927,120.1551],[23.5846,120.1513],[23.5763,120.1505],[23.5688,120.1553],[23.5621,120.1616],[23.5561,120.1684],[23.5510,120.1760],[23.5468,120.1843],[23.5389,120.1885],[23.5302,120.1880],[23.5224,120.1835],[23.5150,120.1784],[23.5075,120.1734],[23.4991,120.1707],[23.4903,120.1697],[23.4816,120.1692],[23.4728,120.1679],[23.4640,120.1667],[23.4553,120.1655],[23.4465,120.1654],[23.4376,120.1652],[23.4292,120.1623],[23.4205,120.1618],[23.4120,120.1642],[23.4036,120.1673],[23.3949,120.1676],[23.3869,120.1636],[23.3799,120.1605],[23.3746,120.1650],[23.3732,120.1564],[23.3654,120.1551],[23.3566,120.1553],[23.3478,120.1556],[23.3389,120.1554],[23.3302,120.1552],[23.3213,120.1553],[23.3130,120.1525],[23.3050,120.1486],[23.2967,120.1461],[23.2895,120.1417],[23.2835,120.1355],[23.2773,120.1288],[23.2693,120.1264],[23.2609,120.1262],[23.2525,120.1293],[23.2440,120.1321],[23.2356,120.1349],[23.2269,120.1357],[23.2181,120.1353],[23.2093,120.1346],[23.2023,120.1340],[23.1935,120.1333],[23.1848,120.1331],[23.1760,120.1336],[23.1672,120.1341],[23.1583,120.1346],[23.1495,120.1345],[23.1407,120.1345],[23.1321,120.1330],[23.1233,120.1320],[23.1145,120.1314],[23.1057,120.1316],[23.0969,120.1314],[23.0922,120.1255],[23.0904,120.1162],[23.0898,120.1067],[23.0899,120.0972],[23.0901,120.0877],[23.0866,120.0790],[23.0850,120.0698],[23.0819,120.0609],[23.0802,120.0557],[23.0830,120.0647],[23.0856,120.0736],[23.0881,120.0827],[23.0897,120.0918],[23.0898,120.1013],[23.0898,120.1108],[23.0909,120.1203],[23.0928,120.1296],[23.0889,120.1333],[23.0804,120.1354],[23.0716,120.1346],[23.0628,120.1339],[23.0556,120.1377],[23.0501,120.1452],[23.0446,120.1527],[23.0387,120.1596],[23.0320,120.1658],[23.0252,120.1720],[23.0186,120.1782],[23.0118,120.1844],[23.0041,120.1867],[22.9953,120.1862],[22.9865,120.1865],[22.9780,120.1845],[22.9692,120.1837],[22.9604,120.1837],[22.9543,120.1856],[22.9458,120.1830],[22.9373,120.1808],[22.9296,120.1849],[22.9216,120.1845],[22.9135,120.1858],[22.9123,120.1949],[22.9087,120.2036],[22.9055,120.2121],[22.9014,120.2199],[22.8939,120.2239],[22.8851,120.2247],[22.8763,120.2249],[22.8676,120.2263],[22.8589,120.2278],[22.8503,120.2294],[22.8422,120.2333],[22.8336,120.2346],[22.8252,120.2373],[22.8171,120.2411],[22.8089,120.2432],[22.8001,120.2432],[22.7915,120.2450],[22.7844,120.2504],[22.7759,120.2527],[22.7692,120.2585],[22.7616,120.2626],[22.7613,120.2706],[22.7618,120.2801],[22.7586,120.2889],[22.7557,120.2975],[22.7584,120.3059],[22.7549,120.3115],[22.7488,120.3162],[22.7416,120.3214],[22.7344,120.3269],[22.7264,120.3292],[22.7188,120.3338],[22.7113,120.3388],[22.7036,120.3435],[22.6959,120.3481],[22.6883,120.3516],[22.6804,120.3559],[22.6726,120.3603],[22.6661,120.3657],[22.6599,120.3723],[22.6529,120.3781],[22.6478,120.3859],[22.6454,120.3946],[22.6456,120.4041],[22.6458,120.4136],[22.6429,120.4188],[22.6346,120.4197],[22.6266,120.4232],[22.6200,120.4296],[22.6117,120.4322],[22.6031,120.4339],[22.5944,120.4356],[22.5920,120.4299],[22.5929,120.4393],[22.5915,120.4487],[22.5888,120.4577],[22.5851,120.4662],[22.5770,120.4698],[22.5713,120.4770],[22.5643,120.4738],[22.5568,120.4688],[22.5490,120.4643],[22.5412,120.4600],[22.5325,120.4609],[22.5239,120.4628],[22.5151,120.4624],[22.5063,120.4616],[22.4975,120.4602],[22.4888,120.4586],[22.4804,120.4568],[22.4738,120.4630],[22.4654,120.4628],[22.4611,120.4682],[22.4584,120.4771],[22.4556,120.4861],[22.4530,120.4947],[22.4490,120.5028],[22.4420,120.5086],[22.4350,120.5144],[22.4309,120.5226],[22.4264,120.5307],[22.4214,120.5384],[22.4163,120.5462],[22.4130,120.5549],[22.4097,120.5637],[22.4051,120.5719],[22.4045,120.5812],[22.3976,120.5869],[22.3901,120.5918],[22.3822,120.5961],[22.3749,120.6011],[22.3683,120.6073],[22.3595,120.6080],[22.3507,120.6081],[22.3428,120.6118],[22.3346,120.6154],[22.3291,120.6213],[22.3236,120.6287],[22.3167,120.6344],[22.3098,120.6404],[22.3016,120.6434],[22.2928,120.6439],[22.2844,120.6464],[22.2762,120.6494],[22.2680,120.6528],[22.2592,120.6527],[22.2512,120.6566],[22.2447,120.6628],[22.2383,120.6693],[22.2308,120.6741],[22.2233,120.6776],[22.2158,120.6818],[22.2081,120.6864],[22.1997,120.6889],[22.1937,120.6920],[22.1850,120.6915],[22.1767,120.6946],[22.1682,120.6958],[22.1597,120.6984],[22.1511,120.7005],[22.1425,120.7003],[22.1349,120.7051],[22.1272,120.7093],[22.1190,120.7122],[22.1108,120.7139],[22.1030,120.7163],[22.0944,120.7179],[22.0861,120.7158],[22.0775,120.7136],[22.0687,120.7137],[22.0604,120.7167],[22.0531,120.7220],[22.0467,120.7285],[22.0401,120.7348],[22.0328,120.7395],[22.0245,120.7429],[22.0158,120.7440],[22.0078,120.7400],[21.9993,120.7408],[21.9920,120.7461],[21.9846,120.7500],[21.9763,120.7533],[21.9681,120.7568],[21.9613,120.7625],[21.9556,120.7695],[21.9508,120.7767],[21.9457,120.7836],[21.9459,120.7928],[21.9436,120.8014],[21.9381,120.8084],[21.9359,120.8168],[21.9326,120.8243],[21.9264,120.8310],[21.9193,120.8360],[21.9153,120.8440],[21.9114,120.8483]]; /* Strava 軌跡完整 600 點 */
+
+  const TOTAL_KM = 585.7;
+  const FINISH_OFFSET_MIN = 2004; // 33h 24m（Strava 經過時間；11/6 17:50 → 11/8 03:14）
+  const DEFAULT_DEPART = "2026-11-06T17:50";
+
+  function posByKm(km) {
+    const ratio = Math.min(Math.max(km / TOTAL_KM, 0), 1);
+    const idx = ratio * (ROUTE.length - 1);
+    const i = Math.min(Math.floor(idx), ROUTE.length - 2);
+    const f = idx - i;
+    return [
+      ROUTE[i][0] + (ROUTE[i + 1][0] - ROUTE[i][0]) * f,
+      ROUTE[i][1] + (ROUTE[i + 1][1] - ROUTE[i][1]) * f
+    ];
+  }
+
+  /* ==========================================================================
+     2. 出發時間預設、四極點燈塔與 16 個休息點資料（含精確偏移分鐘與區段距離）
+     ========================================================================== */
+  const PRESETS = [
+    { label: "實騎原始 17:50", val: "2026-11-06T17:50" },
+    { label: "清晨 05:00",     val: "2026-11-06T05:00" },
+    { label: "早上 06:00",     val: "2026-11-06T06:00" },
+    { label: "中午 12:00",     val: "2026-11-06T12:00" },
+    { label: "傍晚 18:00",     val: "2026-11-06T18:00" },
+    { label: "晚上 20:00",     val: "2026-11-06T20:00" },
+    { label: "深夜 22:00",     val: "2026-11-06T22:00" }
+  ];
+
+  const CATS = {
+    k711:   { name: "7-11",   css: "var(--c711)",   hex: "#2E8B3C" },
+    kfm:    { name: "全家",   css: "var(--cfm)",    hex: "#1E75B8" },
+    kother: { name: "其他",   css: "var(--cother)", hex: "#E06324" },
+    ktbd:   { name: "待確認", css: "var(--ctbd)",   hex: "#7A7D76" }
+  };
+
+  const TABS_DEF = [
+    ["all",    "全部",   "休息點",         "var(--green)"],
+    ["k711",   "7-11",   "便利商店",       "var(--c711)"],
+    ["kfm",    "全家",   "便利商店",       "var(--cfm)"],
+    ["kother", "其他",   "非超商",         "var(--cother)"],
+    ["ktbd",   "待確認", "地點或品牌不明", "var(--ctbd)"]
+  ];
+
+  const LIGHTHOUSES = [
+    {
+      id: "east", dir: "東", tag: "極東點", name: "三貂角燈塔",
+      km: null, offsetMin: null, ll: [25.0076, 122.0021],
+      desc: "這次沒有經過。起點在福隆，軌跡看不出折返，素材裡也沒有三貂角的畫面。",
+      svg: `<svg width="74" height="74" viewBox="0 0 80 80" aria-hidden="true">
+        <rect x="44" y="44" width="22" height="22" fill="#D6E9BC" stroke="#1A1A1A" stroke-width="1.8"/>
+        <polygon points="42,44 55,34 68,44" fill="#5EA82A" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="52" y="52" width="6" height="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/>
+        <rect x="20" y="24" width="18" height="42" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+        <rect x="18" y="22" width="22" height="4" fill="#5EA82A" stroke="#1A1A1A" stroke-width="1.6"/>
+        <rect x="23" y="14" width="12" height="8" fill="#F4C430" stroke="#1A1A1A" stroke-width="1.8"/>
+        <path d="M22,14 Q29,6 36,14 Z" fill="#1A1A1A"/>
+        <line x1="12" y1="66" x2="70" y2="66" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: "north", dir: "北", tag: "極北點", name: "富貴角燈塔",
+      km: 73, offsetMin: 202, ll: [25.2977, 121.5367],
+      desc: "黑白相間八角形塔身，台灣本島最北端地標，夜騎北海岸必經。",
+      svg: `<svg width="74" height="74" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M12 68 Q26 62 40 68 T68 68" fill="none" stroke="#5EA82A" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="30,24 50,24 56,66 24,66" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="28.5,35 51.5,35 53,45 27,45" fill="#1A1A1A"/>
+        <polygon points="25.5,55 54.5,55 56,66 24,66" fill="#5EA82A" stroke="#1A1A1A" stroke-width="1.8"/>
+        <rect x="33" y="15" width="14" height="9" fill="#F4C430" stroke="#1A1A1A" stroke-width="1.8"/>
+        <polygon points="30,15 40,7 50,15" fill="#5EA82A" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+        <line x1="18" y1="66" x2="62" y2="66" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: "west", dir: "西", tag: "極西點", name: "國聖燈塔",
+      km: 401, offsetMin: 1320, ll: [23.0997, 120.0365],
+      desc: "矗立於七股頂頭額沙洲的鋼骨鐵塔，折返後隨即前往台南補血。",
+      svg: `<svg width="74" height="74" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M8 66 Q24 54 42 62 T72 66 Z" fill="#D6E9BC" stroke="#1A1A1A" stroke-width="1.8"/>
+        <line x1="34" y1="20" x2="26" y2="62" stroke="#1A1A1A" stroke-width="2"/>
+        <line x1="46" y1="20" x2="54" y2="62" stroke="#1A1A1A" stroke-width="2"/>
+        <line x1="32" y1="32" x2="48" y2="32" stroke="#1A1A1A" stroke-width="1.8"/>
+        <line x1="29" y1="46" x2="51" y2="46" stroke="#1A1A1A" stroke-width="1.8"/>
+        <line x1="33" y1="32" x2="51" y2="46" stroke="#5EA82A" stroke-width="1.8"/>
+        <line x1="47" y1="32" x2="29" y2="46" stroke="#5EA82A" stroke-width="1.8"/>
+        <line x1="29" y1="46" x2="53" y2="60" stroke="#5EA82A" stroke-width="1.8"/>
+        <line x1="51" y1="46" x2="27" y2="60" stroke="#5EA82A" stroke-width="1.8"/>
+        <rect x="33" y="12" width="14" height="8" fill="#F4C430" stroke="#1A1A1A" stroke-width="1.8"/>
+        <polygon points="31,12 40,6 49,12" fill="#5EA82A" stroke="#1A1A1A" stroke-width="1.6"/>
+      </svg>`
+    },
+    {
+      id: "south", dir: "南", tag: "極南點", name: "鵝鑾鼻燈塔",
+      km: 585.7, offsetMin: 2004, ll: [21.9022, 120.8519],
+      desc: "白色武裝圍牆燈塔，矗立於墾丁南端，宣告 585.7 km 挑戰完賽。",
+      svg: `<svg width="74" height="74" viewBox="0 0 80 80" aria-hidden="true">
+        <polygon points="14,54 66,54 70,66 10,66" fill="#D6E9BC" stroke="#1A1A1A" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="31" y="22" width="18" height="36" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+        <rect x="28" y="20" width="24" height="4" fill="#5EA82A" stroke="#1A1A1A" stroke-width="1.6"/>
+        <rect x="34" y="12" width="12" height="8" fill="#F4C430" stroke="#1A1A1A" stroke-width="1.8"/>
+        <path d="M33,12 Q40,5 47,12 Z" fill="#1A1A1A"/>
+        <rect x="37" y="45" width="6" height="13" fill="#5EA82A" stroke="#1A1A1A" stroke-width="1.6"/>
+        <line x1="10" y1="66" x2="70" y2="66" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`
+    }
+  ];
+
+  const STOPS = [
+    { n:1,  km:92,  segKm:92, arriveOffsetMin:260,  min:40, cat:"kfm",    icon:"fm",     store:"全家 淡水沙崙店（最近）",       lv:"候選", addr:"新北市淡水區沙崙路149號",         ll:[25.1859,121.4277], desc:"小宛在這裡收工，改開補給車。相片確定是全家，這一帶有三間分店待確認。" },
+    { n:2,  km:151, segKm:59, arriveOffsetMin:408,  min:35, cat:"kfm",    icon:"fm",     store:"全家 新豐休息站店",             lv:"確定", addr:"新竹縣新豐鄉新豐村12鄰295之1號", ll:[24.9017,120.9713], desc:"門口大桌補給，旁邊有客家菜包攤。" },
+    { n:3,  km:211, segKm:60, arriveOffsetMin:561,  min:47, cat:"k711",   icon:"s711",   store:"7-ELEVEN（通霄中正路）",        lv:"候選", addr:"苗栗縣通霄鎮中正路83之5號",       ll:[24.4838,120.6700], desc:"多人自拍、零食桌。" },
+    { n:4,  km:247, segKm:36, arriveOffsetMin:686,  min:73, cat:"k711",   icon:"s711",   store:"7-ELEVEN 廣洽門市",             lv:"推測", addr:"台中市龍井區西濱路三段247號",     ll:[24.21964,120.52291], desc:"全程停最久的一次，睡到日出。" },
+    { n:5,  km:285, segKm:38, arriveOffsetMin:859,  min:48, cat:"kother", icon:"temple", store:"王功福海宮（廟前）",            lv:"確定", addr:"彰化縣芳苑鄉芳漢路王功段2號",     ll:[23.95300,120.33480], desc:"不是超商。吃芋頭粥，千里馬吃完躺在馬路上。" },
+    { n:6,  km:304, segKm:19, arriveOffsetMin:947,  min:51, cat:"k711",   icon:"s711",   store:"7-ELEVEN 快來門市",             lv:"推測", addr:"雲林縣麥寮鄉橋頭村橋頭路234號",   ll:[23.79693,120.27395], desc:"椅子上睡著。" },
+    { n:7,  km:329, segKm:25, arriveOffsetMin:1057, min:44, cat:"kfm",    icon:"fm",     store:"全家 口湖下崙店",               lv:"確定", addr:"雲林縣口湖鄉崙中村中山路71號",   ll:[23.61866,120.16498], desc:"先吃，吃完躺在牆邊紙板上。" },
+    { n:8,  km:358, segKm:29, arriveOffsetMin:1160, min:49, cat:"kfm",    icon:"fm",     store:"全家 布袋上海店",               lv:"確定", addr:"嘉義縣布袋鎮上海路211號",         ll:[23.37886,120.16087], desc:"又睡了一下。" },
+    { n:9,  km:382, segKm:24, arriveOffsetMin:1262, min:18, cat:"ktbd",   icon:"tbd",    store:"萊爾富（七股台潭）",            lv:"推測", addr:"台南市七股區大潭里台潭25號",       ll:[23.18762,120.13281], desc:"無照片、無標註，軌跡前後 1 km 唯一超商。" },
+    { n:10, km:421, segKm:39, arriveOffsetMin:1379, min:24, cat:"kother", icon:"bowl",   store:"旗哥牛肉湯",                    lv:"確定", addr:"台南市北區中華北路一段126號",     ll:[23.00983,120.18553], desc:"不是超商。國聖燈塔折返後補血。" },
+    { n:11, km:459, segKm:38, arriveOffsetMin:1517, min:39, cat:"ktbd",   icon:"tbd",    store:"7-ELEVEN 樂蒂門市（最近）",     lv:"候選", addr:"高雄市橋頭區隆豐路122號",         ll:[22.7586,120.2889], desc:"無照片、無標註，也可能是在橋頭老街吃晚餐。" },
+    { n:12, km:479, segKm:20, arriveOffsetMin:1614, min:36, cat:"k711",   icon:"s711",   store:"7-ELEVEN（大寮河堤路）",        lv:"推測", addr:"高雄市大寮區義和里河堤路一段139號", ll:[22.63944,120.41856], desc:"趴在桌上輪流睡。" },
+    { n:13, km:506, segKm:27, arriveOffsetMin:1723, min:15, cat:"ktbd",   icon:"tbd",    store:"7-ELEVEN（東港船頭路）",        lv:"推測", addr:"屏東縣東港鎮船頭里船頭路26之33號", ll:[22.46134,120.46690], desc:"22:47 夜間超商門口，未拍到超商招牌。" },
+    { n:14, km:527, segKm:21, arriveOffsetMin:1786, min:18, cat:"kfm",    icon:"fm",     store:"7-ELEVEN（加祿路，停留點正上方）", lv:"候選", addr:"屏東縣枋山鄉加祿村加祿路155號", ll:[22.2928,120.6439], desc:"又忍不住躺了一下（註：標註全家但停留點正上方為加祿路 7-11）。" },
+    { n:15, km:545, segKm:18, arriveOffsetMin:1843, min:24, cat:"ktbd",   icon:"tbd",    store:"7-ELEVEN 新楓港門市",           lv:"推測", addr:"屏東縣枋山鄉楓港村舊庄路51之1號", ll:[22.19877,120.68948], desc:"無照片、無標註。" },
+    { n:16, km:570, segKm:25, arriveOffsetMin:1930, min:26, cat:"ktbd",   icon:"tbd",    store:"萊爾富 恆春店（最近）",         lv:"候選", addr:"屏東縣恆春鎮山腳里恆南路29之8號", ll:[22.0078,120.7400], desc:"無照片、無標註，同路段另有 7-11 與全家。" }
+  ];
+
+  /* 依據與備註（和休息點地圖同一份） */
+  const EXTRA = {1:{src:"素材 IMG_4899–4909；相片招牌是全家（12/14 看相片更正，原判 7-11）",alt:"相片確定是全家，但這一帶有三間：另有淡水新崙店（淡海路76號）、淡水明倫店（沙崙路9號），分店待確認"},2:{src:"素材 IMG_4914–4918；相片招牌是全家、旁邊有客家菜包攤（12/14 看相片更正，原判 7-11）",alt:""},3:{src:"素材 IMG_4919–4944；IMG_4944 拍到 7-11 招牌",alt:"軌跡上另有通館門市（中山路10號）；通霄門市（中正路19號）在東邊約 250 m"},4:{src:"素材 IMG_4950–4969",alt:""},5:{src:"素材 IMG_4976–4988；軌跡停留位置在王功福海宮前",alt:""},6:{src:"素材 IMG_4992",alt:"東邊約 300 m 另有富登門市（仁德東路577號）"},7:{src:"Kenty 11/12 標註",alt:""},8:{src:"Kenty 11/12 標註",alt:""},9:{src:"無照片、無標註",alt:"沒有照片，這是軌跡上前後 1 km 內唯一的超商"},10:{src:"素材 IMG_5015",alt:""},11:{src:"無照片、無標註",alt:"另有全家 橋頭糖廠店（糖廠路2之1號）。19:07 停 39 分，也可能是在橋頭老街吃晚餐"},12:{src:"素材 IMG_5030；Kenty 12/14 確認是 7-11",alt:""},13:{src:"素材 IMG_4118",alt:"相片是 22:29 在山隆加油站（船頭路75之49號）前集合，比停留時間早 4 分鐘，離這間 7-11 約 400 m；沒有拍到超商招牌"},14:{src:"Kenty 11/12 標註",alt:"標註的是全家。枋山鄉的全家只有枋山觀海店（加祿村南和路80號），在南邊約 5 km，和軌跡的停留位置對不上"},15:{src:"無照片、無標註",alt:"往南 400 m 還有一間 7-ELEVEN（舊庄路21號）"},16:{src:"無照片、無標註",alt:"同一條路還有 7-ELEVEN 恆好門市（恆南路70之1號）、全家 恆春恆楠店（恆南路13之2號）"}};
+  STOPS.forEach(s => Object.assign(s, EXTRA[s.n] || {}));
+
+  /* 休息點相片：[檔案, 時間, 是否影片截圖, 是否在時段邊緣, 原始檔名]，每站最多 3 張 */
+  const PH = {"1":[["620k-stops/01-4909.jpg","22:28",0,0,"IMG_4909.JPG"],["620k-stops/01-4904.jpg","22:26",0,0,"IMG_4904.jpg"],["620k-stops/01-4907.jpg","22:27",0,0,"IMG_4907.jpg"]],"2":[["620k-stops/02-4914.jpg","00:50",0,0,"IMG_4914.JPG"],["620k-stops/02-4915.jpg","00:50",0,0,"IMG_4915.JPG"],["620k-stops/02-4917v.jpg","01:01",1,0,"IMG_4917.MOV"]],"3":[["620k-stops/03-4939.jpg","03:37",0,0,"IMG_4939.JPG"],["620k-stops/03-4942.jpg","03:40",0,0,"IMG_4942.JPG"],["620k-stops/03-4928.jpg","03:29",0,0,"IMG_4928.JPG"]],"4":[["620k-stops/04-4956.jpg","05:35",0,0,"IMG_4956.JPG"],["620k-stops/04-4962.jpg","06:09",0,0,"IMG_4962.JPG"],["620k-stops/04-4972.jpg","06:24",0,0,"IMG_4972.JPG"]],"5":[["620k-stops/05-4976.jpg","08:21",0,0,"IMG_4976.JPG"],["620k-stops/05-4979.jpg","08:30",0,0,"IMG_4979.JPG"],["620k-stops/05-4981.jpg","08:31",0,0,"IMG_4981.jpg"]],"6":[["620k-stops/06-4992v.jpg","10:12",1,0,"IMG_4992.MOV"]],"7":[["620k-stops/07-4995.jpg","11:55",0,0,"IMG_4995.JPG"],["620k-stops/07-4997v.jpg","11:55",1,0,"IMG_4997.MOV"]],"8":[["620k-stops/08-4999.jpg","13:16",0,0,"IMG_4999.JPG"]],"9":[["620k-stops/09-5001v.jpg","15:00",1,0,"IMG_5001.MOV"]],"10":[["620k-stops/10-5011.jpg","16:54",0,0,"IMG_5011.JPG"],["620k-stops/10-5013.jpg","16:55",0,0,"IMG_5013.jpg"],["620k-stops/10-5014.jpg","16:55",0,0,"IMG_5014.jpg"]],"11":[["620k-stops/11-5020.jpg","19:19",0,0,"IMG_5020.JPG"],["620k-stops/11-5025v.jpg","19:34",1,0,"IMG_5025.MOV"],["620k-stops/11-5022.jpg","19:35",0,0,"IMG_5022.jpg"]],"12":[["620k-stops/12-5026.jpg","20:55",0,0,"IMG_5026.jpg"],["620k-stops/12-5028.jpg","20:55",0,0,"IMG_5028.jpg"],["620k-stops/12-5029.jpg","20:55",0,0,"IMG_5029.jpg"]],"13":[["620k-stops/13-5031.jpg","22:28",0,1,"IMG_5031.JPG"],["620k-stops/13-5032v.jpg","22:29",1,1,"IMG_5032.MOV"],["620k-stops/13-5033v.jpg","22:32",1,1,"IMG_5033.MOV"]],"14":[["620k-stops/14-5034.jpg","23:47",0,0,"IMG_5034.jpg"],["620k-stops/14-5035v.jpg","23:47",1,0,"IMG_5035.MOV"]]};
+
+  const PLAN_STOPS = [50,100,150,200,250,300,350,400,450,500,550].map((km, idx) => ({
+    n: idx + 1, km, ll: posByKm(km)
+  }));
+
+  /* ==========================================================================
+     3. 時間格式化與試算輔助函式
+     ========================================================================== */
+  const pad2 = n => String(n).padStart(2, "0");
+  function parseLocalDT(str) {
+    const [d, t] = str.split("T");
+    const [y, mo, da] = d.split("-").map(Number);
+    const [h, mi] = t.split(":").map(Number);
+    return new Date(y, mo - 1, da, h, mi, 0, 0);
+  }
+  function addMin(date, mins) {
+    return new Date(date.getTime() + mins * 60000);
+  }
+  function fmtMDHM(d) {
+    return `${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function fmtHM(d) {
+    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function fmtElapsed(mins) {
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return `+${h}h ${pad2(m)}m`;
+  }
+  function isDay(d) {
+    const h = d.getHours();
+    return h >= 6 && h < 18;
+  }
+
+  /* ==========================================================================
+     4. 日系可愛手繪小店 SVG 圖示（7-11、全家、王功福海宮、旗哥牛肉湯、待確認）
+     ========================================================================== */
+  function getStopSvg(type, cls = "stop-illus") {
+    if (type === "s711" || type === "k711") {
+      return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="10" y="24" width="40" height="32" rx="3" fill="#FFFFFF" stroke="#1E241E" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="7" y="10" width="46" height="14" rx="3" fill="#FFFFFF" stroke="#1E241E" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="8" y="11" width="44" height="4" rx="1" fill="#F26522"/>
+        <rect x="8" y="15" width="44" height="4" fill="#008163"/>
+        <rect x="8" y="19" width="44" height="4" rx="1" fill="#E62E2D"/>
+        <rect x="20" y="11.5" width="20" height="11" rx="2.5" fill="#FFFFFF" stroke="#1E241E" stroke-width="1.6"/>
+        <text x="30" y="19.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" font-weight="900" fill="#E62E2D">7-11</text>
+        <path d="M8 24 H52 L50 28 H10 Z" fill="#F26522" stroke="#1E241E" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="14" y="32" width="16" height="14" rx="2" fill="#DDF4EA" stroke="#1E241E" stroke-width="1.8"/>
+        <line x1="17" y1="42" x2="23" y2="35" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="22" y1="43" x2="27" y2="37" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+        <rect x="34" y="32" width="12" height="24" rx="1.5" fill="#EAF7F2" stroke="#1E241E" stroke-width="1.8"/>
+        <line x1="40" y1="32" x2="40" y2="56" stroke="#1E241E" stroke-width="1.5"/>
+        <path d="M53 56 L51.5 49 H58.5 L57 56 Z" fill="#F26522" stroke="#1E241E" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="55" cy="45" r="4.5" fill="#5EA82A" stroke="#1E241E" stroke-width="1.6"/>
+        <line x1="4" y1="56" x2="60" y2="56" stroke="#1E241E" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    if (type === "fm" || type === "kfm") {
+      return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="10" y="24" width="40" height="32" rx="3" fill="#FFFFFF" stroke="#1E241E" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="7" y="10" width="46" height="14" rx="3" fill="#FFFFFF" stroke="#1E241E" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="8" y="11" width="44" height="4.5" rx="1" fill="#009944"/>
+        <rect x="8" y="15.5" width="44" height="3" fill="#FFFFFF"/>
+        <rect x="8" y="18.5" width="44" height="4.5" rx="1" fill="#008CD6"/>
+        <rect x="21" y="11.5" width="18" height="11" rx="2.5" fill="#FFFFFF" stroke="#1E241E" stroke-width="1.6"/>
+        <text x="30" y="19.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="900" fill="#008CD6">FM</text>
+        <path d="M8 24 H52 L50 28 H10 Z" fill="#009944" stroke="#1E241E" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="14" y="32" width="17" height="15" rx="2" fill="#E3F5FC" stroke="#1E241E" stroke-width="1.8"/>
+        <rect x="17" y="40" width="11" height="7" rx="1" fill="#A6DDF5"/>
+        <circle cx="22.5" cy="37.5" r="2.2" fill="#F4C430" stroke="#1E241E" stroke-width="1.2"/>
+        <rect x="35" y="32" width="11" height="24" rx="1.5" fill="#EDF9F2" stroke="#1E241E" stroke-width="1.8"/>
+        <line x1="40.5" y1="32" x2="40.5" y2="56" stroke="#1E241E" stroke-width="1.5"/>
+        <path d="M53 56 L51.5 49 H58.5 L57 56 Z" fill="#008CD6" stroke="#1E241E" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="55" cy="45" r="4.5" fill="#009944" stroke="#1E241E" stroke-width="1.6"/>
+        <line x1="4" y1="56" x2="60" y2="56" stroke="#1E241E" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    if (type === "temple" || type === "kother") {
+      return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M6 26 Q32 8 58 26 L52 30 H12 Z" fill="#E06324" stroke="#1E241E" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="32" cy="14" r="3" fill="#F4C430" stroke="#1E241E" stroke-width="1.6"/>
+        <rect x="15" y="30" width="34" height="24" fill="#FFFFFF" stroke="#1E241E" stroke-width="2"/>
+        <rect x="26" y="38" width="12" height="16" rx="1" fill="#F4C430" stroke="#1E241E" stroke-width="1.8"/>
+        <path d="M40 48 H56 C56 54 52 56 48 56 C44 56 40 54 40 48 Z" fill="#D6E9BC" stroke="#1E241E" stroke-width="1.8"/>
+        <path d="M45 44 Q46 41 45 39 M50 44 Q51 41 50 39" fill="none" stroke="#1E241E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="6" y1="56" x2="58" y2="56" stroke="#1E241E" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    if (type === "bowl") {
+      return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M12 32 H52 C52 46 43 53 32 53 C21 53 12 46 12 32 Z" fill="#FFFFFF" stroke="#1E241E" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M14 34 H50 C48 40 41 43 32 43 C23 43 16 40 14 34 Z" fill="#E06324" opacity="0.85"/>
+        <rect x="23" y="53" width="18" height="4" rx="1.5" fill="#5EA82A" stroke="#1E241E" stroke-width="1.8"/>
+        <path d="M44 26 L53 16" stroke="#1E241E" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="42" cy="28" rx="4.5" ry="2.8" transform="rotate(-25 42 28)" fill="#F4C430" stroke="#1E241E" stroke-width="1.6"/>
+        <path d="M22 24 Q24 19 22 14 M31 23 Q33 17 31 12 M39 24 Q41 19 39 15" fill="none" stroke="#1E241E" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`;
+    }
+    if (type === "tbd" || type === "ktbd") {
+      return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="12" y="25" width="40" height="30" rx="3" fill="#F7F9F5" stroke="#1E241E" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round"/>
+        <rect x="10" y="11" width="44" height="14" rx="3" fill="#E8F3D8" stroke="#1E241E" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="32" y="21.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="900" fill="#1E241E">?</text>
+        <rect x="18" y="33" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#1E241E" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <rect x="35" y="33" width="11" height="22" rx="1.5" fill="#FFFFFF" stroke="#1E241E" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <line x1="6" y1="55" x2="58" y2="55" stroke="#1E241E" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="10" y="14" width="44" height="36" rx="5" fill="#E8F3D8" stroke="#1E241E" stroke-width="2"/>
+      <path d="M18 40 Q28 22 36 32 T48 22" fill="none" stroke="#E06324" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="18" cy="40" r="3.5" fill="#5EA82A" stroke="#1E241E" stroke-width="1.6"/>
+      <circle cx="48" cy="22" r="3.5" fill="#F4C430" stroke="#1E241E" stroke-width="1.6"/>
+    </svg>`;
+  }
+
+  function getMapLhIcon(dir) {
+    return `<div class="lh-map-pin">
+      <svg width="24" height="28" viewBox="0 0 28 32" aria-hidden="true">
+        <polygon points="10,9 18,9 21,28 7,28" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+        <rect x="9" y="16" width="10" height="4" fill="#5EA82A"/>
+        <rect x="10" y="5" width="8" height="4" fill="#F4C430" stroke="#1A1A1A" stroke-width="1.6"/>
+        <polygon points="9,5 14,1 19,5" fill="#1A1A1A"/>
+      </svg>
+      <span class="lh-map-tag">極${dir}</span>
+    </div>`;
+  }
+
+  /* ==========================================================================
+     5. 狀態與 DOM 參考
+     ========================================================================== */
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const inCat = (s, k) => k === "all" || s.cat === k;
+
+  let currentCat = "all";
+  let currentDepart = parseLocalDT(DEFAULT_DEPART);
+  let activeStopN = null;
+
+  let map = null;
+  let stopMarkers = {};
+  let lhMarkers = {};
+  let endMarkers = {};
+  let lhLayer = null;
+  let planLayer = null;
+
+  /* ==========================================================================
+     6. 渲染出發時間快速切換按鈕
+     ========================================================================== */
+  const presetsEl = $("departPresets");
+  PRESETS.forEach(p => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "preset-chip";
+    btn.dataset.val = p.val;
+    btn.textContent = p.label;
+    btn.addEventListener("click", () => setDeparture(p.val));
+    presetsEl.appendChild(btn);
+  });
+
+  $("departInput").addEventListener("input", e => {
+    if (e.target.value) setDeparture(e.target.value);
+  });
+  $("resetDepartBtn").addEventListener("click", () => setDeparture(DEFAULT_DEPART));
+
+  function setDeparture(valStr) {
+    $("departInput").value = valStr;
+    currentDepart = parseLocalDT(valStr);
+    [...presetsEl.children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.val === valStr)));
+    $("resetDepartBtn").hidden = (valStr === DEFAULT_DEPART);
+    updateAllSchedules();
+  }
+
+  /* ==========================================================================
+     7. 渲染類別篩選頁籤
+     ========================================================================== */
+  const tabsEl = $("filterTabs");
+  TABS_DEF.forEach(([key, name, sub, color]) => {
+    const items = STOPS.filter(s => inCat(s, key));
+    const totalMin = items.reduce((sum, s) => sum + s.min, 0);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-btn";
+    btn.setAttribute("role", "tab");
+    btn.dataset.k = key;
+    btn.style.setProperty("--fc", color);
+    btn.innerHTML = `
+      <div class="filter-btn-text">
+        <b>${items.length}<small>次</small></b>
+        <span class="f-name">${name}</span>
+        <span class="f-sub">共 ${Math.floor(totalMin / 60)}h ${totalMin % 60}m・${sub}</span>
+      </div>
+      <div class="filter-btn-icon">${getStopSvg(key, "")}</div>
+    `;
+    btn.addEventListener("click", () => renderCategory(key));
+    tabsEl.appendChild(btn);
+  });
+
+  /* ==========================================================================
+     8. 渲染四極點燈塔卡片（含動態預計到達時間與距離）
+     ========================================================================== */
+  function renderLighthouses() {
+    const lhGridEl = $("lighthouseGrid");
+    lhGridEl.innerHTML = "";
+    LIGHTHOUSES.forEach(lh => {
+      const eta = addMin(currentDepart, lh.offsetMin);
+      const dayIcon = isDay(eta) ? "☀️" : "🌙";
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "lh-card";
+      card.dataset.lh = lh.id;
+      card.innerHTML = `
+        <div class="badge-title-row">
+          <div class="num-block">
+            <span class="num-eyebrow">POINT</span>
+            <span class="num-square zh">${lh.dir}</span>
+          </div>
+          <div class="double-line-title">
+            <span class="line-top">${esc(lh.tag)}</span>
+            <span class="line-sub">${esc(lh.name)}</span>
+          </div>
+        </div>
+        <div class="lh-illus-box">${lh.svg}</div>
+        <div class="lh-eta-box">
+          <div class="lh-eta-main">
+            <span>${lh.offsetMin == null ? "這次沒有經過" : dayIcon + " " + fmtMDHM(eta)}</span>
+            <span>${lh.offsetMin == null ? "—" : fmtElapsed(lh.offsetMin)}</span>
+          </div>
+          <div class="lh-eta-sub">
+            <span>${lh.km == null ? "不在軌跡上" : "距起點 " + lh.km + " km"}</span>
+            <span>${lh.ll[0].toFixed(2)}, ${lh.ll[1].toFixed(2)}</span>
+          </div>
+        </div>
+        <p class="lh-desc">${esc(lh.desc)}</p>
+      `;
+      card.addEventListener("click", () => focusLighthouse(lh.id));
+      lhGridEl.appendChild(card);
+    });
+  }
+
+  function focusLighthouse(id) {
+    [...$("lighthouseGrid").children].forEach(c => c.classList.toggle("active", c.dataset.lh === id));
+    const m = lhMarkers[id];
+    if (map && m) {
+      if (!$("toggleLighthouse").checked) {
+        $("toggleLighthouse").checked = true;
+        lhLayer.addTo(map);
+      }
+      map.flyTo(m.getLatLng(), 12, { duration: 0.75 });
+      m.openPopup();
+      $("map").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  /* ==========================================================================
+     9. Leaflet 彈出視窗建構（動態跟隨出發時間）
+     ========================================================================== */
+  function buildStopPopup(s) {
+    const arr = addMin(currentDepart, s.arriveOffsetMin);
+    const dep = addMin(arr, s.min);
+    const dn = isDay(arr) ? "☀️ 白天" : "🌙 夜間";
+    return `
+      <div class="popup-head">
+        <div class="popup-ico">${getStopSvg(s.icon, "")}</div>
+        <div>
+          <b>STOP ${pad2(s.n)}｜${esc(s.store)}</b><br>
+          <span class="mono" style="font-size:12px;color:#3F7A17;font-weight:700">${fmtMDHM(arr)}–${fmtHM(dep)}（${dn}）</span>
+        </div>
+      </div>
+      <div style="font-size:12.5px">
+        <span class="mono">累計 ${s.km} km（距上站 +${s.segKm} km）・出發後 ${fmtElapsed(s.arriveOffsetMin)}・停 ${s.min} 分</span><br>
+        ${esc(s.addr)}（${esc(s.lv)}）<br>
+        ${esc(s.desc)}
+        ${PH[s.n] ? `<br><button type="button" class="pop-photo" data-pn="${s.n}">看相片 ${PH[s.n].length} 張</button>` : ""}
+      </div>
+    `;
+  }
+
+  function buildLhPopup(lh) {
+    if (lh.offsetMin == null) return `<b>${esc(lh.tag)}｜${esc(lh.name)}</b><br>${esc(lh.desc)}`;
+    const eta = addMin(currentDepart, lh.offsetMin);
+    const dn = isDay(eta) ? "☀️ 白天" : "🌙 夜間";
+    return `
+      <b>${esc(lh.tag)}｜${esc(lh.name)}</b><br>
+      <span class="mono" style="color:#3F7A17;font-weight:700">預計抵達：${fmtMDHM(eta)}（${dn}）</span><br>
+      <span class="mono">距起點 ${lh.km} km・出發後 ${fmtElapsed(lh.offsetMin)}</span><br>
+      ${esc(lh.desc)}
+    `;
+  }
+
+  /* ==========================================================================
+     10. 初始化 Leaflet 地圖與備援
+     ========================================================================== */
+  function initMap() {
+    if (!window.L) {
+      renderOfflineSvg();
+      return;
+    }
+    map = L.map("map", { scrollWheelZoom: true });
+
+    // 底圖優先使用國土測繪中心臺灣通用電子地圖，失敗自動切換 Esri
+    (function() {
+      const srcs = [
+        ["https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}", { maxZoom: 18, attribution: "底圖 © 內政部國土測繪中心" }],
+        ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "底圖 © Esri" }]
+      ];
+      let idx = 0, layer = null, bad = 0, ok = 0;
+      function use(k) {
+        if (layer) map.removeLayer(layer);
+        idx = k; bad = 0; ok = 0;
+        layer = L.tileLayer(srcs[k][0], srcs[k][1]).addTo(map);
+        layer.on("tileload", () => { ok++; });
+        layer.on("tileerror", () => {
+          bad++;
+          if (bad >= 3 && ok === 0 && idx < srcs.length - 1) use(idx + 1);
+        });
+      }
+      use(0);
+    })();
+
+    const poly = L.polyline(ROUTE, { color: "#E06324", weight: 4, opacity: 0.9 }).addTo(map);
+    map.fitBounds(poly.getBounds(), { padding: [26, 26] });
+
+    // 起點與終點標記
+    endMarkers.start = L.marker(ROUTE[0], {
+      icon: L.divIcon({ className: "", html: `<span class="pin-end">起</span>`, iconSize: [30, 26], iconAnchor: [15, 13] }),
+      zIndexOffset: 500
+    }).addTo(map);
+
+    endMarkers.finish = L.marker(ROUTE[ROUTE.length - 1], {
+      icon: L.divIcon({ className: "", html: `<span class="pin-end">終</span>`, iconSize: [30, 26], iconAnchor: [15, 13] }),
+      zIndexOffset: 500
+    }).addTo(map);
+
+    // 16 個休息點標記
+    STOPS.forEach(s => {
+      const m = L.marker(s.ll, {
+        icon: L.divIcon({
+          className: "",
+          html: `<div class="pin-wrap ${s.cat === "ktbd" ? "tbd" : ""}" style="--pc:${CATS[s.cat].hex}">
+            <span class="pin-mini-ico">${getStopSvg(s.icon, "")}</span>
+            <span class="pin-num">${s.n}</span>
+          </div>`,
+          iconSize: [44, 28],
+          iconAnchor: [22, 14]
+        }),
+        title: `${s.n}. ${s.store}`
+      });
+      m.on("click", () => highlightStop(s.n, false));
+      stopMarkers[s.n] = m;
+    });
+
+    // 四極點燈塔圖層
+    const lhList = LIGHTHOUSES.map(lh => {
+      const m = L.marker(lh.ll, {
+        icon: L.divIcon({ className: "", html: getMapLhIcon(lh.dir), iconSize: [30, 40], iconAnchor: [15, 34] }),
+        zIndexOffset: 450
+      });
+      lhMarkers[lh.id] = m;
+      return m;
+    });
+    lhLayer = L.layerGroup(lhList);
+    if ($("toggleLighthouse").checked) lhLayer.addTo(map);
+
+    // 行前規劃站點圖層
+    planLayer = L.layerGroup(PLAN_STOPS.map(p =>
+      L.marker(p.ll, {
+        icon: L.divIcon({ className: "", html: `<span class="pin-plan">${p.n}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] }),
+        zIndexOffset: -300
+      }).bindPopup(`<b>行前規劃第 ${p.n} 站</b><br>約 ${p.km} km（對照於實際軌跡同里程處）`)
+    ));
+  }
+
+  function renderOfflineSvg() {
+    const lats = ROUTE.map(p => p[0]), lngs = ROUTE.map(p => p[1]);
+    const k = Math.cos(23.5 * Math.PI / 180);
+    const x0 = Math.min(...lngs), x1 = Math.max(...lngs), y0 = Math.min(...lats), y1 = Math.max(...lats);
+    const W = (x1 - x0) * k, H = y1 - y0, S = 640 / H, P = 34;
+    const xy = p => [(p[1] - x0) * k * S + P, (y1 - p[0]) * S + P];
+
+    let svg = `<svg viewBox="0 0 ${(W * S + 2 * P).toFixed(0)} 710" style="width:100%;height:100%;background:#EBF5DE">`;
+    svg += `<polyline points="${ROUTE.map(p => xy(p).map(v => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#E06324" stroke-width="3.5"/>`;
+    STOPS.forEach(s => {
+      const [x, y] = xy(s.ll);
+      const isTbd = s.cat === "ktbd";
+      svg += `<g data-n="${s.n}" data-cat="${s.cat}">
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${isTbd ? "#FFF" : CATS[s.cat].hex}" stroke="${isTbd ? "#555" : "#FFF"}" stroke-width="2"/>
+        <text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" font-family="monospace" fill="${isTbd ? "#555" : "#FFF"}">${s.n}</text>
+      </g>`;
+    });
+    svg += `</svg>`;
+    $("map").innerHTML = svg;
+  }
+
+  /* ==========================================================================
+     11. 雙向聯動、類別渲染與全域時間同步更新
+     ========================================================================== */
+  function highlightStop(n, fly) {
+    activeStopN = n;
+    [...$("stopsList").children].forEach(c => c.classList.toggle("active", Number(c.dataset.n) === n));
+    if (map && fly && stopMarkers[n]) {
+      map.flyTo(stopMarkers[n].getLatLng(), Math.max(map.getZoom(), 12), { duration: 0.75 });
+      stopMarkers[n].openPopup();
+    }
+    if (!fly) {
+      const target = [...$("stopsList").children].find(c => Number(c.dataset.n) === n);
+      if (target) target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  function renderCategory(key, fitMap = true) {
+    currentCat = key;
+    [...tabsEl.children].forEach(b => b.setAttribute("aria-selected", String(b.dataset.k === key)));
+
+    const sel = STOPS.filter(s => inCat(s, key));
+    const totalMin = sel.reduce((sum, s) => sum + s.min, 0);
+    const avgMin = sel.length ? Math.round(totalMin / sel.length) : 0;
+    const maxMin = sel.length ? Math.max(...sel.map(s => s.min)) : 0;
+
+    $("statsStrip").innerHTML = [
+      [`${sel.length} 次`, "次數"],
+      [`${Math.floor(totalMin / 60)}h ${pad2(totalMin % 60)}m`, "停留合計"],
+      [`${avgMin} 分`, "平均每次"],
+      [`${maxMin} 分`, "最長一次"]
+    ].map(([v, l]) => `<li><b>${v}</b><span>${l}</span></li>`).join("");
+
+    const listEl = $("stopsList");
+    listEl.innerHTML = "";
+
+    sel.forEach(s => {
+      const cat = CATS[s.cat];
+      const lvCls = s.lv === "確定" ? "lv-ok" : s.lv === "推測" ? "lv-mid" : "lv-hold";
+      const arr = addMin(currentDepart, s.arriveOffsetMin);
+      const dep = addMin(arr, s.min);
+      const dayMode = isDay(arr);
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "stop-card" + (activeStopN === s.n ? " active" : "");
+      card.dataset.n = s.n;
+      card.style.setProperty("--pc", cat.css);
+
+      card.innerHTML = `
+        <div class="stop-head">
+          <div class="badge-title-row" style="flex:1;min-width:0">
+            <div class="num-block">
+              <span class="num-eyebrow">STOP ${pad2(s.n)}</span>
+              <span class="num-square">${s.n}</span>
+            </div>
+            <div class="double-line-title">
+              <span class="line-top">${esc(s.store)}</span>
+              <span class="line-sub mono">出發後 ${fmtElapsed(s.arriveOffsetMin)}・停 ${s.min} 分</span>
+            </div>
+          </div>
+          ${getStopSvg(s.icon)}
+        </div>
+
+        <div class="stop-schedule-bar">
+          <span class="eta-time">${fmtMDHM(arr)}–${fmtHM(dep)}</span>
+          <span class="dn-badge ${dayMode ? "day" : "night"}">${dayMode ? "☀️ 白天" : "🌙 夜間"}</span>
+          <span class="dist-chip">累計 ${s.km} km</span>
+          <span class="seg-chip">距上站 +${s.segKm} km</span>
+        </div>
+
+        <div class="stop-meta-row">
+          <span class="tag-pill">${cat.name}</span>
+          <span class="lv-tag ${lvCls}">${esc(s.lv)}</span>
+        </div>
+
+        <dl class="stop-details">
+          <dt>住址</dt><dd>${esc(s.addr)}</dd>
+          <dt>紀錄</dt><dd class="${s.lv === "候選" ? "stop-note-warn" : ""}">${esc(s.desc)}</dd>
+          ${s.src ? `<dt>依據</dt><dd>${esc(s.src)}</dd>` : ""}
+          ${s.alt ? `<dt>備註</dt><dd>${esc(s.alt)}</dd>` : ""}
+        </dl>
+      `;
+
+      card.addEventListener("click", () => highlightStop(s.n, true));
+      listEl.appendChild(card);
+
+      const P = PH[s.n];
+      const strip = document.createElement("div");
+      strip.className = "stop-photos";
+      strip.style.setProperty("--pc", cat.css);
+      if (P) {
+        const nPhoto = P.filter(p => !p[2]).length, nVideo = P.filter(p => p[2]).length;
+        strip.innerHTML = `<button type="button" class="photo-open" data-pn="${s.n}">
+          <img loading="lazy" src="${encodeURI(P[0][0])}" alt="">
+          <span><b>看相片</b>相片 ${nPhoto} 張${nVideo ? "、影片截圖 " + nVideo + " 張" : ""}</span>
+          <i aria-hidden="true">開啟</i></button>`;
+      } else {
+        strip.innerHTML = `<p class="photos-none">這一站沒有相片</p>`;
+      }
+      listEl.appendChild(strip);
+    });
+
+    if (map) {
+      STOPS.forEach(s => {
+        const m = stopMarkers[s.n];
+        if (inCat(s, key)) {
+          if (!map.hasLayer(m)) m.addTo(map);
+        } else if (map.hasLayer(m)) {
+          map.removeLayer(m);
+        }
+      });
+      if (fitMap && sel.length) {
+        const bounds = key === "all" ? L.latLngBounds(ROUTE) : L.latLngBounds(sel.map(s => s.ll));
+        map.fitBounds(bounds, { padding: [32, 32], maxZoom: 11 });
+      }
+    } else {
+      document.querySelectorAll("#map g[data-n]").forEach(g => {
+        g.style.opacity = (key === "all" || g.dataset.cat === key) ? "1" : "0.15";
+      });
+    }
+  }
+
+  function updateAllSchedules() {
+    const finishDate = addMin(currentDepart, FINISH_OFFSET_MIN);
+    const isDefault = $("departInput").value === DEFAULT_DEPART;
+
+    // 1. 更新上方出發摘要條
+    $("sumStart").textContent = fmtMDHM(currentDepart);
+    $("sumFinish").textContent = fmtMDHM(finishDate);
+
+    // 2. 更新底部表格「完賽時刻」
+    $("finishTimeCell").innerHTML = isDefault
+      ? `11/08 03:14`
+      : `11/08 03:14 <span class="est-finish-note">試算：${fmtMDHM(finishDate)}</span>`;
+
+    // 3. 更新四極點燈塔卡片
+    renderLighthouses();
+
+    // 4. 更新右側 16 站清單（不重置地圖縮放）
+    renderCategory(currentCat, false);
+
+    // 5. 更新所有 Leaflet 地圖彈出視窗內容
+    if (map) {
+      endMarkers.start.bindPopup(`<b>福隆遊客中心（起點）</b><br><span class="mono">出發：${fmtMDHM(currentDepart)}</span><br>0 km・出發前停 30 分`);
+      endMarkers.finish.bindPopup(`<b>墾丁（終點）</b><br><span class="mono">預計完賽：${fmtMDHM(finishDate)}</span><br>585.7 km（距上站 +15.7 km）・總耗時 33h 24m`);
+      LIGHTHOUSES.forEach(lh => {
+        if (lhMarkers[lh.id]) lhMarkers[lh.id].bindPopup(buildLhPopup(lh));
+      });
+      STOPS.forEach(s => {
+        if (stopMarkers[s.n]) stopMarkers[s.n].bindPopup(buildStopPopup(s));
+      });
+    }
+  }
+
+  /* ==========================================================================
+     12. 主題切換、圖層控制與啟動
+     ========================================================================== */
+  function applyTheme(mode, save) {
+    document.documentElement.setAttribute("data-theme", mode);
+    $("thLight").setAttribute("aria-pressed", String(mode === "light"));
+    $("thDark").setAttribute("aria-pressed", String(mode === "dark"));
+    if (save) {
+      try { localStorage.setItem("r048-theme", mode); } catch (e) {}
+    }
+  }
+  $("thLight").addEventListener("click", () => applyTheme("light", true));
+  $("thDark").addEventListener("click", () => applyTheme("dark", true));
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
+
+  $("togglePlan").addEventListener("change", e => {
+    if (!map || !planLayer) return;
+    e.target.checked ? planLayer.addTo(map) : map.removeLayer(planLayer);
+  });
+  $("toggleLighthouse").addEventListener("change", e => {
+    if (!map || !lhLayer) return;
+    e.target.checked ? lhLayer.addTo(map) : map.removeLayer(lhLayer);
+  });
+
+  /* 相片彈跳視窗：在畫面中央開啟，可用 ✕、關閉鈕、Esc 或點視窗外關掉 */
+  (function() {
+    const lb = $("lightbox"), im = $("lbImg"), cap = $("lbCap"), ttl = $("lbTitle"), thumbs = $("lbThumbs"), cnt = $("lbCount");
+    let n = 0, i = 0, opener = null;
+    function draw() {
+      const list = PH[n], p = list[i], s = STOPS.find(x => x.n === n);
+      ttl.textContent = "STOP " + pad2(n) + "｜" + s.store;
+      im.src = encodeURI(p[0]);
+      im.alt = "第 " + n + " 站 " + p[1] + " 的相片";
+      cap.textContent = p[1] + (p[2] ? "　影片截圖" : "") + (p[3] ? "　拍攝時間在停留時段前後 5 分鐘內" : "") + "　" + p[4];
+      cnt.textContent = (i + 1) + " / " + list.length;
+      thumbs.innerHTML = list.map((q, k) => `<button type="button" data-k="${k}" aria-label="第 ${k + 1} 張" ${k === i ? 'aria-current="true"' : ""}><img src="${encodeURI(q[0])}" alt=""></button>`).join("");
+      const one = list.length < 2;
+      lb.querySelector(".lb-prev").hidden = one; lb.querySelector(".lb-next").hidden = one; thumbs.hidden = one;
+    }
+    function open(stopN, from) { if (!PH[stopN]) return; n = stopN; i = 0; opener = from || null; draw(); lb.classList.add("on"); $("lbClose").focus(); }
+    function close() { lb.classList.remove("on"); im.removeAttribute("src"); if (opener && opener.focus) opener.focus(); }
+    function go(d) { const list = PH[n]; i = (i + d + list.length) % list.length; draw(); }
+    document.addEventListener("click", e => { const btn = e.target.closest("[data-pn]"); if (btn) open(Number(btn.dataset.pn), btn); });
+    thumbs.addEventListener("click", e => { const t = e.target.closest("button"); if (t) { i = Number(t.dataset.k); draw(); } });
+    lb.querySelector(".lb-prev").addEventListener("click", () => go(-1));
+    lb.querySelector(".lb-next").addEventListener("click", () => go(1));
+    $("lbClose").addEventListener("click", close);
+    $("lbClose2").addEventListener("click", close);
+    lb.addEventListener("click", e => { if (e.target === lb) close(); });
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("on")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") go(-1);
+      if (e.key === "ArrowRight") go(1);
+    });
+  })();
+
+  initMap();
+  setDeparture(DEFAULT_DEPART);
+})();
+</script>
+</body>
+</html>
