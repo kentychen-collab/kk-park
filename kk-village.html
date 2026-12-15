@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KK 園區 4.0｜園區部落地圖</title>
+<meta name="description" content="KK 園區 4.0 部落地圖：八座屋走完，等於逛完整個園區。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF8F4;--paper2:#F0EDE6;--ink:#141414;--red:#D92B2B;--brick:#A61C1C;--mute:#6F6B64;--rule:#D6D1C7;--sky:#DCEBDD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans TC",-apple-system,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:24px 20px 48px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ink);font-size:12px;font-weight:900;letter-spacing:.2em}
+.bar b{background:var(--ink);color:#fff;padding:2px 8px}
+.bar a{text-decoration:none;color:var(--mute)}
+.bar a:hover{color:var(--red)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 0 16px;border-bottom:2px solid var(--ink)}
+.kick{font-size:13px;font-weight:900;letter-spacing:.25em;color:var(--red)}
+h1{font-family:"Playfair Display","Noto Serif TC",serif;font-weight:900;font-size:clamp(32px,5vw,56px);line-height:1.1;margin:4px 0 0}
+.sub{margin:8px 0 0;font-size:15px;color:#3a3835;max-width:52ch}
+.prog{min-width:260px;flex:0 1 320px}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:900;letter-spacing:.15em}
+.prog-top b{font-family:"Playfair Display",serif;font-size:32px;letter-spacing:0;line-height:1}
+.prog-top b i{font-style:normal;color:var(--mute);font-size:18px}
+.track{height:10px;border:1px solid var(--ink);background:#fff;margin-top:8px}
+.track span{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.reset{margin-top:8px;background:none;border:0;padding:0;font-size:13px;font-weight:700;color:var(--mute);text-decoration:underline;cursor:pointer}
+.reset:hover{color:var(--red)}
+
+.done-banner{display:none;margin-top:16px;padding:12px 16px;background:var(--ink);color:#fff;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;align-items:center;gap:12px;flex-wrap:wrap}
+.done-banner.on{display:flex}
+.done-banner em{font-style:normal;background:var(--red);padding:2px 10px;font-family:Inter,"Noto Sans TC",sans-serif;font-size:12px;letter-spacing:.2em}
+
+.app{display:grid;grid-template-columns:232px minmax(0,1fr) 340px;gap:0;margin-top:20px;border:1px solid var(--ink);background:#fff}
+.side{border-right:1px solid var(--ink);display:flex;flex-direction:column}
+.side h2,.panel .ph{margin:0;padding:10px 14px;font-size:12px;font-weight:900;letter-spacing:.2em;border-bottom:1px solid var(--ink);background:var(--paper2);display:flex;justify-content:space-between}
+.side h2 small{color:var(--red);font-size:12px}
+.list{list-style:none;margin:0;padding:0}
+.list button{width:100%;display:grid;grid-template-columns:28px 1fr 22px;align-items:center;gap:8px;text-align:left;padding:10px 14px;min-height:56px;background:#fff;border:0;border-bottom:1px solid var(--rule);cursor:pointer}
+.list button:hover{background:var(--paper)}
+.list button[aria-current="true"]{background:var(--ink);color:#fff}
+.list .no{font-family:"Playfair Display",serif;font-weight:900;font-size:18px;color:var(--red)}
+.list button[aria-current="true"] .no{color:#fff}
+.list .nm{font-weight:900;font-size:15px;line-height:1.3}
+.list .nm small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.list button[aria-current="true"] .nm small{color:#cfcac0}
+.chk{width:20px;height:20px;border:1.5px solid currentColor;display:grid;place-items:center;font-size:13px;font-weight:900;opacity:.35}
+.chk.ok{background:var(--red);border-color:var(--red);color:#fff;opacity:1}
+.side-foot{margin-top:auto;padding:12px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+.side-foot a{font-weight:800;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red)}
+
+.stage{position:relative;background:linear-gradient(#E6F0E2,#D3E4D2);overflow:auto;min-height:420px;display:flex;align-items:center}
+.stage svg{display:block;width:100%;height:auto;min-width:760px;flex:none}
+.stage .hint{position:absolute;left:12px;top:12px;font-size:12px;font-weight:900;letter-spacing:.15em;background:#fff;border:1px solid var(--ink);padding:2px 10px;pointer-events:none}
+.hs{cursor:pointer;outline:none}
+.hs .hut{transition:transform .18s}
+.hs:hover .hut,.hs:focus-visible .hut{transform:translateY(-4px)}
+.tag{cursor:pointer}
+.tag rect.bg{fill:#fff;stroke:var(--ink);stroke-width:1.2}
+.tag rect.sh{fill:var(--ink)}
+.tag text{font-family:Inter,"Noto Sans TC",sans-serif;font-weight:900;font-size:17px;fill:var(--ink)}
+.tag text.n{fill:var(--red);font-family:"Playfair Display",serif;font-size:18px}
+.tag .dot{fill:#fff;stroke:var(--ink);stroke-width:1.2}
+.tag .tick{display:none;fill:#fff;font-size:13px}
+.tag.ok .dot{fill:var(--red);stroke:var(--red)}
+.tag.ok .tick{display:block}
+.tag.on rect.bg{fill:var(--ink)}
+.tag.on text{fill:#fff}
+.tag.on text.n{fill:#fff}
+.tag.on rect.sh{fill:var(--red)}
+.hs:focus-visible + .x, .tag:focus-visible rect.bg{stroke:var(--red);stroke-width:3}
+
+.panel{border-left:1px solid var(--ink);display:flex;flex-direction:column;min-width:0}
+.pbody{padding:16px 16px 20px}
+.pno{font-family:"Playfair Display",serif;font-weight:900;font-size:44px;line-height:1;color:var(--red)}
+.pbody h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;line-height:1.25;margin:4px 0 0}
+.pen{font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--mute)}
+.talk{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;margin:16px 0}
+.ava{width:48px;height:48px;border:1px solid var(--ink);background:var(--paper2);display:grid;place-items:center;font-size:26px}
+.say{position:relative;border:1px solid var(--ink);padding:10px 12px;font-size:15px;background:var(--paper)}
+.say b{display:block;font-size:12px;letter-spacing:.1em;color:var(--red)}
+.pbody h4{margin:20px 0 8px;font-size:12px;font-weight:900;letter-spacing:.2em;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag-c{font-size:12px;font-weight:800;padding:1px 8px;background:var(--paper2);border:1px solid var(--rule)}
+.go{display:flex;flex-direction:column;gap:8px}
+.go a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--ink);background:#fff;font-weight:800;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.go a:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.go a.main{background:var(--red);border-color:var(--red);color:#fff}
+.go a.main:hover{box-shadow:4px 4px 0 var(--ink)}
+.quiz p{margin:0 0 8px;font-weight:800;font-size:15px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{min-height:44px;text-align:left;padding:8px 12px;border:1px solid var(--ink);background:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.opts button:hover:not(:disabled){background:var(--paper2)}
+.opts button.right{background:var(--ink);color:#fff}
+.opts button.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.fb{min-height:24px;margin-top:8px;font-size:14px;font-weight:800}
+.fb.ok{color:var(--brick)}
+.stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;padding:0 10px;transform:rotate(-4deg);margin-left:8px}
+.intro p{font-size:15px;margin:0 0 12px}
+.intro ol{margin:0;padding-left:20px;font-size:15px}
+.intro li{margin-bottom:6px}
+footer{margin-top:28px;padding-top:14px;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+
+@media (max-width:1100px){
+  .app{grid-template-columns:1fr}
+  .side{border-right:0;border-bottom:1px solid var(--ink);order:2}
+  .stage{order:1;border-bottom:1px solid var(--ink)}
+  .panel{border-left:0;order:3}
+  .list{display:grid;grid-template-columns:repeat(2,1fr)}
+  .list li:nth-child(odd) button{border-right:1px solid var(--rule)}
+  .side-foot{display:none}
+}
+@media (max-width:600px){.bar span:nth-child(2){display:none}.list{grid-template-columns:1fr}.list li:nth-child(odd) button{border-right:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.side,.reset{display:none}.app{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><span><b>KK</b>&nbsp; 園區 4.0</span><span>KK PARK VILLAGE MAP</span><a href="index.html">← 回入口</a></div>
+
+  <header>
+    <div>
+      <div class="kick">八座屋走完，等於逛完整個園區</div>
+      <h1>園區部落地圖</h1>
+      <p class="sub">每座屋住著一位管理員，會告訴你這裡放了什麼。進屋看完，答對一題就蓋章；八個章集滿，入園手續完成。</p>
+    </div>
+    <div class="prog" aria-live="polite">
+      <div class="prog-top"><span>入園進度</span><b><span id="pn">0</span><i> / 8</i></b></div>
+      <div class="track"><span id="pbar"></span></div>
+      <button class="reset" id="reset" type="button">重新開始</button>
+    </div>
+  </header>
+
+  <div class="done-banner" id="done" role="status"><em>入園完成</em><span>八個章集滿。進了園區，沒有退卡這回事。</span></div>
+
+  <div class="app">
+    <aside class="side" aria-label="八座屋">
+      <h2><span>八座屋</span><small>8 HOUSES</small></h2>
+      <ul class="list" id="list"></ul>
+      <div class="side-foot">不想逛地圖？<a href="index.html">看全部頁面清單</a></div>
+    </aside>
+
+    <div class="stage" id="stage">
+      <span class="hint">點屋子進門</span>
+      <svg id="map" viewBox="40 10 1120 690" role="group" aria-label="KK 園區部落地圖"></svg>
+    </div>
+
+    <section class="panel" aria-live="polite">
+      <div class="ph"><span id="ph-l">園區服務台</span><span id="ph-r" style="color:var(--red)">START</span></div>
+      <div class="pbody" id="panel"></div>
+    </section>
+  </div>
+
+  <footer>© 2026 KK 園區 4.0 內臟增值委員會 — 成績干我什麼事？內臟器官健康才是園區努力的目標。</footer>
+</div>
+
+<script>
+/* ========= 八座屋的資料：要改內容只改這裡 ========= */
+var YUSHAN_LOCAL='file:///Volumes/kenty-1T/ai/K-Reels-Producer/01_Projects/reel-045-kk/kk-yushan-trip.html';
+var H=[
+ {id:'hall',no:'01',name:'園區大廳',en:'THE HALL',who:'園長貓',ava:'🐱',roof:'#D92B2B',
+  say:'新來的先到這裡。園區精神、四大標語、戰力排行和成員牆都在大廳，對外分享也用這一頁。',
+  tags:['官網版','戰力榜','成員牆'],
+  links:[{t:'進大廳｜園區首頁',l:'kk-home.html'},{t:'白底版',l:'kk-home.html?theme=light'}],
+  q:'園區努力的目標是什麼？',o:['內臟器官健康','分組上凸台','每場都破 PB'],a:0},
+ {id:'cards',no:'02',name:'卡牌屋',en:'BATTLE CARDS',who:'發牌狐',ava:'🦊',roof:'#2B2B2B',
+  say:'每位成員一張戰鬥卡：類型、戰鬥力、詐術、內臟健康度、戰鬥風格和弱點。想認人先來這裡。',
+  tags:['全員','卡牌'],
+  links:[{t:'進卡牌屋｜先發戰鬥卡牌',l:'cards.html'}],
+  q:'先發戰鬥卡牌一共收了幾位成員？',o:['18 位','26 位','32 位'],a:1},
+ {id:'power',no:'03',name:'戰力瞭望台',en:'SCOUTING REPORT',who:'情報貓頭鷹',ava:'🦉',roof:'#A61C1C',
+  say:'把每個人的戰績換成公里數，再換算成戰力分數。報紙版慢慢看，動態版會自己播。',
+  tags:['全員','去背人物','LINE 貼圖'],
+  links:[{t:'上瞭望台｜個人戰力分析',l:'kk-power.html'},{t:'動態版',l:'kk-power-motion.html'}],
+  q:'照公里數換算的戰力分數，上限是幾分？',o:['90 分','98 分','120 分'],a:1},
+ {id:'stops',no:'04',name:'四極點驛站',en:'620K REST STOPS',who:'驛站烏龜',ava:'🐢',roof:'#E0B13C',
+  say:'福隆到墾丁的實際路線和每個休息點的店家、相片。填出發時間和速度，就能估各點幾點到。',
+  tags:['休息點','地圖','時間試算'],
+  links:[{t:'進驛站｜休息點地圖',l:'2026-600.html'}],
+  q:'四極點休息點地圖上標了幾個休息點？',o:['12 個','16 個','20 個'],a:1},
+ {id:'photo',no:'05',name:'四極點相館',en:'11/06 RECORD',who:'相館松鼠',ava:'🐿️',roof:'#2B2B2B',
+  say:'11/06 四極點的活動紀錄和拍攝說明書都收在這裡，要找當天的相片來這間。',
+  tags:['活動紀錄','相片'],
+  links:[{t:'進相館｜四極點活動紀錄',l:'1106-620k.html'}],
+  q:'四極點在戰力公里數表裡算幾公里？',o:['520 公里','600 公里','620 公里'],a:2},
+ {id:'yushan',no:'06',name:'玉山山屋',en:'YUSHAN',who:'山屋山羊',ava:'🐐',roof:'#A61C1C',
+  say:'11/23 玉山單攻，13 個人、爬升 1,781 公尺。行程、分車、結案報告和影片都在山屋。',
+  tags:['13 人','行程','影片'],
+  links:[{t:'進山屋｜11/23 玉山行',l:YUSHAN_LOCAL,o:'kk-yushan-trip.html'}],
+  note:'本機版要接上 kenty-1T 才打得開。',
+  q:'11/23 玉山單攻走了幾公里？',o:['22 公里','30.1 公里','42.2 公里'],a:1},
+ {id:'south',no:'07',name:'南征碼頭',en:'10/24 TRIP',who:'碼頭海豚',ava:'🐬',roof:'#E0B13C',
+  say:'10/24 那一團的行前資訊放在碼頭。出發前該知道的事，一頁看完。',
+  tags:['行前資訊'],
+  links:[{t:'到碼頭｜10/24 行前資訊',l:'1024.html'}],
+  q:'10/24 這一團要去哪裡？',o:['台南墾丁','花東縱谷','武嶺'],a:0},
+ {id:'dojo',no:'08',name:'備賽道場',en:'RACE PREP',who:'道場熊',ava:'🐻',roof:'#D92B2B',
+  say:'每個人的目標賽事各有一頁：課表、補給、裝備、打卡。正在備賽的人都在這裡練。',
+  tags:['課表','打卡','RPG 戰報'],
+  links:[{t:'小宛・宛公｜普悠瑪 113',l:'113/index.html',o:'113/'},{t:'莎拉｜普悠瑪 226',l:'113/226.html'},{t:'莎拉｜RPG 戰報',l:'113/sarah-rpg.html'},{t:'Kenty｜澎湖 226 紀錄',l:'113/kenty.html'},{t:'Kenty｜全馬 RPG 戰報',l:'113/kenty-rpg.html'}],
+  q:'小宛和宛公備戰的是哪一場？',o:['普悠瑪 113','澎湖 226','渣打全馬'],a:0}
+];
+
+/* ========= 進度（存在這台裝置的瀏覽器） ========= */
+var KEY='kk-village-v1',done={};
+try{(JSON.parse(localStorage.getItem(KEY))||[]).forEach(function(k){done[k]=1;});}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.keys(done)));}catch(e){}}
+var isFile=location.protocol==='file:';
+function href(k){return isFile?k.l:(k.o||k.l);}
+
+/* ========= 畫地圖（等角 low-poly，純 SVG） ========= */
+var NS='http://www.w3.org/2000/svg',svg=document.getElementById('map');
+var N=20,OX=600,OY=78,A=27,B=13.5,Z=22;
+function P(x,y,z){return [OX+(x-y)*A, OY+(x+y)*B-(z||0)*Z];}
+function pts(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');}
+var seed=20261216;function R(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+function pick(a){return a[Math.floor(R()*a.length)];}
+function el(n,at,par){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);(par||svg).appendChild(e);return e;}
+
+var C=[10,10];
+H.forEach(function(h,k){var ang=(k*45-112.5)*Math.PI/180;h.x=C[0]+6.7*Math.cos(ang);h.y=C[1]+6.7*Math.sin(ang);});
+function riverY(x){return 10+3.3*Math.sin((x-2)/3.3)-(x-10)*0.22;}
+function segD(px,py,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,t=((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy);t=Math.max(0,Math.min(1,t));return Math.hypot(px-ax-t*dx,py-ay-t*dy);}
+function info(x,y){
+  var dh=1e9,dp=1e9;H.forEach(function(h){dh=Math.min(dh,Math.hypot(x-h.x,y-h.y));dp=Math.min(dp,segD(x,y,C[0],C[1],h.x,h.y));});
+  var dc=Math.hypot(x-C[0],y-C[1]),dr=Math.abs(y-riverY(x));
+  var path=dp<0.42||dc<1.55||dh<0.95, water=dr<1.0&&dh>1.9;
+  return {dh:dh,dc:dc,dr:dr,path:path,water:water,dp:dp};
+}
+var GR=['#7FB069','#8ABA6C','#74A662','#93C176','#6C9E5B','#86B56A'],WA=['#6FB7D6','#62AACB','#7CC3DE','#69B1D1'],PA=['#E6D3A6','#DEC897','#EBDAB2'],BR=['#A8754A','#9A6A42','#B07E52'],SA=['#D6CC9C','#CFC592'];
+(function ground(){
+  var by={},st=0.5;
+  for(var i=0;i<N/st;i++)for(var j=0;j<N/st;j++){
+    var x0=i*st,y0=j*st,x1=x0+st,y1=y0+st,f=info(x0+st/2,y0+st/2),pal;
+    if(f.water&&f.path)pal=BR;else if(f.water)pal=WA;else if(f.path)pal=PA;else if(f.dr<1.3&&f.dh>1.9)pal=SA;else pal=GR;
+    var c=[P(x0,y0),P(x1,y0),P(x1,y1),P(x0,y1)];
+    [[c[0],c[1],c[2]],[c[0],c[2],c[3]]].forEach(function(t){var col=pick(pal);by[col]=(by[col]||'')+'M'+pts(t).replace(/ /g,'L')+'Z';});
+  }
+  // 島的厚度
+  el('polygon',{points:pts([P(0,N),P(N,N),P(N,N,-1.5),P(0,N,-1.5)]),fill:'#5B4636'});
+  el('polygon',{points:pts([P(N,0),P(N,N),P(N,N,-1.5),P(N,0,-1.5)]),fill:'#735A45'});
+  el('polygon',{points:pts([P(0,N),P(N,N),P(N,N,-0.28),P(0,N,-0.28)]),fill:'#5E8F50'});
+  el('polygon',{points:pts([P(N,0),P(N,N),P(N,N,-0.28),P(N,0,-0.28)]),fill:'#6A9A59'});
+  for(var k in by)el('path',{d:by[k],fill:k,stroke:k,'stroke-width':.7,'stroke-linejoin':'round'});
+})();
+
+var items=[];
+function shadow(g,x,y,rx){var p=P(x+.25,y+.25);el('ellipse',{cx:p[0],cy:p[1],rx:rx,ry:rx*.5,fill:'#1d3b1a',opacity:.18},g);}
+function tree(x,y,s){
+  var g=document.createElementNS(NS,'g');shadow(g,x,y,13*s);
+  var p=P(x,y),w=11*s,hh=30*s;
+  el('rect',{x:p[0]-2*s,y:p[1]-7*s,width:4*s,height:8*s,fill:'#6B4A2E'},g);
+  var dark=pick(['#2F6B3C','#35743F','#2A6337']),lite=pick(['#4E9A55','#58A55C','#479150']);
+  [[0,1],[.42,.8],[.8,.58]].forEach(function(t){
+    var by=p[1]-6*s-hh*t[0],ww=w*t[1],ap=[p[0],by-hh*.62];
+    el('polygon',{points:pts([[p[0]-ww,by],[p[0],by+ww*.42],ap]),fill:lite},g);
+    el('polygon',{points:pts([[p[0]+ww,by],[p[0],by+ww*.42],ap]),fill:dark},g);
+  });
+  items.push({d:x+y,g:g});
+}
+function rock(x,y){var g=document.createElementNS(NS,'g'),p=P(x,y);
+  el('polygon',{points:pts([[p[0]-8,p[1]],[p[0]-3,p[1]-9],[p[0]+2,p[1]+3]]),fill:'#B9B4A8'},g);
+  el('polygon',{points:pts([[p[0]-3,p[1]-9],[p[0]+8,p[1]-2],[p[0]+2,p[1]+3]]),fill:'#8E897E'},g);items.push({d:x+y,g:g});}
+function hut(h){
+  var g=document.createElementNS(NS,'g');g.setAttribute('class','hs');g.setAttribute('data-id',h.id);
+  shadow(g,h.x+.3,h.y+.3,40);
+  var u=document.createElementNS(NS,'g');u.setAttribute('class','hut');g.appendChild(u);
+  var w=1.05,d=.85,ht=1.15,r=.95,o=.2,x0=h.x-w,x1=h.x+w,y0=h.y-d,y1=h.y+d,yc=h.y;
+  el('polygon',{points:pts([P(x0,y1),P(x1,y1),P(x1,y1,ht),P(x0,y1,ht)]),fill:'#F4EBDD'},u);
+  el('polygon',{points:pts([P(x1,y0),P(x1,y1),P(x1,y1,ht),P(x1,yc,ht+r),P(x1,y0,ht)]),fill:'#D8CAB4'},u);
+  // 門、窗
+  el('polygon',{points:pts([P(h.x-.28,y1),P(h.x+.28,y1),P(h.x+.28,y1,.78),P(h.x-.28,y1,.78)]),fill:'#6B4A2E'},u);
+  el('polygon',{points:pts([P(x0+.25,y1,.45),P(x0+.6,y1,.45),P(x0+.6,y1,.85),P(x0+.25,y1,.85)]),fill:'#3E3A36'},u);
+  el('polygon',{points:pts([P(x1,yc-.2,.5),P(x1,yc+.2,.5),P(x1,yc+.2,.9),P(x1,yc-.2,.9)]),fill:'#3E3A36'},u);
+  // 屋頂
+  el('polygon',{points:pts([P(x0-o,y1+o,ht-.12),P(x1+o,y1+o,ht-.12),P(x1+o,yc,ht+r),P(x0-o,yc,ht+r)]),fill:h.roof},u);
+  el('polygon',{points:pts([P(x0-o,y1+o,ht-.12),P(x1+o,y1+o,ht-.12),P(x1+o,y1+o,ht-.2),P(x0-o,y1+o,ht-.2)]),fill:'#000',opacity:.25},u);
+  el('polygon',{points:pts([P(x1+o,y0-o,ht-.12),P(x1+o,yc,ht+r),P(x1+o,y1+o,ht-.12),P(x1+o,y1+o,ht-.2),P(x1+o,yc,ht+r-.1),P(x1+o,y0-o,ht-.2)]),fill:'#000',opacity:.35},u);
+  h.top=P(h.x,yc,ht+r);
+  items.push({d:h.x+h.y+1.2,g:g});
+}
+// 廣場旗桿
+(function(){var g=document.createElementNS(NS,'g'),b=P(10,10),t=P(10,10,3.4);
+  el('ellipse',{cx:b[0],cy:b[1],rx:9,ry:4.5,fill:'#8E897E'},g);
+  el('line',{x1:b[0],y1:b[1],x2:t[0],y2:t[1],stroke:'#141414','stroke-width':3},g);
+  el('polygon',{points:pts([[t[0],t[1]],[t[0]+46,t[1]+9],[t[0],t[1]+24]]),fill:'#D92B2B'},g);
+  var tx=el('text',{x:t[0]+5,y:t[1]+16,fill:'#fff','font-size':11,'font-weight':900,'font-family':'Inter,sans-serif'},g);tx.textContent='KK';
+  items.push({d:20,g:g});})();
+H.forEach(hut);
+(function scatter(){var n=0,tries=0;while(n<120&&tries<4000){tries++;var x=.5+R()*(N-1),y=.5+R()*(N-1),f=info(x,y);
+  if(f.dh<2.3||f.dc<2.1||f.dr<1.5||f.dp<.95)continue;tree(x,y,.8+R()*.7);n++;}
+  for(var k=0;k<14;k++){var x=1+R()*18,y=riverY(x)+(R()<.5?-1.25:1.25);if(y>1&&y<19&&info(x,y).dh>2)rock(x,y);}
+})();
+items.sort(function(a,b){return a.d-b.d;}).forEach(function(i){svg.appendChild(i.g);});
+
+// 浮在屋頂上的名牌（最上層，不會被樹擋住）
+var tags={};
+H.forEach(function(h){
+  var w=40+h.name.length*17.5+34,ht=34,x=h.top[0]-w/2,y=h.top[1]-ht-18;
+  var g=el('g',{class:'tag','data-id':h.id,tabindex:0,role:'button','aria-label':h.no+' '+h.name});
+  el('line',{x1:h.top[0],y1:h.top[1]-2,x2:h.top[0],y2:y+ht,stroke:'#141414','stroke-width':1.2},g);
+  el('rect',{class:'sh',x:x+3,y:y+3,width:w,height:ht},g);
+  el('rect',{class:'bg',x:x,y:y,width:w,height:ht},g);
+  var a=el('text',{class:'n',x:x+10,y:y+24},g);a.textContent=h.no;
+  var b=el('text',{x:x+38,y:y+24},g);b.textContent=h.name;
+  el('rect',{class:'dot',x:x+w-28,y:y+8,width:18,height:18},g);
+  var t=el('text',{class:'tick',x:x+w-25,y:y+22},g);t.textContent='✓';
+  tags[h.id]=g;
+});
+
+/* ========= 左側清單、右側面板 ========= */
+var list=document.getElementById('list'),panel=document.getElementById('panel'),cur=null;
+H.forEach(function(h){var li=document.createElement('li');
+  li.innerHTML='<button type="button" data-id="'+h.id+'"><span class="no">'+h.no+'</span><span class="nm">'+h.name+'<small>'+h.who+'</small></span><span class="chk" aria-hidden="true"></span></button>';
+  list.appendChild(li);});
+function byId(id){return H.filter(function(h){return h.id===id;})[0];}
+function paint(){
+  var n=Object.keys(done).length;
+  document.getElementById('pn').textContent=n;
+  document.getElementById('pbar').style.width=(n/H.length*100)+'%';
+  document.getElementById('done').classList.toggle('on',n===H.length);
+  H.forEach(function(h){
+    tags[h.id].setAttribute('class','tag'+(done[h.id]?' ok':'')+(cur===h.id?' on':''));
+    var b=list.querySelector('[data-id="'+h.id+'"]'),c=b.querySelector('.chk');
+    b.setAttribute('aria-current',cur===h.id?'true':'false');
+    c.className='chk'+(done[h.id]?' ok':'');c.textContent=done[h.id]?'✓':'';
+    b.setAttribute('aria-label',h.no+' '+h.name+(done[h.id]?'，已蓋章':'，未蓋章'));
+  });
+}
+function intro(){
+  cur=null;
+  document.getElementById('ph-l').textContent='園區服務台';document.getElementById('ph-r').textContent='START';
+  panel.innerHTML='<div class="intro"><div class="pno">00</div><h3>先選一座屋</h3><div class="pen">HOW IT WORKS</div>'
+   +'<div class="talk"><div class="ava" aria-hidden="true">🐱</div><div class="say"><b>園長貓</b>地圖上八座屋，就是園區的八個區。順序隨你，走完就好。</div></div>'
+   +'<ol><li>點地圖上的屋子，或左邊的清單。</li><li>聽管理員介紹，進屋把頁面看過一次。</li><li>回來答對一題，這座屋就蓋章。</li></ol></div>';
+  paint();
+}
+function show(id,focus){
+  var h=byId(id);if(!h)return;cur=id;
+  document.getElementById('ph-l').textContent='第 '+h.no+' 座';document.getElementById('ph-r').textContent=done[id]?'已蓋章':'未蓋章';
+  var s='<div class="pno">'+h.no+'</div><h3 id="pt" tabindex="-1">'+h.name+(done[id]?'<span class="stamp">已蓋章</span>':'')+'</h3><div class="pen">'+h.en+'</div>'
+   +'<div class="talk"><div class="ava" aria-hidden="true">'+h.ava+'</div><div class="say"><b>'+h.who+'</b>'+h.say+'</div></div>'
+   +'<div class="tags">'+h.tags.map(function(t){return '<span class="tag-c">'+t+'</span>';}).join('')+'</div>'
+   +'<h4>進屋</h4><div class="go">'+h.links.map(function(k,i){return '<a'+(i===0?' class="main"':'')+' href="'+href(k)+'"><span>'+k.t+'</span><span aria-hidden="true">→</span></a>';}).join('')+'</div>'
+   +(h.note&&isFile?'<p style="margin:8px 0 0;font-size:13px;color:var(--mute)">'+h.note+'</p>':'')
+   +'<h4>蓋章題</h4><div class="quiz"><p>'+h.q+'</p><div class="opts">'+h.o.map(function(o,i){return '<button type="button" data-i="'+i+'"'+(done[id]?' disabled':'')+(done[id]&&i===h.a?' class="right"':'')+'>'+o+'</button>';}).join('')+'</div>'
+   +'<div class="fb'+(done[id]?' ok':'')+'" id="fb" role="status">'+(done[id]?'答對了，這座屋已蓋章。':'')+'</div></div>';
+  panel.innerHTML=s;paint();
+  if(focus){var t=document.getElementById('pt');if(window.matchMedia('(max-width:1100px)').matches)panel.parentNode.scrollIntoView({behavior:'smooth',block:'start'});t.focus({preventScroll:true});}
+}
+panel.addEventListener('click',function(e){
+  var b=e.target.closest('.opts button');if(!b||!cur)return;var h=byId(cur);
+  if(+b.dataset.i===h.a){done[cur]=1;save();show(cur);
+    var left=H.filter(function(x){return !done[x.id];});
+    document.getElementById('fb').textContent=left.length?'答對了，蓋章。還剩 '+left.length+' 座，下一座：'+left[0].no+' '+left[0].name+'。':'答對了。八個章集滿，入園完成。';
+  }else{b.className='wrong';b.disabled=true;document.getElementById('fb').textContent='不是這個。進屋看一下再回來答。';}
+});
+function pickEv(e){var t=e.target.closest('[data-id]');if(t)show(t.getAttribute('data-id'),true);}
+svg.addEventListener('click',pickEv);list.addEventListener('click',pickEv);
+svg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pickEv(e);}});
+document.getElementById('reset').addEventListener('click',function(){done={};save();intro();});
+intro();
+// 手機：地圖可左右滑，先捲到中間
+(function(){var s=document.getElementById('stage');s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;})();
+</script>
+</body>
+</html>
