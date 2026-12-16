@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAD 網路門市訂單自動化｜分享報告</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800;900&family=Noto+Sans+JP:wght@700;900&family=Noto+Sans+TC:wght@100;200;300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brick-red: #C23B22;
+      --brick-red-dark: #9E2E1A;
+      --brick-red-soft: #FDF6F4;
+      --ink-black: #222222;
+      --ink-gray: #5A5A5A;
+      --bg-outer: #F5F3F0;
+      --bg-poster: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--ink-black);
+      font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Minimal Utility Toolbar */
+    .utility-bar {
+      max-width: 1080px;
+      width: 100%;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: #FFFFFF;
+      border: 2.5px solid var(--brick-red);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(194, 59, 34, 0.1);
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-black);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-btn:hover {
+      background: var(--brick-red-soft);
+      color: var(--brick-red);
+    }
+
+    .view-btn.active {
+      background: var(--brick-red);
+      color: #FFFFFF;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tool-btn {
+      background: #FFFFFF;
+      border: 2px solid var(--brick-red);
+      color: var(--brick-red);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tool-btn:hover {
+      background: var(--brick-red);
+      color: #FFFFFF;
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink-black);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 2px solid var(--brick-red);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 2000;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Main Brick-Red Framed Poster Container (Max 920px) */
+    .poster-frame {
+      max-width: 1080px;
+      width: 100%;
+      background-color: var(--bg-poster);
+      border: 14px solid var(--brick-red);
+      border-radius: 36px;
+      padding: 36px 34px 32px;
+      box-shadow: 0 16px 40px rgba(34, 34, 34, 0.09);
+      position: relative;
+    }
+
+    /* Poster Header */
+    .poster-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .poster-main-title {
+      font-size: clamp(42px, 6.5vw, 68px);
+      font-weight: 600;
+      color: var(--brick-red);
+      letter-spacing: 0.04em;
+      line-height: 1.08;
+    }
+
+    .poster-badge-sub {
+      background: var(--brick-red-soft);
+      border: 2.5px solid var(--brick-red);
+      color: var(--brick-red);
+      font-size: clamp(14px, 1.8vw, 18px);
+      font-weight: 400;
+      padding: 5px 14px;
+      border-radius: 999px;
+      transform: translateY(-4px);
+    }
+
+    .poster-subtitle {
+      font-size: clamp(14px, 1.9vw, 18.5px);
+      font-weight: 500;
+      color: var(--brick-red);
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    /* 3x3 Nine-Grid Section */
+    .nine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .grid-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--brick-red);
+      border-radius: 20px;
+      padding: 15px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      min-height: 218px;
+      position: relative;
+      user-select: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .grid-card:hover {
+      transform: translateY(-5px);
+      background-color: var(--brick-red-soft);
+      box-shadow: 0 8px 0 var(--brick-red);
+    }
+
+    .grid-card:active {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 var(--brick-red);
+    }
+
+    .hover-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: var(--brick-red);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .grid-card:hover .hover-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-number {
+      font-size: clamp(32px, 3.8vw, 42px);
+      font-weight: 200;
+      color: var(--brick-red);
+      line-height: 0.92;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: clamp(13.5px, 1.5vw, 15.5px);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-black);
+    }
+
+    .card-title .hl {
+      color: var(--brick-red);
+      font-weight: 500;
+    }
+
+    .card-svg-wrap {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .card-svg-wrap svg {
+      width: 100%;
+      max-width: 175px;
+      height: 115px;
+      display: block;
+    }
+
+    /* Poster Footer Area (UNIQLO Side-by-Side Layout) */
+    .poster-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 8px;
+      border-top: 2.5px dashed rgba(194, 59, 34, 0.25);
+    }
+
+    .footer-left {
+      flex: 1;
+    }
+
+    .footer-headline {
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 600;
+      color: var(--brick-red);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .footer-subnote {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-gray);
+      line-height: 1.6;
+    }
+
+    .footer-subnote strong {
+      color: var(--ink-black);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Twin Brick-Red Square Emblem */
+    .twin-emblem {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .twin-emblem:hover {
+      transform: scale(1.05);
+    }
+
+    .emblem-cell {
+      width: 44px;
+      height: 44px;
+      background: var(--brick-red);
+      border-radius: 8px;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    .qr-trigger {
+      width: 93px;
+      height: 93px;
+      border: 2.5px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 6px;
+      background: #FFFFFF;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .qr-trigger:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 0 var(--brick-red);
+    }
+
+    .qr-trigger svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 6-Slide Presentation Overview Mode */
+    .slides-view {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .slides-view.active {
+      display: flex;
+    }
+
+    .nine-grid.hidden {
+      display: none;
+    }
+
+    .slide-panel {
+      background: #FFFFFF;
+      border: 2.5px solid var(--brick-red);
+      border-radius: 20px;
+      padding: 20px 22px;
+      position: relative;
+    }
+
+    .slide-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slide-tag {
+      background: var(--brick-red);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 200;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .slide-panel-title {
+      font-size: 18px;
+      font-weight: 200;
+      color: var(--ink-black);
+      margin-bottom: 8px;
+    }
+
+    .slide-panel-body {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-gray);
+    }
+
+    .slide-panel-body ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .slide-panel-body li {
+      margin-bottom: 4px;
+      color: var(--ink-black);
+    }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 34, 34, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1500;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 4px solid var(--brick-red);
+      border-radius: 28px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+      animation: popScale 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popScale {
+      from { transform: scale(0.92) translateY(14px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      background: var(--brick-red);
+      color: #FFFFFF;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-num-box {
+      width: 40px;
+      height: 40px;
+      background: #FFFFFF;
+      color: var(--brick-red);
+      border-radius: 11px;
+      font-size: 22px;
+      font-weight: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .modal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid #FFFFFF;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 200;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #FFFFFF;
+      color: var(--brick-red);
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+    }
+
+    .ppt-ref-badge {
+      display: inline-block;
+      background: var(--brick-red-soft);
+      border: 1.5px solid var(--brick-red);
+      color: var(--brick-red);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .modal-desc {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--ink-black);
+      margin-bottom: 16px;
+    }
+
+    .tech-detail-card {
+      background: #F9F8F6;
+      border: 2px dashed var(--brick-red);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-black);
+      margin-bottom: 16px;
+    }
+
+    .tech-detail-card strong {
+      color: var(--brick-red);
+    }
+
+    .code-pill {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brick-red-dark);
+    }
+
+    /* Interactive SA Collision Simulator (Shown in Cards 5 & 6) */
+    .simulator-box {
+      background: var(--brick-red-soft);
+      border: 2.5px solid var(--brick-red);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sim-label {
+      font-size: 14px;
+      font-weight: 200;
+      color: var(--brick-red);
+    }
+
+    .sim-minute-display {
+      background: var(--ink-black);
+      color: #FFFFFF;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .sim-slider {
+      width: 100%;
+      accent-color: var(--brick-red);
+      cursor: pointer;
+      margin: 8px 0 12px;
+    }
+
+    .sim-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .preset-chip {
+      background: #FFFFFF;
+      border: 1.5px solid var(--brick-red);
+      color: var(--brick-red);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: var(--brick-red);
+      color: #FFFFFF;
+    }
+
+    .sim-result {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .sim-result.safe {
+      background: #ECFDF5;
+      border: 2px solid #059669;
+      color: #065F46;
+    }
+
+    .sim-result.danger {
+      background: #FEF2F2;
+      border: 2px solid var(--brick-red);
+      color: var(--brick-red-dark);
+    }
+
+    /* Modal Footer Navigation */
+    .modal-foot {
+      padding: 14px 24px;
+      background: #F9F8F6;
+      border-top: 2px solid #EAE6E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-step-btn {
+      background: #FFFFFF;
+      border: 2px solid var(--brick-red);
+      color: var(--brick-red);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-step-btn:hover {
+      background: var(--brick-red);
+      color: #FFFFFF;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .utility-bar,
+      .hover-pill {
+        display: none !important;
+      }
+      .poster-frame {
+        box-shadow: none;
+        border-width: 10px;
+        max-width: 100%;
+      }
+    }
+
+    /* Responsive Mobile/Tablet Layout */
+    @media (max-width: 780px) {
+      .poster-frame {
+        border-width: 9px;
+        border-radius: 26px;
+        padding: 24px 16px 24px;
+      }
+      .nine-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .grid-card {
+        min-height: 196px;
+      }
+      .poster-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nine-grid {
+        grid-template-columns: 1fr;
+      }
+      .utility-bar {
+        justify-content: center;
+      }
+    }
+
+    /* 現階段版｜上班日 1–5 每天 09:40 */
+    .now-stage { margin: 18px 0 22px; border: 3px solid var(--brick-red); border-radius: 18px; background: var(--brick-red-soft); padding: 20px 22px; }
+    .now-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .now-clock { width: 78px; height: 78px; flex: none; animation: ring 2.4s ease-in-out infinite; transform-origin: 50% 60%; }
+    @keyframes ring { 0%,70%,100% { transform: rotate(0); } 74% { transform: rotate(-12deg); } 78% { transform: rotate(12deg); } 82% { transform: rotate(-10deg); } 86% { transform: rotate(8deg); } 90% { transform: rotate(0); } }
+    @media (prefers-reduced-motion: reduce) { .now-clock { animation: none; } }
+    .now-tag { display: inline-block; background: var(--brick-red); color: #fff; font-weight: 500; font-size: 13px; padding: 4px 12px; border-radius: 999px; letter-spacing: .05em; }
+    .now-title { font-size: 26px; font-weight: 200; margin-top: 6px; }
+    .now-title b { color: var(--brick-red); }
+    .now-days { display: flex; gap: 4px; margin: 16px 0 6px; flex-wrap: wrap; }
+    .now-day { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-weight: 900; font-size: 16px; background: #fff; border: 2px solid #E5DCD8; color: #B8AFAB; }
+    .now-day.on { background: var(--brick-red); border-color: var(--brick-red); color: #fff; }
+    .now-time { margin-left: 10px; align-self: center; font-weight: 400; font-size: 15px; color: var(--ink-gray); }
+    .now-time b { font-family: monospace; font-size: 22px; color: var(--ink-black); }
+    .now-flow { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; padding: 0; list-style: none; }
+    .now-flow li { background: #fff; border: 2px solid var(--brick-red); border-radius: 999px;   padding: 6px 14px; font-weight: 400; font-size: 14px; }
+    .now-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+    .now-grid video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 16/9; display: block; }
+    .now-compare { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 12px; overflow: hidden; }
+    .now-compare th, .now-compare td { padding: 8px 10px; border-bottom: 1px solid #EFE6E2; text-align: left; }
+    .now-compare th { background: var(--brick-red); color: #fff; font-weight: 900; }
+    .now-note { font-size: 13px; color: var(--ink-gray); margin-top: 10px; line-height: 1.6; }
+    @media (max-width: 720px) { .now-grid { grid-template-columns: 1fr; } }
+
+    /* ===== 程式碼分享 ===== */
+    .code-view { display: none; }
+    .code-view.active { display: block; }
+    .cv-intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 22px; }
+    .cv-lead h2 { font-size: 22px; font-weight: 600; color: var(--ink-black); margin-bottom: 6px; }
+    .cv-lead h2 b { color: var(--brick-red); }
+    .cv-lead p { font-size: 14px; line-height: 1.75; color: var(--ink-gray); font-family: 'Noto Sans TC', sans-serif; font-weight: 400; }
+    .cv-mask { background: var(--brick-red-soft); border: 2px dashed var(--brick-red); border-radius: 16px; padding: 12px 14px; font-size: 13px; line-height: 1.7; font-family: 'Noto Sans TC', sans-serif; font-weight: 400; color: var(--ink-black); }
+    .cv-mask strong { color: var(--brick-red); font-weight: 900; }
+    .cv-map { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .cv-map a { text-decoration: none; color: inherit; }
+    .cv-node { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--brick-red); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 800; transition: all .2s; }
+    .cv-node:hover { background: var(--brick-red); color: #fff; }
+    .cv-arrow { color: var(--brick-red); font-weight: 900; }
+    .cv-side { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; align-items: center; }
+    .cv-side-label { font-size: 12px; font-weight: 800; color: var(--ink-gray); }
+    .cv-node.dim { border-style: dashed; border-color: #B9B2AC; color: var(--ink-gray); }
+    .badge { display: inline-block; font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge.ok { background: #E3F4EA; color: #1E7B4B; }
+    .badge.use { background: #E6EEF9; color: #2453A3; }
+    .badge.test { background: #FFF1DC; color: #B26200; }
+    .badge.todo { background: #EFEDEB; color: #6B6460; }
+    .flow-card { border: 2.5px solid var(--brick-red); border-radius: 24px; padding: 22px 22px 18px; margin-bottom: 20px; background: #fff; scroll-margin-top: 16px; }
+    .flow-card.todo { border-style: dashed; border-color: #C9C1BB; background: #FBFAF9; }
+    .fc-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .fc-num { width: 34px; height: 34px; border-radius: 10px; background: var(--brick-red); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 15px; flex-shrink: 0; }
+    .flow-card.todo .fc-num { background: #B9B2AC; }
+    .fc-title { font-size: 20px; font-weight: 500; }
+    .fc-role { font-size: 12px; font-weight: 800; color: var(--ink-gray); }
+    .fc-desc { font-size: 14px; line-height: 1.75; color: var(--ink-black); font-family: 'Noto Sans TC', sans-serif; font-weight: 400; margin-bottom: 10px; }
+    .fc-points { list-style: none; margin-bottom: 14px; display: grid; gap: 6px; }
+    .fc-points li { font-size: 13.5px; line-height: 1.65; font-family: 'Noto Sans TC', sans-serif; font-weight: 400; padding-left: 18px; position: relative; }
+    .fc-points li::before { content: ''; position: absolute; left: 4px; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: var(--brick-red); }
+    .fc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .fc-tab { border: 2px solid var(--brick-red); background: #fff; color: var(--brick-red); font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+    .fc-tab.active { background: var(--brick-red); color: #fff; }
+    .code-box { background: #1F1B1A; border-radius: 16px; overflow: hidden; }
+    .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px 9px 16px; background: #2B2523; color: #D8CFCA; font-size: 12px; font-weight: 700; flex-wrap: wrap; }
+    .code-bar .dots { display: inline-flex; gap: 5px; margin-right: 10px; vertical-align: middle; }
+    .code-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: #E0604A; display: inline-block; }
+    .code-bar .dots i:nth-child(2) { background: #E8B44C; } .code-bar .dots i:nth-child(3) { background: #5DBB7E; }
+    .code-btns { display: flex; gap: 6px; }
+    .code-btn { background: transparent; border: 1.5px solid #6E625D; color: #F1E9E4; font-family: inherit; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+    .code-btn:hover { border-color: #F1E9E4; }
+    .code-pre { margin: 0; max-height: 440px; overflow: auto; padding: 12px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans TC', monospace; font-size: 12.5px; line-height: 1.7; color: #EDE6E1; counter-reset: ln; white-space: pre; }
+    .code-box.open .code-pre { max-height: none; }
+    .code-box.wrap .code-pre { white-space: pre-wrap; word-break: break-all; }
+    .code-pre .ln { display: block; padding: 0 16px 0 58px; position: relative; }
+    .code-pre .ln::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 42px; text-align: right; color: #6E625D; }
+    .code-pre .ln:hover { background: rgba(255,255,255,.04); }
+    .tk-c { color: #9A8F89; font-style: italic; } .tk-k { color: #FF8A6B; font-weight: 700; } .tk-s { color: #B5DDA4; }
+    .tk-a { color: #8FC1F2; } .tk-v { color: #F5CF6B; } .tk-m { background: rgba(194,59,34,.55); color: #fff; border-radius: 4px; padding: 0 3px; }
+    .fix-box { margin-top: 12px; }
+    .fix-label { font-size: 12.5px; font-weight: 500; color: #1E7B4B; margin-bottom: 6px; }
+    .fix-box .code-box { background: #18241D; } .fix-box .code-bar { background: #20332A; }
+    .todo-note { font-size: 13px; color: var(--ink-gray); background: #F3F1EF; border-radius: 12px; padding: 12px 14px; font-family: 'Noto Sans TC', sans-serif; font-weight: 400; }
+    @media (max-width: 720px) { .cv-intro { grid-template-columns: 1fr; } .flow-card { padding: 18px 14px; } }
+    @media print { .code-view.active .code-pre { max-height: none; white-space: pre-wrap; } .code-btns, .fc-tabs { display: none; } }
+
+    /* ===== 卡關與解法 ===== */
+    .issue-view { display: none; }
+    .issue-view.active { display: block; }
+    .iv-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 24px; }
+    .iv-stat { border: 2px solid var(--brick-red); border-radius: 16px; padding: 12px 10px; text-align: center; }
+    .iv-stat b { display: block; font-size: 30px; font-weight: 900; color: var(--brick-red); line-height: 1.1; }
+    .iv-stat span { font-size: 12.5px; font-weight: 800; color: var(--ink-gray); }
+    .iv-h3 { font-size: 17px; font-weight: 500; margin: 6px 0 12px; display: flex; align-items: center; gap: 8px; }
+    .iv-h3::before { content: ''; width: 6px; height: 20px; border-radius: 3px; background: var(--brick-red); }
+    .iv-timeline { display: flex; gap: 0; overflow-x: auto; padding: 4px 2px 14px; margin-bottom: 22px; }
+    .iv-tl { flex: 1 0 118px; position: relative; padding-top: 22px; }
+    .iv-tl::before { content: ''; position: absolute; top: 7px; left: 0; right: 0; height: 3px; background: #E8D9D4; }
+    .iv-tl::after { content: ''; position: absolute; top: 1px; left: 0; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--brick-red); }
+    .iv-tl.ok::after { background: var(--brick-red); }
+    .iv-tl .d { font-size: 12px; font-weight: 900; color: var(--brick-red); }
+    .iv-tl .t { font-size: 12.5px; font-weight: 400; line-height: 1.5; padding-right: 10px; font-family: 'Noto Sans TC', sans-serif; }
+    .iv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+    .iv-card { border: 2.5px solid var(--brick-red); border-radius: 20px; padding: 16px 16px 14px; background: #fff; display: flex; flex-direction: column; }
+    .iv-card.open { border-color: #E0A15A; }
+    .iv-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .iv-icon { width: 36px; height: 36px; border-radius: 11px; background: var(--brick-red-soft); display: grid; place-items: center; font-size: 19px; flex-shrink: 0; }
+    .iv-title { font-size: 22px; font-weight: 500; flex: 1; }
+    .iv-row { display: grid; grid-template-columns: 44px 1fr; gap: 8px; font-size: 13px; line-height: 1.65; margin-bottom: 6px; font-family: 'Noto Sans TC', sans-serif; font-weight: 400; }
+    .iv-row em { font-style: normal; font-family: 'M PLUS Rounded 1c', sans-serif; font-weight: 900; font-size: 12px; color: #fff; background: var(--ink-gray); border-radius: 6px; text-align: center; height: 21px; line-height: 21px; margin-top: 1px; }
+    .iv-row.fix em { background: var(--brick-red); }
+    .iv-row code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; background: #F3EEEB; padding: 0 4px; border-radius: 4px; }
+    .sa-box { border: 2.5px solid var(--brick-red); border-radius: 20px; padding: 18px; margin-bottom: 8px; }
+    .sa-lead { font-size: 13.5px; line-height: 1.7; font-family: 'Noto Sans TC', sans-serif; font-weight: 400; margin-bottom: 14px; }
+    .sa-bar { position: relative; height: 46px; border-radius: 12px; background: #F1ECE9; overflow: hidden; }
+    .sa-seg { position: absolute; top: 0; bottom: 0; }
+    .sa-seg.run { background: #222; }
+    .sa-seg.risk { background: repeating-linear-gradient(45deg, #F6C9BE 0 6px, #FBE4DE 6px 12px); }
+    .sa-seg.safe { background: #DDF2E5; border-left: 3px solid #1E7B4B; border-right: 3px solid #1E7B4B; }
+    .sa-safe-label { position: absolute; top: 50%; transform: translate(-50%, -50%); font-size: 12px; font-weight: 900; color: #1E7B4B; white-space: nowrap; }
+    .sa-pin { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--brick-red); }
+    .sa-ticks { position: relative; height: 18px; margin-top: 4px; }
+    .sa-ticks span { position: absolute; transform: translateX(-50%); font-size: 11px; font-weight: 800; color: var(--ink-gray); }
+    .sa-pins { position: relative; height: 40px; margin-top: 2px; }
+    .sa-pins span { position: absolute; transform: translateX(-50%); font-size: 12px; font-weight: 900; color: var(--brick-red); text-align: center; line-height: 1.3; white-space: nowrap; }
+    .sa-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; font-weight: 800; color: var(--ink-gray); margin-top: 6px; }
+    .sa-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+    .iv-src { font-size: 12px; color: var(--ink-gray); margin-top: 8px; font-family: 'Noto Sans TC', sans-serif; font-weight: 400; }
+    @media (max-width: 720px) { .iv-grid { grid-template-columns: 1fr; } .iv-stats { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ===== 預約排程教學 ===== */
+    .sched-view { display: none; }
+    .sched-view.active { display: block; }
+    .sc-src { display: inline-block; font-size: 12px; font-weight: 800; color: var(--brick-red); background: var(--brick-red-soft); border-radius: 999px; padding: 4px 12px; margin: 8px 0 18px; }
+    .sc-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-bottom: 26px; }
+    .sc-flow div { position: relative; text-align: center; padding: 14px 6px 12px; border: 2.5px solid var(--brick-red); margin-left: -2.5px; background: #fff; }
+    .sc-flow div:first-child { border-radius: 16px 0 0 16px; margin-left: 0; }
+    .sc-flow div:last-child { border-radius: 0 16px 16px 0; background: var(--brick-red); color: #fff; }
+    .sc-flow b { display: block; font-size: 22px; font-weight: 900; color: var(--brick-red); line-height: 1.1; }
+    .sc-flow div:last-child b { color: #fff; }
+    .sc-flow span { font-size: 12.5px; font-weight: 800; }
+    .sc-part { display: flex; align-items: center; gap: 10px; margin: 8px 0 14px; }
+    .sc-part .no { background: var(--brick-red); color: #fff; font-weight: 500; font-size: 14px; border-radius: 999px; padding: 5px 14px; }
+    .sc-part h3 { font-size: 22px; font-weight: 600; }
+    .sc-steps { list-style: none; counter-reset: st; margin-bottom: 24px; }
+    .sc-steps > li { counter-increment: st; position: relative; padding: 0 0 18px 52px; }
+    .sc-steps > li::before { content: counter(st); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--brick-red); color: var(--brick-red); font-weight: 900; display: grid; place-items: center; background: #fff; z-index: 1; }
+    .sc-steps > li:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 32px; bottom: 0; width: 2.5px; background: #EBD9D3; }
+    .sc-steps > li.key::before { background: var(--brick-red); color: #fff; }
+    .sc-t { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+    .sc-t kbd, .sc-d kbd { font-family: inherit; font-size: 12px; font-weight: 900; border: 1.5px solid #CFC5BF; border-bottom-width: 3px; border-radius: 6px; padding: 0 6px; background: #fff; }
+    .sc-d { font-size: 13.5px; line-height: 1.75; color: var(--ink-gray); font-family: 'Noto Sans TC', sans-serif; font-weight: 400; }
+    .sc-d b { color: var(--ink-black); }
+    .sc-tag { display: inline-block; font-size: 12px; font-weight: 500; color: #fff; background: var(--brick-red); border-radius: 6px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
+    .sc-fields { width: 100%; border-collapse: separate; border-spacing: 0; margin: 10px 0 4px; border: 2px solid var(--brick-red); border-radius: 14px; overflow: hidden; font-size: 13.5px; }
+    .sc-fields th, .sc-fields td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #F0E4E0; vertical-align: top; }
+    .sc-fields tr:last-child td { border-bottom: none; }
+    .sc-fields th { background: var(--brick-red); color: #fff; font-weight: 500; }
+    .sc-fields td:first-child { font-weight: 900; white-space: nowrap; width: 150px; background: var(--brick-red-soft); }
+    .sc-fields code, .sc-d code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; background: #F3EEEB; padding: 1px 5px; border-radius: 4px; color: var(--ink-black); word-break: break-all; }
+    .sc-cmd { display: flex; align-items: center; gap: 10px; background: #1F1B1A; color: #EDE6E1; border-radius: 12px; padding: 10px 10px 10px 14px; margin: 10px 0 4px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+    .sc-cmd code { flex: 1; overflow-x: auto; white-space: nowrap; }
+    .sc-cmd .m { color: #F5CF6B; }
+    .sc-shot { margin: 10px 0 2px; border: 2px solid #E6DCD7; border-radius: 12px; overflow: hidden; max-width: 560px; }
+    .sc-shot img { display: block; width: 100%; height: auto; }
+    .sc-shot figcaption { font-size: 12px; font-weight: 800; color: var(--ink-gray); padding: 6px 10px; background: #FAF7F5; }
+    .sc-tip { background: #FFF6E8; border-left: 5px solid #E0A15A; border-radius: 10px; padding: 9px 12px; margin-top: 8px; font-size: 13px; line-height: 1.7; font-family: 'Noto Sans TC', sans-serif; font-weight: 400; }
+    .sc-check { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .sc-check label { display: flex; gap: 10px; align-items: flex-start; border: 2px solid #E6DCD7; border-radius: 14px; padding: 12px; cursor: pointer; font-size: 13.5px; line-height: 1.6; font-family: 'Noto Sans TC', sans-serif; font-weight: 400; }
+    .sc-check input { width: 18px; height: 18px; accent-color: var(--brick-red); margin-top: 2px; flex-shrink: 0; }
+    .sc-check label:has(input:checked) { border-color: var(--brick-red); background: var(--brick-red-soft); }
+    .sc-check b { display: block; font-family: 'M PLUS Rounded 1c', sans-serif; font-weight: 500; color: var(--ink-black); }
+    .sc-adv { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+    .sc-adv > div { border: 2.5px dashed var(--brick-red); border-radius: 18px; padding: 16px; }
+    .sc-adv h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+    @media (max-width: 720px) { .sc-flow { grid-template-columns: 1fr; } .sc-flow div { margin: -2.5px 0 0; border-radius: 0 !important; } .sc-check, .sc-adv { grid-template-columns: 1fr; } .sc-steps > li { padding-left: 46px; } }
+
+    /* ===== 簡化報告版 ===== */
+    .now-video { max-width: 860px; margin: 6px auto 0; text-align: center; }
+    .now-video video { width: 100%; border-radius: 16px; background: #000; aspect-ratio: 16/9; display: block; box-shadow: 0 10px 28px rgba(34,34,34,.18); }
+    .now-video .now-note { margin-top: 10px; }
+    .grid-fold { margin: 22px 0 6px; }
+    .grid-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; border: 2.5px solid var(--brick-red); border-radius: 18px; padding: 14px 20px; font-size: 18px; font-weight: 500; color: var(--ink-black); background: #fff; transition: background .2s; }
+    .grid-fold > summary::-webkit-details-marker { display: none; }
+    .grid-fold > summary:hover { background: var(--brick-red-soft); }
+    .grid-fold > summary em { font-style: normal; font-size: 13px; font-weight: 800; color: var(--brick-red); display: inline-flex; align-items: center; gap: 6px; }
+    .grid-fold > summary em::after { content: '▾'; font-size: 16px; transition: transform .2s; }
+    .grid-fold[open] > summary { border-radius: 18px 18px 0 0; background: var(--brick-red); color: #fff; }
+    .grid-fold[open] > summary em { color: #fff; }
+    .grid-fold[open] > summary em::after { transform: rotate(180deg); }
+    .grid-fold[open] > .nine-grid { border: 2.5px solid var(--brick-red); border-top: none; border-radius: 0 0 18px 18px; padding: 18px; margin: 0; }
+    @media print { .grid-fold > .nine-grid { display: grid !important; } }
+  
+    /* 大標：Noto Sans TC 600（M PLUS Rounded 1c 沒有 600） */
+    .poster-main-title, .cv-lead h2, .sc-part h3, .footer-headline { font-family: 'Noto Sans TC', sans-serif; font-weight: 600; }
+</style>
+</head>
+<body>
+
+  <!-- Top Minimal Utility Bar -->
+  <div class="utility-bar">
+    <div class="view-switcher" role="tablist" aria-label="檢視模式切換">
+      <button class="view-btn active" id="tabGrid" onclick="switchView('grid')">1 報告總覽</button>
+      <button class="view-btn" id="tabCode" onclick="switchView('code')">2 程式碼分享</button>
+      <button class="view-btn" id="tabIssues" onclick="switchView('issues')">3 卡關與解法</button>
+      <button class="view-btn" id="tabSched" onclick="switchView('schedule')">4 預約排程教學</button>
+    </div>
+    <div class="action-group">
+      <button class="tool-btn" onclick="copyShareSummary()">📋 複製分享摘要</button>
+      <button class="tool-btn" onclick="window.print()">🖨 列印海報</button>
+    </div>
+  </div>
+
+  <!-- Main Brick-Red Framed Poster Container -->
+  <main class="poster-frame">
+    <header class="poster-header">
+      <div class="title-row">
+        <h1 class="poster-main-title">PAD自動化理由</h1>
+        <span class="poster-badge-sub">網路門市訂單自動化 9 大核心亮點</span>
+      </div>
+      <p class="poster-subtitle">全自動建單 × 動態 SA 排程防撞機制 × 每日定時巡檢與報表歸檔，讓維運測試零人工介入！</p>
+    </header>
+
+    <!-- 現階段版：上班日 1–5 每天 09:40 -->
+    <section class="now-stage" id="nowStage" aria-label="現階段版：上班日週一到週五每天 09:40">
+      <div class="now-head">
+        <svg class="now-clock" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="24" cy="20" r="13" fill="#C23B22"/><circle cx="76" cy="20" r="13" fill="#C23B22"/>
+          <line x1="30" y1="86" x2="20" y2="97" stroke="#C23B22" stroke-width="7" stroke-linecap="round"/>
+          <line x1="70" y1="86" x2="80" y2="97" stroke="#C23B22" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="50" cy="56" r="38" fill="#C23B22"/><circle cx="50" cy="56" r="31" fill="#fff"/>
+          <line x1="50" y1="56" x2="34" y2="51" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+          <line x1="50" y1="56" x2="32" y2="70" stroke="#222" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="50" cy="56" r="3.5" fill="#C23B22"/>
+        </svg>
+        <div>
+          <div class="now-tag">現階段版</div>
+         <div class="now-days" aria-label="執行日">
+        <span class="now-day on">一</span><span class="now-day on">二</span><span class="now-day on">三</span><span class="now-day on">四</span><span class="now-day on">五</span><span class="now-day">六</span><span class="now-day">日</span>
+        <span class="now-time">每天 1 班 <b>09:40</b></span>
+      </div>
+        </div>
+      </div>
+      
+      <ul class="now-flow">
+        <li>⏰ 09:40 啟動</li><li>選方案・挑門號</li><li>自動填單</li><li>訂單成立・抓編號</li><li>寫入 Excel</li><li>寄通知信</li><li>後台取消</li>
+      </ul>
+      <div class="now-video">
+        <video src="assets/pad_0940.mp4" controls preload="metadata"></video>
+        <p class="now-note">畫面取自 12-11 深夜完整實機錄影，個資已打霧。</p>
+      </div>
+    </section>
+
+    <!-- View 1: 3x3 Nine-Grid Illustration Cards -->
+    <details class="grid-fold" id="gridFold">
+      <summary><span>9 大核心亮點</span><em>點開查看</em></summary>
+      <section class="nine-grid" id="nineGrid" aria-label="九宮格亮點展示"></section>
+    </details>
+
+    <!-- View 2: 6-Slide Presentation Overview -->
+    <div id="slidesView" hidden></div>
+
+    <!-- View 5: 預約排程教學 -->
+    <section class="sched-view" id="schedView" aria-label="預約排程教學">
+      <div class="cv-lead">
+        <h2>PAD <b>預約排程</b>教學</h2>
+        <p>用 Windows 內建的「工作排程器」，在指定時間自動叫起 Power Automate Desktop 流程。兩大步：先拿流程的執行 URL，再到工作排程器建一個定時工作。</p>
+      </div>
+      <span class="sc-src">出處：AI✕自動化實戰 種子訓練 2026/11/12・第 15 頁「定時驅動 PAD 流程」</span>
+
+      <div class="sc-flow">
+        <div><b>1</b><span>複製執行 URL</span></div>
+        <div><b>2</b><span>開工作排程器</span></div>
+        <div><b>3</b><span>設定觸發時間</span></div>
+        <div><b>4</b><span>啟動程式 cmd</span></div>
+        <div><b>✓</b><span>完成・試跑</span></div>
+      </div>
+
+      <div class="sc-part"><span class="no">第一步</span><h3>取得 PAD 流程的執行 URL</h3></div>
+      <ol class="sc-steps">
+        <li><div class="sc-t">開啟 Power Automate Desktop 主視窗</div></li>
+        <li><div class="sc-t">在「我的流程」清單找到要排程的流程</div><div class="sc-d">本專案排的是主流程 <b>Main</b>（依序跑下單、存 Excel、寄信、後台取消）。</div></li>
+        <li><div class="sc-t">點流程名稱旁的「⋯」更多動作 → 選「屬性」</div></li>
+        <li class="key"><div class="sc-t">找到「執行 URL」，按旁邊的複製圖示<span class="sc-tag">關鍵</span></div>
+          <div class="sc-d">格式通常是 <code>ms-powerautomate:/console/flow/run?workflowid=…</code>，先貼到記事本備用，第二步會用到。</div></li>
+      </ol>
+
+      <div class="sc-part"><span class="no">第二步</span><h3>設定 Windows 工作排程器</h3></div>
+      <ol class="sc-steps">
+        <li><div class="sc-t">按 <kbd>Win</kbd> + <kbd>S</kbd> 搜尋並開啟「工作排程器」</div></li>
+        <li><div class="sc-t">右側「動作」面板點「建立基本工作…」</div>
+          <figure class="sc-shot"><img src="assets/schedule-main.png" alt="工作排程器主畫面，右側動作面板有建立基本工作" loading="lazy"><figcaption>工作排程器主畫面：右側「建立基本工作…」</figcaption></figure></li>
+        <li><div class="sc-t">名稱與描述</div><div class="sc-d">取好認的名稱，例如 <b>網路門市訂單巡檢_0940</b>，按下一步。</div></li>
+        <li><div class="sc-t">觸發程序：選頻率、設時間</div>
+          <div class="sc-d">本專案選 <b>每週</b> → 勾 <b>週一～週五</b> → 時間 <b>09:40</b>。09:40 是為了讓約 10 分鐘後的取消落在 40–54 分的無 SA 空窗（見「卡關與解法」）。</div></li>
+        <li><div class="sc-t">操作：選「啟動程式」</div></li>
+        <li class="key"><div class="sc-t">啟動程式設定<span class="sc-tag">關鍵</span></div>
+          <figure class="sc-shot"><img src="assets/schedule-wizard.png" alt="建立基本工作精靈的啟動程式頁面" loading="lazy"><figcaption>精靈「啟動程式」頁：照下表填三個欄位</figcaption></figure>
+          <table class="sc-fields">
+            <tr><th>欄位</th><th>填入</th></tr>
+            <tr><td>程式或指令碼</td><td><code>cmd</code></td></tr>
+            <tr><td>新增引數</td><td><code>/c start "" "你的執行URL"</code><br><span class="sc-d">把「你的執行URL」換成第一步複製的內容</span></td></tr>
+            <tr><td>開始位置</td><td>留白</td></tr>
+          </table>
+          <div class="sc-cmd"><code>/c start "" "<span class="m">ms-powerautomate:/console/flow/run?workflowid=123-456</span>"</code><button class="code-btn" onclick="copySchedArg(this)">複製範本</button></div>
+          <div class="sc-tip"><b>為什麼前面有一組空的 ""？</b> start 的第一組引號是視窗標題，簡報寫成 "ProcessName"，留空 "" 也可以。執行 URL 一定要整段包在雙引號裡，不然網址裡的 &amp; 會被 cmd 截斷。</div></li>
+        <li><div class="sc-t">按下一步 → 「完成」</div>
+          <div class="sc-d">完成後到該工作按右鍵「內容」，在「一般」勾選 <b>只在使用者登入時執行</b>：PAD 要操作畫面，不能在背景跑。</div></li>
+      </ol>
+
+      <div class="iv-h3">上線前檢查（點選打勾）</div>
+      <div class="sc-check ">
+        <label><input type="checkbox"><span><b>先手動試跑一次</b>在工作上按右鍵「執行」，確認 PAD 有被叫起來。</span></label>
+        <label><input type="checkbox"><span><b>關掉外部叫用確認視窗</b>PAD 設定 → 一般 → 取消「從外部叫用流程時顯示確認對話方塊」，不然每次都會停在確認。公司電腦若鎖住此設定，要找 IT。</span></label>
+        <label><input type="checkbox"><span><b>09:40 電腦開機、已登入、不鎖螢幕</b>螢幕鎖定時，PAD 點不到畫面上的元素。</span></label>
+        <label><input type="checkbox"><span><b>PAD 主控台已登入帳號</b>沒登入，執行 URL 叫不起流程。</span></label>
+      </div>
+
+      <div class="iv-h3">進階</div>
+      <div class="sc-adv">
+        <div><h4>⚡ 匯入 XML，一次設好</h4><p class="sc-d">不想跑精靈：用 <code>02_程式/排程/網路門市訂單巡檢_0940.xml</code>，把裡面的【貼上執行URL】換掉 → 工作排程器右側「匯入工作…」。已預設週一～五 09:40、只在登入時執行。</p></div>
+        <div><h4>⏱ 升級成一天三班</h4><p class="sc-d">在同一個工作「觸發程序」再新增兩組：<b>13:40</b>、<b>16:40</b>。三班都落在 40–54 分空窗內。注意：流程還在跑時再觸發，不會重複執行。</p></div>
+      </div>
+    </section>
+
+    <!-- View 4: 卡關與解法 -->
+    <section class="issue-view" id="issueView" aria-label="卡關與解法">
+      <div class="cv-lead">
+        <h2>一路<b>卡關與解法</b></h2>
+        <p>從 11 月開始做到上線前，實際遇到的問題、怎麼解，以及現在還沒解完的部分。依卡關紀錄資料夾與流程匯出檔整理。</p>
+      </div>
+      <div class="iv-stats" id="ivStats"></div>
+      <div class="iv-h3">卡關時間軸</div>
+      <div class="iv-timeline" id="ivTimeline"></div>
+      <div class="iv-h3">問題 × 解法</div>
+      <div class="iv-grid" id="ivGrid"></div>
+      <div class="iv-h3">關鍵防撞：避開後台 SA 排程</div>
+      <div class="sa-box">
+        <p class="sa-lead">後台 SA 排程每小時 06、16、26、36、56 分啟動、每次約跑 2 分鐘。成單後取消若剛好撞上，會一半成功一半失敗。所以啟動時間選在 <b>XX:40</b>，取消約落在 <b>XX:51</b>，正好在 40～54 分的無 SA 空窗內。</p>
+        <div class="sa-bar" id="saBar"></div>
+        <div class="sa-ticks" id="saTicks"></div>
+        <div class="sa-pins" id="saPins"></div>
+        <div class="sa-legend">
+          <span><i style="background:#222"></i>SA 執行中</span>
+          <span><i style="background:#F6C9BE"></i>危險區間（動態安全閥會再等 60 秒）</span>
+          <span><i style="background:#DDF2E5;border:2px solid #1E7B4B"></i>無 SA 空窗 40–54 分</span>
+        </div>
+        <p class="iv-src">第二層防護「動態安全閥」：取消前先等 600 秒，再看當下分鐘數，落在危險區間就每 60 秒重查，確認安全才取消。資料來源：03_素材/04_腳本與規格 技術規格。</p>
+      </div>
+    </section>
+
+    <!-- View 3: 程式碼分享 -->
+    <section class="code-view" id="codeView" aria-label="程式碼分享">
+      <div class="cv-intro">
+        <div class="cv-lead">
+          <h2>PAD 流程<b>程式碼分享</b></h2>
+          <p>Power Automate Desktop 匯出的流程腳本，依實際執行順序排列。每張卡片附重點寫法，程式碼可一鍵複製；貼回 PAD 設計器後，UI 元素需在該電腦重新擷取一次。</p>
+        </div>
+        <div class="cv-mask"><strong>已遮蔽</strong>：姓名、身分證、健保卡號、生日、手機、Email、地址、後台帳密與後台網址，以【 】標示，紅底字即遮蔽處。使用時換成自己的測試資料。</div>
+      </div>
+      <div class="cv-map" id="cvMap"></div>
+      <div class="cv-side" id="cvSide"></div>
+      <div id="cvCards"></div>
+    </section>
+
+
+    <!-- Poster Footer Area (UNIQLO Side-by-Side Layout) -->
+    <footer class="poster-footer">
+      <div class="footer-left">
+        <h2 class="footer-headline">每日自動巡檢，09:40 電腦開機、已登入、不鎖螢幕</h2>
+        <p class="footer-subnote">
+          <strong>Power Automate Cloud 排程（09:40 / 13:40 / 16:40）× Desktop 實機自動化</strong><br>
+          後續可無縫串接 Teams / Email 異常即時告警，當任何一班測試未通過時自動發送截圖通知維運人員。
+        </p>
+      </div>
+
+      <div class="footer-right">
+        <!-- Twin Brick-Red Square Emblem -->
+        <div class="twin-emblem" onclick="openFold()" title="展開 9 大核心亮點">
+          <div class="emblem-cell">RPA</div>
+          <div class="emblem-cell">PAD</div>
+          <div class="emblem-cell">AUTO</div>
+          <div class="emblem-cell">100%</div>
+        </div>
+
+        <!-- Interactive SVG QR Code -->
+        <div class="qr-trigger" onclick="openFold()" role="button" tabindex="0" aria-label="展開 9 大核心亮點" title="展開 9 大核心亮點">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="6" y="6" width="28" height="28" stroke="#222222" stroke-width="6"/>
+            <rect x="14" y="14" width="12" height="12" fill="#222222"/>
+            <rect x="66" y="6" width="28" height="28" stroke="#222222" stroke-width="6"/>
+            <rect x="74" y="14" width="12" height="12" fill="#222222"/>
+            <rect x="6" y="66" width="28" height="28" stroke="#222222" stroke-width="6"/>
+            <rect x="14" y="74" width="12" height="12" fill="#222222"/>
+            <g fill="#222222">
+              <rect x="42" y="8" width="6" height="6"/><rect x="52" y="8" width="6" height="12"/>
+              <rect x="42" y="20" width="6" height="14"/><rect x="42" y="42" width="14" height="14" fill="#C23B22"/>
+              <rect x="8" y="42" width="12" height="6"/><rect x="26" y="42" width="8" height="14"/>
+              <rect x="14" y="52" width="6" height="6"/><rect x="64" y="42" width="12" height="6"/>
+              <rect x="82" y="42" width="12" height="12"/><rect x="64" y="54" width="6" height="14"/>
+              <rect x="42" y="64" width="12" height="6"/><rect x="42" y="76" width="6" height="18"/>
+              <rect x="54" y="72" width="14" height="6"/><rect x="76" y="68" width="18" height="6"/>
+              <rect x="70" y="80" width="10" height="14"/><rect x="86" y="82" width="8" height="12"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Deep-Dive Modal Dialog -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-head-info">
+          <div class="modal-num-box" id="modalNum">1</div>
+          <h3 class="modal-title" id="modalTitle">標題</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal()" aria-label="關閉視窗">×</button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-foot" id="modalFoot">
+        <button class="nav-step-btn" onclick="navigateCard(-1)">← 上一格</button>
+        <span style="font-size:12.5px;font-weight:800;color:#5A5A5A;" id="modalCounter">1 / 9</span>
+        <button class="nav-step-btn" onclick="navigateCard(1)">下一格 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div class="toast-msg" id="toastMsg">已複製分享摘要至剪貼簿！</div>
+
+  <script>
+    // Custom Dual-Color (Terracotta #C23B22 + Charcoal #222222) Hand-Drawn Japanese SVGs for Cards 1~9
+    const cardSvgs = [
+      // 1. Pre-parameters Auto Selection (Robot arm/cursor selecting dropdown)
+      `<svg viewBox="0 0 180 118" fill="none">
+        <!-- Browser Window -->
+        <rect x="18" y="14" width="108" height="84" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.6"/>
+        <line x1="18" y1="30" x2="126" y2="30" stroke="#222222" stroke-width="2.2"/>
+        <circle cx="28" cy="22" r="2.5" fill="#C23B22"/><circle cx="36" cy="22" r="2.5" fill="#222222"/><circle cx="44" cy="22" r="2.5" fill="#222222"/>
+        <!-- Dropdown Box -->
+        <rect x="28" y="38" width="88" height="16" rx="4" fill="#FDF6F4" stroke="#222222" stroke-width="2.2"/>
+        <line x1="35" y1="46" x2="86" y2="46" stroke="#222222" stroke-width="2.2" stroke-linecap="round"/>
+        <polygon points="103,44 111,44 107,50" fill="#C23B22"/>
+        <!-- Expanded Dropdown Menu -->
+        <rect x="28" y="54" width="88" height="36" rx="4" fill="#FFFFFF" stroke="#222222" stroke-width="2.2"/>
+        <rect x="31" y="57" width="82" height="14" rx="2" fill="#C23B22"/>
+        <path d="M36 64L39 67L45 61" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="50" y1="64" x2="96" y2="64" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="36" y1="80" x2="82" y2="80" stroke="#222222" stroke-width="2" stroke-linecap="round"/>
+        <!-- Robot Arm & Pointer -->
+        <path d="M164 26L142 46L122 64" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="142" cy="46" r="6" fill="#C23B22" stroke="#222222" stroke-width="2.2"/>
+        <polygon points="108,63 125,68 118,73 122,82 117,84 113,75 107,80" fill="#FFFFFF" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>`,
+
+      // 2. Seamless OTP Verification (Phone SMS -> Desktop Login)
+      `<svg viewBox="0 0 180 118" fill="none">
+        <!-- Smartphone -->
+        <rect x="16" y="18" width="46" height="82" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.6"/>
+        <line x1="34" y1="25" x2="44" y2="25" stroke="#222222" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- SMS Bubble -->
+        <rect x="22" y="34" width="34" height="22" rx="4" fill="#C23B22" stroke="#222222" stroke-width="2"/>
+        <text x="39" y="48" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900" font-family="monospace">8492</text>
+        <circle cx="39" cy="88" r="3" stroke="#222222" stroke-width="2"/>
+        <!-- Transfer Arrow -->
+        <path d="M68 48H86" stroke="#C23B22" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+        <polygon points="84,42 94,48 84,54" fill="#C23B22"/>
+        <!-- Desktop Login Box -->
+        <rect x="96" y="22" width="68" height="72" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.6"/>
+        <circle cx="130" cy="40" r="9" fill="#FDF6F4" stroke="#222222" stroke-width="2.2"/>
+        <path d="M126 40V36C126 33.8 134 33.8 134 36V40" stroke="#C23B22" stroke-width="2.2"/>
+        <!-- OTP Input Slots -->
+        <rect x="105" y="55" width="50" height="16" rx="4" fill="#FDF6F4" stroke="#222222" stroke-width="2"/>
+        <text x="130" y="66" text-anchor="middle" fill="#222222" font-size="9.5" font-weight="900" font-family="monospace">8 4 9 2</text>
+        <!-- Login Button -->
+        <rect x="112" y="76" width="36" height="11" rx="5.5" fill="#C23B22"/>
+      </svg>`,
+
+      // 3. Test Order Created & Email Sent
+      `<svg viewBox="0 0 180 118" fill="none">
+        <!-- Order Receipt -->
+        <path d="M24 16H90V98L82 93L74 98L66 93L58 98L50 93L42 98L34 93L24 98V16Z" fill="#FFFFFF" stroke="#222222" stroke-width="2.6" stroke-linejoin="round"/>
+        <line x1="34" y1="30" x2="72" y2="30" stroke="#222222" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="34" y1="42" x2="80" y2="42" stroke="#222222" stroke-width="2" stroke-linecap="round"/>
+        <line x1="34" y1="53" x2="64" y2="53" stroke="#222222" stroke-width="2" stroke-linecap="round"/>
+        <!-- Stamp -->
+        <circle cx="66" cy="72" r="14" fill="#FDF6F4" stroke="#C23B22" stroke-width="2.5"/>
+        <path d="M60 72L64 76L73 67" stroke="#C23B22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Flying Envelope -->
+        <path d="M92 46L106 42M88 58L102 56" stroke="#C23B22" stroke-width="2.4" stroke-linecap="round"/>
+        <g transform="rotate(-10 134 54)">
+          <rect x="108" y="34" width="52" height="36" rx="5" fill="#C23B22" stroke="#222222" stroke-width="2.5"/>
+          <path d="M110 36L134 54L158 36" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>`,
+
+      // 4. 7 Modular Subflows + Cloud & Desktop Dual Engine
+      `<svg viewBox="0 0 180 118" fill="none">
+        <!-- Cloud Top -->
+        <path d="M52 38H126C134 38 140 32 140 25C140 18 134 13 127 13C124 7 116 4 109 7C103 3 93 4 89 11C82 10 75 15 75 22C67 22 62 28 62 34" fill="#FDF6F4" stroke="#222222" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="101" y="29" text-anchor="middle" fill="#C23B22" font-size="9" font-weight="900">CLOUD</text>
+        <!-- Connecting Line -->
+        <line x1="90" y1="38" x2="90" y2="52" stroke="#222222" stroke-width="2.4"/>
+        <!-- 7 Modular Blocks (4 top + 3 bottom) -->
+        <g stroke="#222222" stroke-width="2.2">
+          <rect x="20" y="52" width="32" height="22" rx="5" fill="#C23B22"/>
+          <rect x="56" y="52" width="32" height="22" rx="5" fill="#FFFFFF"/>
+          <rect x="92" y="52" width="32" height="22" rx="5" fill="#FFFFFF"/>
+          <rect x="128" y="52" width="32" height="22" rx="5" fill="#C23B22"/>
+          <rect x="38" y="80" width="32" height="22" rx="5" fill="#FFFFFF"/>
+          <rect x="74" y="80" width="32" height="22" rx="5" fill="#C23B22"/>
+          <rect x="110" y="80" width="32" height="22" rx="5" fill="#FFFFFF"/>
+        </g>
+        <text x="36" y="66" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="900">Main</text>
+        <text x="72" y="66" text-anchor="middle" fill="#222222" font-size="8" font-weight="900">選單</text>
+        <text x="108" y="66" text-anchor="middle" fill="#222222" font-size="8" font-weight="900">OTP</text>
+        <text x="144" y="66" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="900">寄單</text>
+        <text x="54" y="94" text-anchor="middle" fill="#222222" font-size="8" font-weight="900">等待</text>
+        <text x="90" y="94" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="900">退單</text>
+        <text x="126" y="94" text-anchor="middle" fill="#222222" font-size="8" font-weight="900">通知</text>
+      </svg>`,
+
+      // 5. Avoid SA Schedule Collision (Clock with 06/16/26/36/56 Red Zones & 40-54 Safe Window)
+      `<svg viewBox="0 0 180 118" fill="none">
+        <!-- Clock Outer -->
+        <circle cx="72" cy="59" r="44" fill="#FFFFFF" stroke="#222222" stroke-width="2.8"/>
+        <!-- 40-54 Safe Green/White Highlight Sector (approx 240deg to 324deg) -->
+        <path d="M72 59L37 78A40 40 0 0 1 48 27Z" fill="#FDF6F4" stroke="#C23B22" stroke-width="2"/>
+        <!-- Danger SA Red Dots at 06, 16, 26, 36, 56 min -->
+        <circle cx="94" cy="26" r="4" fill="#C23B22"/>
+        <circle cx="109" cy="55" r="4" fill="#C23B22"/>
+        <circle cx="90" cy="94" r="4" fill="#C23B22"/>
+        <circle cx="52" cy="94" r="4" fill="#C23B22"/>
+        <circle cx="58" cy="23" r="4" fill="#C23B22"/>
+        <!-- Clock Hand pointing to 45 min (Safe Zone) -->
+        <line x1="72" y1="59" x2="43" y2="52" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="72" y1="59" x2="72" y2="36" stroke="#222222" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="72" cy="59" r="4" fill="#C23B22"/>
+        <!-- Legend Tags on Right -->
+        <rect x="124" y="28" width="46" height="24" rx="6" fill="#C23B22" stroke="#222222" stroke-width="2"/>
+        <text x="147" y="43" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="900">SA 避讓</text>
+        <rect x="124" y="62" width="46" height="28" rx="6" fill="#FFFFFF" stroke="#222222" stroke-width="2"/>
+        <text x="147" y="75" text-anchor="middle" fill="#C23B22" font-size="8.5" font-weight="900">40~54</text>
+        <text x="147" y="85" text-anchor="middle" fill="#222222" font-size="8" font-weight="800">黃金空窗</text>
+      </svg>`,
+
+      // 6. Dynamic Minute Safety Valve (Robot with Shield & Hourglass Wait 60s)
+      `<svg viewBox="0 0 180 118" fill="none">
+        <!-- Cute Robot -->
+        <line x1="56" y1="12" x2="56" y2="22" stroke="#222222" stroke-width="2.5"/>
+        <circle cx="56" cy="10" r="3.5" fill="#C23B22"/>
+        <rect x="34" y="22" width="44" height="30" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+        <circle cx="46" cy="37" r="3" fill="#222222"/><circle cx="66" cy="37" r="3" fill="#222222"/>
+        <path d="M51 44H61" stroke="#C23B22" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="38" y="56" width="36" height="34" rx="6" fill="#FDF6F4" stroke="#222222" stroke-width="2.5"/>
+        <!-- Safety Shield -->
+        <path d="M74 44L98 36L122 44V66C122 83 98 96 98 96C98 96 74 83 74 66V44Z" fill="#C23B22" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M89 64L95 70L108 56" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Hourglass 60s Badge -->
+        <rect x="128" y="34" width="38" height="48" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.2"/>
+        <path d="M138 42H156L147 53L156 64H138L147 53L138 42Z" fill="#FDF6F4" stroke="#222222" stroke-width="2" stroke-linejoin="round"/>
+        <text x="147" y="76" text-anchor="middle" fill="#C23B22" font-size="9" font-weight="900">60s</text>
+      </svg>`,
+
+      // 7. Auto Back-Office Cancel Form (Steps 18-21)
+      `<svg viewBox="0 0 180 118" fill="none">
+        <!-- Back-Office Browser -->
+        <rect x="20" y="14" width="140" height="88" rx="9" fill="#FFFFFF" stroke="#222222" stroke-width="2.6"/>
+        <line x1="20" y1="30" x2="160" y2="30" stroke="#222222" stroke-width="2.2"/>
+        <text x="32" y="25" fill="#222222" font-size="8.5" font-weight="900">STEP 18 - 21 後台退單</text>
+        <!-- Textarea Input -->
+        <rect x="32" y="38" width="116" height="24" rx="5" fill="#FDF6F4" stroke="#222222" stroke-width="2.2"/>
+        <text x="42" y="54" fill="#222222" font-size="11" font-weight="900">測試訂單</text>
+        <line x1="90" y1="43" x2="90" y2="57" stroke="#C23B22" stroke-width="2.2"/>
+        <!-- Confirm Update Button -->
+        <rect x="32" y="70" width="66" height="22" rx="6" fill="#C23B22" stroke="#222222" stroke-width="2.2"/>
+        <text x="65" y="84" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900">確認更新</text>
+        <!-- Secondary Confirm Popup Badge -->
+        <rect x="104" y="68" width="44" height="24" rx="6" fill="#FFFFFF" stroke="#222222" stroke-width="2.2"/>
+        <text x="126" y="83" text-anchor="middle" fill="#C23B22" font-size="9" font-weight="900">確定 ×2</text>
+      </svg>`,
+
+      // 8. Timestamp Written to Excel C2 (Steps 23-27)
+      `<svg viewBox="0 0 180 118" fill="none">
+        <!-- Timestamp Pill Top -->
+        <rect x="18" y="14" width="144" height="24" rx="12" fill="#FDF6F4" stroke="#222222" stroke-width="2.2"/>
+        <circle cx="32" cy="26" r="6" fill="#C23B22"/>
+        <text x="95" y="29" text-anchor="middle" fill="#222222" font-size="8.5" font-weight="900" font-family="monospace">yyyy/MM/dd HH:mm:ss</text>
+        <!-- Down Arrow -->
+        <path d="M90 38V48" stroke="#C23B22" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Excel Grid -->
+        <rect x="26" y="48" width="128" height="54" rx="6" fill="#FFFFFF" stroke="#222222" stroke-width="2.5"/>
+        <line x1="26" y1="66" x2="154" y2="66" stroke="#222222" stroke-width="2"/>
+        <line x1="26" y1="84" x2="154" y2="84" stroke="#222222" stroke-width="2"/>
+        <line x1="58" y1="48" x2="58" y2="102" stroke="#222222" stroke-width="2"/>
+        <line x1="96" y1="48" x2="96" y2="102" stroke="#222222" stroke-width="2"/>
+        <text x="42" y="60" text-anchor="middle" fill="#222222" font-size="9" font-weight="900">A</text>
+        <text x="77" y="60" text-anchor="middle" fill="#222222" font-size="9" font-weight="900">B</text>
+        <text x="125" y="60" text-anchor="middle" fill="#C23B22" font-size="9" font-weight="900">C (目標欄)</text>
+        <!-- Highlighted C2 Cell -->
+        <rect x="97" y="67" width="56" height="16" fill="#C23B22"/>
+        <text x="125" y="78" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="900">C2 寫入完成</text>
+      </svg>`,
+
+      // 9. 3 Daily Runs + Zero Collision + 100% Accuracy
+      `<svg viewBox="0 0 180 118" fill="none">
+        <!-- 3 Schedule Slots -->
+        <g stroke="#222222" stroke-width="2.2">
+          <rect x="18" y="18" width="84" height="22" rx="6" fill="#FFFFFF"/>
+          <rect x="18" y="46" width="84" height="22" rx="6" fill="#FFFFFF"/>
+          <rect x="18" y="74" width="84" height="22" rx="6" fill="#FFFFFF"/>
+        </g>
+        <text x="50" y="33" text-anchor="middle" fill="#222222" font-size="10" font-weight="900" font-family="monospace">09:40</text>
+        <text x="50" y="61" text-anchor="middle" fill="#222222" font-size="10" font-weight="900" font-family="monospace">13:40</text>
+        <text x="50" y="89" text-anchor="middle" fill="#222222" font-size="10" font-weight="900" font-family="monospace">16:40</text>
+        <!-- Checkmarks -->
+        <path d="M82 29L86 33L93 25" stroke="#C23B22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M82 57L86 61L93 53" stroke="#C23B22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M82 85L86 89L93 81" stroke="#C23B22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- 100% Medal Badge -->
+        <circle cx="138" cy="52" r="26" fill="#C23B22" stroke="#222222" stroke-width="2.6"/>
+        <text x="138" y="50" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">100%</text>
+        <text x="138" y="62" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800">零衝突</text>
+        <path d="M128 76L122 98L138 90L154 98L148 76" fill="#FDF6F4" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>`
+    ];
+
+    // Complete 9-Grid Data mapped 1-to-1 with PPT Slides 1~6
+    const gridItems = [
+      {
+        num: "1",
+        title: `前置參數<span class="hl">自動選</span><br>下拉選單一次載入`,
+        pptRef: "對應 PPT 第 2 頁｜WORKFLOW STEP 01",
+        desc: "自動化機器人啟動後，自動讀取並載入網頁下拉選單的預設商品與方案條件配置，徹底取代過去測試人員每次手動逐一勾選表單欄位的重複作業。",
+        tech: `<strong>對應子流程：</strong><span class="code-pill">Main</span> → <span class="code-pill">下拉選單-all</span><br>確保每次測試基準參數 100% 一致，不會因人工誤點而影響測試結果。`
+      },
+      {
+        num: "2",
+        title: `<span class="hl">OTP 驗證</span>無縫接<br>自動讀取填入登入`,
+        pptRef: "對應 PPT 第 2 頁｜WORKFLOW STEP 02",
+        desc: "串接驗證碼自動讀取與填入邏輯，機器人無需等待人工查看手機簡訊輸入 OTP，自動完成前台網路門市帳號的雙因子登入驗證。",
+        tech: `<strong>對應子流程：</strong><span class="code-pill">OTP提醒輸入後續</span><br>成功打通登入安全關卡，實現從開啟網頁到建單的無人值守銜接。`
+      },
+      {
+        num: "3",
+        title: `測試<span class="hl">建單並寄信</span><br>擷取單號即時通知`,
+        pptRef: "對應 PPT 第 2 頁｜WORKFLOW STEP 03",
+        desc: "機器人在前台完成測試訂單建立後，自動擷取系統產生的訂單編號，並透過電子郵件自動發信通知相關維運與測試人員。",
+        tech: `<strong>對應子流程：</strong><span class="code-pill">訂單編號寄出</span><br>即時保留測試單號憑證，方便後續追蹤派單狀態與稽核紀錄。`
+      },
+      {
+        num: "4",
+        title: `<span class="hl">7 大子流程</span>模組<br>雲端＋桌面雙引擎`,
+        pptRef: "對應 PPT 第 3 頁｜DEMO & ARCHITECTURE",
+        desc: "結合 Power Automate Cloud 雲端排程喚醒與 Desktop 桌面機器人實機操作，並將腳本拆分為 7 個獨立子流程，結構清晰、易於維護與除錯。",
+        tech: `<strong>7 大模組清單：</strong><span class="code-pill">Main</span>、<span class="code-pill">下拉選單-all</span>、<span class="code-pill">OTP提醒輸入後續</span>、<span class="code-pill">訂單編號寄出</span>、<span class="code-pill">後台取消訂單</span>、<span class="code-pill">後台取消訂單-寄信通知</span> 等。`
+      },
+      {
+        num: "5",
+        title: `避開 <span class="hl">SA 排程</span>撞車<br>鎖定 40~54 黃金空窗`,
+        pptRef: "對應 PPT 第 5 頁｜痛點解析與防護一",
+        desc: "後台產生 SA 排程固定於每小時 06、16、26、36、56 分啟動（約跑 2 分鐘）。透過 Cloud 排程設定每日 09:40、13:40、16:40 啟動，使成單 10 分鐘後的取消動作（XX:51）精準落在 40～54 分長達 15 分鐘的無 SA 黃金空窗！",
+        tech: `<strong>防護一（觸發分流）：</strong>設定於每日 <span class="code-pill">09:40</span>、<span class="code-pill">13:40</span>、<span class="code-pill">16:40</span> 自動啟動，從源頭避開資料同時更新衝突。`,
+        hasSimulator: true
+      },
+      {
+        num: "6",
+        title: `動態<span class="hl">分鐘安全閥</span><br>遇危險自動等 60 秒`,
+        pptRef: "對應 PPT 第 5 頁｜雙重保險防護二",
+        desc: "寫入子流程「步驟 18 取消單之前」作為動態雙重保險：成單後先 Wait 600 秒等待派單，接著抓取當下分鐘數，只要落在 SA 危險緩衝區間（05~09、15~19、25~29、35~39、55~59 分），就自動暫停 60 秒並重新檢查，確認安全才放行！",
+        tech: `<strong>防護二（動態防撞邏輯）：</strong>徹底解決過去因同時寫入資料導致「一半成功一半失敗、重做卡住」的痛點。`,
+        hasSimulator: true
+      },
+      {
+        num: "7",
+        title: `成單 <span class="hl">10 分鐘</span>派單<br>後台自動填註取消`,
+        pptRef: "對應 PPT 第 4 頁｜腳本步驟 18 - 21",
+        desc: "配合網路門市「成單 10 分鐘後開始派單」規則並通過防撞安全檢查後，機器人自動在後台網頁 Text area 欄位模擬輸入「測試訂單」備註，並依序點擊「確認更新」與兩層「確定」彈窗完成退單。",
+        tech: `<strong>對應截圖動作：</strong>步驟 18 <span class="code-pill">填入網頁上的文字欄位 ('測試訂單')</span> → 步驟 19~21 依序按下 <span class="code-pill">確認更新</span> 與兩次 <span class="code-pill">確定</span> 按鈕。`
+      },
+      {
+        num: "8",
+        title: `精準時間<span class="hl">寫 Excel</span><br>自動存檔完整歸檔`,
+        pptRef: "對應 PPT 第 4 頁｜腳本步驟 23 - 27",
+        desc: "後台確認退單完成後，立即擷取系統目前日期時間並轉換為標準文字格式，自動啟動 Excel 開啟指定報表檔案，精準寫入「欄 C / 列 2」儲存格後存檔關閉。",
+        tech: `<strong>對應變數與步驟：</strong>取得時間存至 <span class="code-pill">CancelDateTime</span> → 格式化為 <span class="code-pill">yyyy/MM/dd HH:mm:ss</span> 存至 <span class="code-pill">CancelTime</span> → 寫入 <span class="code-pill">ExcelInstance</span> 的 <span class="code-pill">C2</span> 儲存格。`
+      },
+      {
+        num: "9",
+        title: `每日 <span class="hl">3 班零衝突</span><br>100% 報表準確率`,
+        pptRef: "對應 PPT 第 6 頁｜SUMMARY & IMPACT",
+        desc: "導入後達成「每日 3 班全自動定時巡檢」、「0 次資料鎖定與卡死衝突」、「100% 報表紀錄準確率」，完整保留每次測試稽核軌跡，大幅釋放維運人力時間。",
+        tech: `<strong>後續擴展方向：</strong>可進一步串接 <span class="code-pill">Teams</span> / <span class="code-pill">Email</span> 異常即時告警，當任何一班測試未通過時自動發送截圖通知維運人員。`
+      }
+    ];
+
+    // 6-Slide Presentation Overview Data
+    const pptSlides = [
+      {
+        page: "第 1 頁｜封面總覽",
+        title: "RPA 流程自動化實戰分享 — 網路門市訂單自動化流程",
+        body: "全自動建單 × 動態 SA 排程防撞機制 × 每日定時巡檢與報表歸檔。結合 Power Automate Cloud 排程與 Desktop 實機執行，提供雙重防撞保護，精準避開每小時 SA 排程並實現每日 3 時段全自動巡檢。"
+      },
+      {
+        page: "第 2 頁｜WORKFLOW OVERVIEW",
+        title: "第一頁：訂單成立工作流（四大端到端閉環步驟）",
+        bullets: [
+          "STEP 01 前置參數選擇：自動載入下拉選單設定，完成商品與方案條件配置。",
+          "STEP 02 OTP 驗證接續：自動讀取並填入驗證碼，無縫完成帳號登入驗證。",
+          "STEP 03 訂單建立與寄出：建立測試訂單並擷取單號，自動發信通知相關人員。",
+          "STEP 04 後台取消與紀錄：成單 10 分鐘派單後取消，寫入時間戳記至 Excel 報表。"
+        ]
+      },
+      {
+        page: "第 3 頁｜DEMO & ARCHITECTURE",
+        title: "第二頁：工具流程與影片分享（約 2 分 30 秒實機操作實錄）",
+        bullets: [
+          "Cloud 雲端定時觸發：設定 Recurrence 排程，每日自動於 3 個指定時段喚醒桌面機器人，無需人工點擊。",
+          "Desktop 網頁與桌面操作：透過瀏覽器自動化模擬輸入「測試訂單」與按鈕點擊，穩定處理多層確認視窗。",
+          "7 大子流程模組化設計：拆分為 Main、下拉選單、OTP 接續、單號寄出、後台取消與寄信通知，易於維護除錯。"
+        ]
+      },
+      {
+        page: "第 4 頁｜SCRIPT DEEP-DIVE",
+        title: "第三頁：後台取消訂單與時間紀錄腳本解析（步驟 18～27）",
+        bullets: [
+          "步驟 18 - 21｜後台網頁自動取消：模擬輸入 Text area 填入「測試訂單」備註，依序點擊「確認更新」與兩層「確定」彈窗完成退單。",
+          "步驟 23 - 24｜精準時間戳記轉換：取得系統目前日期時間（CancelDateTime），格式化為 yyyy/MM/dd HH:mm:ss 文字（CancelTime）。",
+          "步驟 25 - 27｜Excel 報表自動歸檔：啟動既有 Excel 檔案並建立執行個體（ExcelInstance），將 CancelTime 精準寫入「欄 C / 列 2」後存檔關閉。"
+        ]
+      },
+      {
+        page: "第 5 頁｜CONCURRENCY PROTECTION",
+        title: "第四頁：SA 排程防撞設計與每日 3 次觸發策略",
+        bullets: [
+          "痛點解析：後台 SA 排程固定於每小時 06、16、26、36、56 分啟動（約 2 分鐘）；成單 10 分鐘後派單並取消，若同時更新資料會導致一半成功一半失敗、重做卡住。",
+          "防護一｜每日 3 個黃金時段自動觸發：上午 09:40、下午 13:40、傍晚 16:40 啟動，取消時間（XX:51）精準落在 40～54 分長達 15 分鐘的無 SA 黃金空窗。",
+          "防護二｜腳本內建動態分鐘數安全閥：寫在步驟 18 取消單之前，先 Wait 600 秒，若當下分鐘數落在危險區（05-09/15-19/25-29/35-39/55-59 分），自動 Wait 60 秒重新檢查。"
+        ]
+      },
+      {
+        page: "第 6 頁｜SUMMARY & IMPACT",
+        title: "第五頁：自動化導入效益與總結",
+        bullets: [
+          "3 班 / 日全自動定時巡檢：早、中、晚固定自動執行，取代人工重複下單與退單。",
+          "0 次衝突資料鎖定與卡死：雙重時間防撞保護機制，徹底解決 SA 排程重疊問題。",
+          "100% 報表紀錄準確率：精準擷取系統時間寫入 Excel，完整保留每次測試稽核軌跡。",
+          "後續擴展方向：可進一步串接 Teams / Email 異常即時告警，當任何一班測試未通過時自動發送截圖通知維運人員。"
+        ]
+      }
+    ];
+
+    let activeCardIndex = 0;
+
+    // Render 3x3 Grid
+    function initGrid() {
+      const gridContainer = document.getElementById('nineGrid');
+      gridContainer.innerHTML = gridItems.map((item, idx) => `
+        <article class="grid-card" onclick="openCardModal(${idx})" role="button" tabindex="0" aria-label="第 ${item.num} 格詳情">
+          <div class="card-header">
+            <span class="card-number">${item.num}</span>
+            <h2 class="card-title">${item.title}</h2>
+          </div>
+          <div class="card-svg-wrap">
+            ${cardSvgs[idx]}
+          </div>
+          <span class="hover-pill">點擊看簡報詳解 ↗</span>
+        </article>
+      `).join('');
+    }
+
+    // Render 6-Slide View
+    function initSlidesView() {
+      const slidesContainer = document.getElementById('slidesView');
+      slidesContainer.innerHTML = pptSlides.map(slide => `
+        <article class="slide-panel">
+          <div class="slide-panel-head">
+            <span class="slide-tag">${slide.page}</span>
+          </div>
+          <h3 class="slide-panel-title">${slide.title}</h3>
+          <div class="slide-panel-body">
+            ${slide.body ? `<p>${slide.body}</p>` : ''}
+            ${slide.bullets ? `<ul>${slide.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Switch Between Poster Nine-Grid and 6-Slide Overview
+    function switchView(mode) {
+      const map = { grid: 'tabGrid', code: 'tabCode', issues: 'tabIssues', schedule: 'tabSched' };
+      Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle('active', k === mode));
+      document.getElementById('gridFold').style.display = mode === 'grid' ? '' : 'none';
+            document.getElementById('codeView').classList.toggle('active', mode === 'code');
+      document.getElementById('issueView').classList.toggle('active', mode === 'issues');
+      document.getElementById('schedView').classList.toggle('active', mode === 'schedule');
+      document.getElementById('nowStage').style.display = ['code', 'issues', 'schedule'].includes(mode) ? 'none' : '';
+      try { history.replaceState(null, '', mode === 'grid' ? location.pathname : '#' + mode); } catch (e) {}
+    }
+
+    // Open Modal for Card 1~9
+    function openCardModal(index) {
+      activeCardIndex = index;
+      const item = gridItems[index];
+      document.getElementById('modalNum').textContent = item.num;
+      document.getElementById('modalTitle').innerHTML = item.title.replace(/<br\s*\/?>/gi, ' ');
+      document.getElementById('modalCounter').textContent = `${index + 1} / 9`;
+      document.getElementById('modalFoot').style.display = 'flex';
+
+      let bodyHtml = `
+        <span class="ppt-ref-badge">${item.pptRef}</span>
+        <p class="modal-desc">${item.desc}</p>
+        <div class="tech-detail-card">${item.tech}</div>
+      `;
+
+      // Add Interactive SA Collision Simulator for Cards 5 & 6
+      if (item.hasSimulator) {
+        bodyHtml += `
+          <div class="simulator-box">
+            <div class="sim-header">
+              <span class="sim-label">⏱ SA 排程防撞安全閥互動模擬器</span>
+              <span class="sim-minute-display" id="simMinuteBadge">目前分鐘數：XX:51</span>
+            </div>
+            <p style="font-size:12.5px;color:#5A5A5A;margin-bottom:6px;">
+              拖拉滑桿或點選預設時段，測試機器人準備執行取消單時的判斷結果：
+            </p>
+            <input type="range" min="0" max="59" value="51" class="sim-slider" id="simSlider" oninput="updateSimulator(this.value)" />
+            <div class="sim-presets">
+              <button type="button" class="preset-chip" onclick="setSimMinute(51)">XX:51 (黃金空窗)</button>
+              <button type="button" class="preset-chip" onclick="setSimMinute(6)">XX:06 (撞上 SA)</button>
+              <button type="button" class="preset-chip" onclick="setSimMinute(27)">XX:27 (緩衝危險區)</button>
+              <button type="button" class="preset-chip" onclick="setSimMinute(45)">XX:45 (安全區)</button>
+            </div>
+            <div class="sim-result safe" id="simResult"></div>
+          </div>
+        `;
+      }
+
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      if (item.hasSimulator) {
+        updateSimulator(51);
+      }
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    // Simulator Logic (Checks Danger Zones: 05-09, 15-19, 25-29, 35-39, 55-59)
+    function setSimMinute(min) {
+      const slider = document.getElementById('simSlider');
+      if (slider) {
+        slider.value = min;
+        updateSimulator(min);
+      }
+    }
+
+    function updateSimulator(val) {
+      const min = parseInt(val, 10);
+      const padded = String(min).padStart(2, '0');
+      const badge = document.getElementById('simMinuteBadge');
+      const result = document.getElementById('simResult');
+      if (!badge || !result) return;
+
+      badge.textContent = `目前分鐘數：XX:${padded}`;
+
+      const isDanger =
+        (min >= 5 && min <= 9) ||
+        (min >= 15 && min <= 19) ||
+        (min >= 25 && min <= 29) ||
+        (min >= 35 && min <= 39) ||
+        (min >= 55 && min <= 59);
+
+      const isGolden = min >= 40 && min <= 54;
+
+      if (isDanger) {
+        result.className = 'sim-result danger';
+        result.innerHTML = `🛑 <strong>觸發動態安全閥！</strong><br>XX:${padded} 落入後台 SA 排程更新危險區（每小時 06/16/26/36/56 分前後緩衝），機器人自動執行 <strong>Wait 60 秒</strong> 暫停等待，避免資料寫入衝突！`;
+      } else if (isGolden) {
+        result.className = 'sim-result safe';
+        result.innerHTML = `✅ <strong>黃金無衝突空窗（40～54 分）直接放行！</strong><br>此區間長達 15 分鐘無任何 SA 排程啟動，機器人立即進入步驟 18 填入「測試訂單」並完成退單歸檔。`;
+      } else {
+        result.className = 'sim-result safe';
+        result.innerHTML = `✅ <strong>安全區間直接放行！</strong><br>XX:${padded} 未與 SA 排程重疊，安全閥檢查通過，立即執行後台取消訂單與 Excel 寫入。`;
+      }
+    }
+
+    // Open Full 6-Slide & Script Summary Modal (from QR Code or Twin Emblem)
+    function openOverviewModal() {
+      document.getElementById('modalNum').textContent = "PPT";
+      document.getElementById('modalTitle').textContent = "完整簡報 6 頁分鏡＆實機步驟詳解";
+      document.getElementById('modalFoot').style.display = 'none';
+
+      document.getElementById('modalBody').innerHTML = `
+        <span class="ppt-ref-badge">網路門市訂單自動化流程 — 完整簡報大綱</span>
+        ${pptSlides.map(s => `
+          <div class="tech-detail-card" style="margin-bottom:12px;">
+            <strong>${s.page}｜${s.title}</strong><br>
+            ${s.body ? `<span style="font-size:13.5px;color:#333;">${s.body}</span>` : ''}
+            ${s.bullets ? `<ul style="padding-left:18px;margin-top:6px;font-size:13.5px;">${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+          </div>
+        `).join('')}
+      `;
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function navigateCard(delta) {
+      const nextIndex = (activeCardIndex + delta + gridItems.length) % gridItems.length;
+      openCardModal(nextIndex);
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'detailModal') {
+        closeModal();
+      }
+    }
+
+    // Copy Shareable Summary using execCommand fallback
+    function copyShareSummary() {
+      const summaryText = [
+        "【自動化｜網路門市訂單自動化 9 大核心亮點】",
+        "1. 前置參數自動選：下拉選單一次載入商品與方案配置",
+        "2. OTP 驗證無縫接：自動讀取填入驗證碼完成登入",
+        "3. 測試建單並寄信：擷取單號即時發信通知",
+        "4. 7 大子流程模組：Cloud 排程 + Desktop 實機雙引擎",
+        "5. 避開 SA 排程撞車：鎖定每日 09:40/13:40/16:40（40~54分黃金空窗）",
+        "6. 動態分鐘安全閥：遇危險區間（05-09/15-19/25-29/35-39/55-59分）自動等 60 秒",
+        "7. 成單 10 分鐘派單：後台自動填入「測試訂單」並確認退單",
+        "8. 精準時間寫 Excel：yyyy/MM/dd HH:mm:ss 寫入 C2 儲存格歸檔",
+        "9. 每日 3 班零衝突：100% 報表紀錄準確率"
+      ].join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = summaryText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("✅ 已複製 9 大亮點分享摘要至剪貼簿！");
+      } catch (err) {
+        showToast("⚠️ 複製失敗，請手動選取內容");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = document.getElementById('detailModal').classList.contains('open');
+      if (!modalOpen) return;
+      if (e.key === 'Escape') closeModal();
+      if (document.getElementById('modalFoot').style.display !== 'none') {
+        if (e.key === 'ArrowLeft') navigateCard(-1);
+        if (e.key === 'ArrowRight') navigateCard(1);
+      }
+    });
+
+    // Initialize
+    initGrid();
+    initSlidesView();
+
+    // ===== 程式碼分享 =====
+    const codeFlows = [{"id": "f1124", "name": "1124-快速通關-發簡訊", "status": "正式可跑", "tone": "ok", "role": "主流程・下單", "desc": "從 5G 專案頁選資費、挑門號、填申辦資料，選直營門市取貨並完成申辦。拆成 3 個子流程，由 Main 依序執行。", "points": ["下拉選單用點擊點不到，改用「錄製」產生的動作；文字欄填完送出 {Enter} 讓欄位確認", "子流程開頭用「附加到 Chrome（依網址）」接續同一個分頁，不重開瀏覽器", "動作之間 WAIT 2–8 秒，等動態元素載入完再點"], "files": [{"label": "01 選方案・挑門號", "src": "1211-01-選取訂單", "code": "WebAutomation.LaunchChrome.LaunchChrome Url: $'''https://bst-www.fetnet.net/estore/offers/simalone?event_id=121617501&co_type=NC''' WindowState: WebAutomation.BrowserWindowState.Maximized ClearCache: False ClearCookies: False WaitForPageToLoadTimeout: 60 Timeout: 60 PiPUserDataFolderMode: WebAutomation.PiPUserDataFolderModeEnum.AutomaticProfile TargetDesktop: $'''{\\\"DisplayName\\\":\\\"本機電腦\\\",\\\"Route\\\":{\\\"ServerType\\\":\\\"Local\\\",\\\"ServerAddress\\\":\\\"\\\"},\\\"DesktopType\\\":\\\"local\\\"}''' BrowserInstance=> Browser\nWAIT 5\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... co_type=NC\\'']['Div \\'申辦新門號選個好門號，保值一輩子\\' 2'] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... co_type=NC\\'']['Button \\'下一步：資費\\' 3'] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... lan-select\\'']['Label \\'購物金月月送月租$599  ...  合約內加碼送每月8GB上網流量\\''] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... lan-select\\'']['Button \\'下一步：門號\\''] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... new-number\\'']['Div \\'0927-231-703\\''] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... new-number\\'']['Button \\'前往結帳\\''] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... new-number\\'']['Button \\'我瞭解了，開始申辦\\''] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/orderlist\\'']['Div \\'我已詳讀 遠 ... ，以確認為我本人申辦\\''] WaitForPageToLoadTimeout: 60\nWAIT 5\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/orderlist\\'']['Button \\'確認身分資料\\''] WaitForPageToLoadTimeout: 60\nWAIT 5\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/identity\\'']['Div \\'門市取貨驗證件專人服務好放心不用上傳證件也能辦，且免進行信用卡１元過刷，線上申辦，線下取貨！\\''] WaitForPageToLoadTimeout: 60\nWAIT 5\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/identity\\'']['Button \\'確認基本資料\\''] WaitForPageToLoadTimeout: 60\nWAIT 5\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text \\'input-name\\''] Text: $'''【測試姓名】''' Mode: WebAutomation.PopulateTextMode.Replace UnfocusAfterPopulate: True WaitForPageToLoadTimeout: 60\nWAIT 5\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text \\'input-id_number\\''] Text: $'''【測試身分證】''' Mode: WebAutomation.PopulateTextMode.Replace UnfocusAfterPopulate: True WaitForPageToLoadTimeout: 60\nWAIT 5\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Div \\'換發\\''] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Div \\'新北市\\''] WaitForPageToLoadTimeout: 60\nWAIT 5"}, {"label": "02 填申辦資料・下拉選單", "src": "1211-02-下拉是選單", "code": "WebAutomation.LaunchChrome.AttachToChromeByUrl MatchMode: WebAutomation.MatchMode.Mixed TabUrl: $'''https://bst-www.fetnet.net/estore/order/fillin''' AttachTimeout: 10 CommunicationMode: WebAutomation.BrowserCommunicationMethod.Extension TargetDesktop: $'''{\\\"DisplayName\\\":\\\"本機電腦\\\",\\\"Route\\\":{\\\"ServerType\\\":\\\"Local\\\",\\\"ServerAddress\\\":\\\"\\\"},\\\"DesktopType\\\":\\\"local\\\"}''' BrowserInstance=> Browser\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://bst-www.fetnet.net/estore/order/fillin\\'']['Input text \\'input-name\\''] Text: $'''【測試姓名】''' Mode: WebAutomation.PopulateTextMode.Replace UnfocusAfterPopulate: True WaitForPageToLoadTimeout: 60\n@@source: 'Recorder'\nWAIT 2\nMouseAndKeyboard.SendKeys.FocusAndSendKeysByInstanceOrHandle WindowInstance: Browser TextToSend: $'''{Enter}''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False\n@@source: 'Recorder'\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text \\'input-id_number\\''] Text: '【測試身分證】' UnfocusAfterPopulate: False Mode: WebAutomation.PopulateTextMode.Replace\nWAIT 8\nMouseAndKeyboard.SendKeys.FocusAndSendKeysByInstanceOrHandle WindowInstance: Browser TextToSend: $'''{Enter}''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False\n@@source: 'Recorder'\nWAIT 2\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Span \\'換發\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True WaitForPageToLoadTimeout: 60 MousePositionRelativeToElement: WebAutomation.RectangleEdgePoint.MiddleCenter OffsetX: 0 OffsetY: 0\n@@source: 'Recorder'\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Button \\'選擇地點\\'']\nWebAutomation.SetDropDownListValue.ClearDropDownListValue BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Span \\'新北市\\' 3'] WaitForPageToLoadTimeout: 60\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text 10'] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True WaitForPageToLoadTimeout: 60 MousePositionRelativeToElement: WebAutomation.RectangleEdgePoint.MiddleCenter OffsetX: 0 OffsetY: 0\nWAIT 5\n@@copilotNextBestAction: 'True'\nWAIT (WebAutomation.WaitForWebPageContent.WebPageToContainElement BrowserInstance: Browser Control: appmask['Web Page \\'https://bst-www.fetnet.net/estore/order/fillin\\'']['Select \\'民國 115 年\\''])\nWebAutomation.SetDropDownListValue.SetDropDownListValueByName BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Select \\'民國 115 年\\''] OptionNames: ['【發證年】'] UseRegularExpression: False WaitForPageToLoadTimeout: 60\nWAIT (WebAutomation.WaitForWebPageContent.WebPageToContainElement BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Select \\'【發證年】\\' 2'])\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Select \\'【發證年】\\''] WaitForPageToLoadTimeout: 60\n@@source: 'Recorder'\nWebAutomation.SetDropDownListValue.SetDropDownListValueByName BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Select \\'十一月\\' 3'] OptionNames: ['【發證月】']\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Div \\'Choose 【發證日期】\\' 3'] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Button \\'請選擇\\' 2']\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Span \\'健保卡\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text \\'input-secondary_card_number\\''] Text: '【健保卡號】' UnfocusAfterPopulate: False Mode: WebAutomation.PopulateTextMode.Replace\n@@source: 'Recorder'\nWAIT 2\n@@source: 'Recorder'\nMouseAndKeyboard.SendKeys.FocusAndSendKeysByInstanceOrHandle TextToSend: '{Enter}' WindowInstance: Browser\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text \\'input-secondary_card_number\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text'] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.SetDropDownListValue.SetDropDownListValueByName BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Select \\'民國 97 年\\''] OptionNames: ['【生日年】']\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Div \\'<button  ... ><\/button>\\''] ClickType: WebAutomation.ClickType.DoubleClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Div \\'<button  ... ><\/button>\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.SetDropDownListValue.SetDropDownListValueByName BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Select \\'十一月\\''] OptionNames: ['【生日月】']\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Div \\'Choose 【生日日期】\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Idiomatic text 2'] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Span \\'新北市\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Button \\'選擇鄉鎮市區\\'']\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Span \\'【區】\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text \\'input-address\\''] Text: '【測試地址】' UnfocusAfterPopulate: False Mode: WebAutomation.PopulateTextMode.Replace\n@@source: 'Recorder'\nWAIT 2\n@@source: 'Recorder'\nMouseAndKeyboard.SendKeys.FocusAndSendKeysByInstanceOrHandle TextToSend: '{Enter}' WindowInstance: Browser\n@@source: 'Recorder'\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text \\'input-address\\''] Text: '【測試地址】' UnfocusAfterPopulate: False Mode: WebAutomation.PopulateTextMode.Replace\n@@source: 'Recorder'\nWAIT 2\n@@source: 'Recorder'\nMouseAndKeyboard.SendKeys.FocusAndSendKeysByInstanceOrHandle TextToSend: '{Enter}' WindowInstance: Browser\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text \\'input-address\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input text 2'] Text: '【測試Email】' UnfocusAfterPopulate: False Mode: WebAutomation.PopulateTextMode.Replace\n@@source: 'Recorder'\nWAIT 2\n@@source: 'Recorder'\nMouseAndKeyboard.SendKeys.FocusAndSendKeysByInstanceOrHandle TextToSend: '{Enter}' WindowInstance: Browser\n@@source: 'Recorder'\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/fillin\\'']['Input telephone \\'input-mobile\\''] Text: '【測試手機】' UnfocusAfterPopulate: False Mode: WebAutomation.PopulateTextMode.Replace\n@@source: 'Recorder'\nWAIT 2\nMouseAndKeyboard.SendKeys.FocusAndSendKeysByInstanceOrHandle WindowInstance: Browser TextToSend: $'''{Enter}''' DelayBetweenKeystrokes: 10 SendTextAsHardwareKeys: False\n@@copilotNextBestAction: 'True'\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://bst-www.fetnet.net/estore/order/fillin\\'']['Div \\'本人至遠傳門市驗證落實政府防詐政策，門號所有人需攜帶雙證件，到遠傳直營門市完成本人驗證\\''] WaitForPageToLoadTimeout: 60\n@@source: 'Recorder'\nWAIT 2\n@@copilotNextBestAction: 'True'\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://bst-www.fetnet.net/estore/order/fillin\\'']['Div \\'我沒有推薦人\\''] WaitForPageToLoadTimeout: 60\nWebAutomation.LaunchChrome.AttachToForegroundChrome AttachTimeout: 10 CommunicationMode: WebAutomation.BrowserCommunicationMethod.Extension TargetDesktop: $'''{\\\"DisplayName\\\":\\\"本機電腦\\\",\\\"Route\\\":{\\\"ServerType\\\":\\\"Local\\\",\\\"ServerAddress\\\":\\\"\\\"},\\\"DesktopType\\\":\\\"local\\\"}''' BrowserInstance=> Browser\n@@copilotNextBestAction: 'True'\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://bst-www.fetnet.net/estore/order/fillin\\'']['Span \\'取得簡訊驗證碼\\''] WaitForPageToLoadTimeout: 60"}, {"label": "03 OTP 後續・門市取貨・完成申辦", "src": "1211-03-OTP後續", "code": "WebAutomation.LaunchChrome.AttachToChromeByUrl MatchMode: WebAutomation.MatchMode.Mixed TabUrl: $'''https://bst-www.fetnet.net/estore/order/payment''' AttachTimeout: 10 CommunicationMode: WebAutomation.BrowserCommunicationMethod.Extension TargetDesktop: $'''{\\\"DisplayName\\\":\\\"本機電腦\\\",\\\"Route\\\":{\\\"ServerType\\\":\\\"Local\\\",\\\"ServerAddress\\\":\\\"\\\"},\\\"DesktopType\\\":\\\"local\\\"}''' BrowserInstance=> Browser\n@@source: 'Recorder'\nWAIT 2\n@@source: 'Recorder'\nMouseAndKeyboard.SendKeys.FocusAndSendKeysByInstanceOrHandle TextToSend: '{LControlKey}()' WindowInstance: Browser\nWAIT 3\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/payment\\'']['Div \\'直營門市取貨包裹內含個人資料，務必本人親自簽收。門市人員可協助eSIM移轉\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\nWebAutomation.SetDropDownListValue.ClearDropDownListValue BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/payment\\'']['Button \\'選擇縣/市\\''] WaitForPageToLoadTimeout: 60\nWAIT 3\n@@source: 'Recorder'\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/payment\\'']['Button \\'選擇縣/市\\'']\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/payment\\'']['Span \\'台北市\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/payment\\'']['Idiomatic text'] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/payment\\'']['Span \\'內湖區\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/payment\\'']['Button \\'請選擇門市\\'']\n@@source: 'Recorder'\nWebAutomation.Click.Click BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/payment\\'']['Bold \\'內湖瑞光門市\\''] ClickType: WebAutomation.ClickType.LeftClick MouseClick: True\n@@source: 'Recorder'\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/payment\\'']['Button \\'完成申辦\\'']"}]}, {"id": "f04x", "name": "04-存取訂單編號 Excel", "status": "使用中", "tone": "use", "role": "子流程・記錄", "desc": "訂單成立頁抓「訂單編號 TG…」，去掉中文留純編號，連同取單時間寫進 Excel。", "points": ["在第 2 列插入新列，最新一筆永遠在 A2／B2，舊資料自動往下推", "⚠ 已知問題：先 Trim 再刪「訂單編號」，中間的空白會留下，Excel 變成「 TG…」。修法：刪字之後再 Trim 一次（見下方修正版）"], "fix": "# 修正版：先刪「訂單編號」字樣，再去前後空白\nText.Replace.ReplaceText Text: OrderNumber TextToFind: $'''訂單編號''' IgnoreCase: False ReplaceWith: $'''%''%''' ActivateEscapeSequences: False ComparisonType: Text.TextComparisonType.CultureSensitive Result=> OrderNumber\nText.Trim Text: OrderNumber TrimOption: Text.TrimOption.Both TrimmedText=> OrderNumber", "files": [{"label": "04 存取訂單編號 Excel（第 1–3 段）", "src": "1211-04-訂單寄出", "code": "# ==========================================\n# 1. 基本參數設定\n# ==========================================\nSET OrderPageURL TO $'''https://www.fetnet.net/estore/order/complete'''\nSET ExcelFilePath TO $'''D:\\\\mydata\\\\Desktop\\\\自動化流程\\\\流程制動練習-1\\\\PAD-1.xlsx'''\nSET OutlookAccount TO $'''【公司信箱】'''\nSET RecipientEmail TO $'''【公司信箱】'''\n# ==========================================\n# 2. 開啟網頁、擷取訂單號碼並濾掉中文字\n# ==========================================\nWebAutomation.LaunchChrome.LaunchChrome Url: OrderPageURL WindowState: WebAutomation.BrowserWindowState.Maximized ClearCache: False ClearCookies: False WaitForPageToLoadTimeout: 60 Timeout: 60 BrowserInstance=> Browser_Order\nWebAutomation.GetDetailsOfElement BrowserInstance: Browser_Order Control: appmask['Web Page \\'https://www.fetnet.net/estore/order/complete\\'']['Heading 4 \\'訂單編號 TG261210001609\\''] AttributeName: $'''Own Text''' AttributeValue=> OrderNumber\n# 去除「訂單編號」與前後空白，留下純編號（如 TG261210001154）\nText.Trim Text: OrderNumber TrimOption: Text.TrimOption.Both TrimmedText=> OrderNumber\nText.Replace.ReplaceText Text: OrderNumber TextToFind: $'''訂單編號''' IgnoreCase: False ReplaceWith: $'''%''%''' ActivateEscapeSequences: False ComparisonType: Text.TextComparisonType.CultureSensitive Result=> OrderNumber\n# ==========================================\n# 3. 取得取單時間，並將新訂單插入最前面（第 2 列）\n# ==========================================\nDateTime.GetCurrentDateTime.Local DateTimeFormat: DateTime.DateTimeFormat.DateAndTime CurrentDateTime=> CurrentDateTime\nText.ConvertDateTimeToText.FromCustomDateTime DateTime: CurrentDateTime CustomFormat: $'''yyyy/MM/dd HH:mm:ss''' Result=> OrderTime\nExcel.LaunchExcel.LaunchAndOpenUnderExistingProcess Path: ExcelFilePath Visible: True ReadOnly: False UseMachineLocale: False Instance=> ExcelInstance\n# 在第 2 列插入空白列（舊資料自動往下推，最新一筆永遠在 A2）\nExcel.InsertRow Instance: ExcelInstance Index: 2\n# 寫入純訂單編號到 A2、取單時間到 B2\nExcel.WriteToExcel.WriteCell Instance: ExcelInstance Value: OrderNumber Column: $'''A''' Row: 2\nExcel.WriteToExcel.WriteCell Instance: ExcelInstance Value: OrderTime Column: $'''B''' Row: 2\nExcel.CloseExcel.CloseAndSave Instance: ExcelInstance\nWAIT 2"}]}, {"id": "f04m", "name": "04-訂單編號寄出", "status": "使用中", "tone": "use", "role": "子流程・通知", "desc": "用 Outlook 寄出「已完成訂單通知」，主旨帶訂單編號，附上最新存檔的 Excel。", "points": ["寄件帳號、收件人放在開頭變數，換人只改一處", "信件內文用 HTML，%OrderNumber%、%OrderTime% 直接帶入"], "files": [{"label": "04 訂單編號寄出（第 1、4 段）", "src": "1211-04-訂單寄出", "code": "# ==========================================\n# 1. 基本參數設定\n# ==========================================\nSET OrderPageURL TO $'''https://www.fetnet.net/estore/order/complete'''\nSET ExcelFilePath TO $'''D:\\\\mydata\\\\Desktop\\\\自動化流程\\\\流程制動練習-1\\\\PAD-1.xlsx'''\nSET OutlookAccount TO $'''【公司信箱】'''\nSET RecipientEmail TO $'''【公司信箱】'''\n# ==========================================\n# 4. 啟動 Outlook 並寄出最新存檔的 Excel 附件\n# ==========================================\nOutlook.Launch Instance=> OutlookInstance\nOutlook.SendEmailThroughOutlook.SendEmail Instance: OutlookInstance Account: OutlookAccount SendTo: RecipientEmail Subject: $'''已完成訂單通知：%OrderNumber%''' Body: $'''<html><head><meta charset=\\\"UTF-8\\\"><\/head><body>您好，<br><br>系統已擷取並記錄最新完成訂單，訂單號碼如下：<br>%OrderNumber%<br><br>取單時間：%OrderTime%<br>完整訂單紀錄請見附件 Excel 檔案。<\/body><\/html>''' IsBodyHtml: True IsDraft: False Attachments: ExcelFilePath"}]}, {"id": "f05", "name": "05-後台取消訂單", "status": "測試中", "tone": "test", "role": "子流程・取消", "desc": "登入網路門市後台，查聯絡訂單；查得到就改狀態為取消，查不到記「查無訂單」，結果回寫 Excel 並寄信。", "points": ["IF 頁面有「更新訂單狀態」才執行取消，否則走 ELSE 記錄查無訂單，不會卡死", "結果寫 C2，配合 04 永遠把最新訂單插在第 2 列", "測試中：12/11–12/15 多次回「查無訂單」，改用訂單編號查詢的可行性待確認"], "files": [{"label": "05 後台取消訂單（12/15 版）", "src": "1215-05-後臺取消訂單", "code": "# ==========================================\n# 1. 基本參數設定（Excel 路徑與信箱）\n# ==========================================\nSET ExcelFilePath TO $'''D:\\\\mydata\\\\Desktop\\\\自動化流程\\\\流程制動練習-1\\\\PAD-1.xlsx'''\nSET OutlookAccount TO $'''【公司信箱】'''\nSET RecipientEmail TO $'''【公司信箱】'''\n# ==========================================\n# 2. 開啟後台並登入\n# ==========================================\nWebAutomation.LaunchChrome.LaunchChrome Url: $'''https://【後台網址】/estore-bst/login?redirect=%%2F''' WindowState: WebAutomation.BrowserWindowState.Maximized ClearCache: False ClearCookies: False WaitForPageToLoadTimeout: 60 Timeout: 60 PiPUserDataFolderMode: WebAutomation.PiPUserDataFolderModeEnum.AutomaticProfile TargetDesktop: $'''{\\\"DisplayName\\\":\\\"本機電腦\\\",\\\"Route\\\":{\\\"ServerType\\\":\\\"Local\\\",\\\"ServerAddress\\\":\\\"\\\"},\\\"DesktopType\\\":\\\"local\\\"}''' BrowserInstance=> Browser\nWAIT (WebAutomation.WaitForWebPageContent.WebPageToContainElement BrowserInstance: Browser Control: appmask['Web Page \\'h ... direct=%2F\\'']['Div \\'遠傳\\' 2'])\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'h ... direct=%2F\\'']['Input text \\'input-22\\''] Text: $'''【NT帳號】''' Mode: WebAutomation.PopulateTextMode.Replace UnfocusAfterPopulate: True WaitForPageToLoadTimeout: 60\nWebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'h ... -bst/login\\'']['Div \\'密碼\\''] Text: $'''【後台密碼】''' Mode: WebAutomation.PopulateTextMode.Replace UnfocusAfterPopulate: True WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... direct=%2F\\'']['Button \\'登入\\''] WaitForPageToLoadTimeout: 60\nWAIT 15\n# ==========================================\n# 3. 進入聯絡訂單查詢並搜尋\n# ==========================================\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... store-bst/\\'']['Anchor \\'訂單管理\\''] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... -bst/order\\'']['Div \\'聯絡訂單\\''] WaitForPageToLoadTimeout: 60\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... -bst/order\\'']['Div \\'聯絡訂單查詢\\''] WaitForPageToLoadTimeout: 60\nWAIT 3\nUIAutomation.PopulateTextField.PopulateTextField TextField: appmask['Window \\'網路門市:::後台管理系統 - Google Chrome\\'']['Edit \\'請輸入身分證字號\\''] Text: $'''【測試身分證】''' Mode: UIAutomation.PopulateTextMode.Replace ClickType: UIAutomation.PopulateMouseClickType.SingleClick\nWAIT 2\nWebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... OrderQuery\\'']['Button \\'查詢訂單\\''] WaitForPageToLoadTimeout: 60\nWAIT 5\n# ==========================================\n# 4. 判斷是否有查到訂單（並準備對應的信件內容）\n# ==========================================\nIF (WebAutomation.IfWebPageContains.WebPageContainsElement BrowserInstance: Browser Control: appmask['Web Page \\'h ... ery/result\\'']['Span \\'更新訂單狀態\\'']) THEN\n    # --- 有訂單：執行取消 ---\n    WebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... ery/result\\'']['Span \\'更新訂單狀態\\''] WaitForPageToLoadTimeout: 60\n    WAIT 5\n    WebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... dateStatus\\'']['Idiomatic text'] WaitForPageToLoadTimeout: 60\n    WebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... dateStatus\\'']['Div \\'取消訂單\\' 2'] WaitForPageToLoadTimeout: 60\n    WebAutomation.PopulateTextField.PopulateTextFieldUsePhysicalKeyboard BrowserInstance: Browser Control: appmask['Web Page \\'h ... dateStatus\\'']['Text area \\'input-148\\''] Text: $'''測試訂單''' Mode: WebAutomation.PopulateTextMode.Replace UnfocusAfterPopulate: True WaitForPageToLoadTimeout: 60\n    WebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... dateStatus\\'']['Button \\'確認更新\\''] WaitForPageToLoadTimeout: 60\n    WAIT 3\n    WebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... dateStatus\\'']['Button \\'確定\\''] WaitForPageToLoadTimeout: 60\n    # 若後台有第二個「更新成功」確認彈窗則保留下一行，若沒有請將下一行刪除\n    WebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask['Web Page \\'h ... dateStatus\\'']['Button \\'確定\\' 2'] WaitForPageToLoadTimeout: 60\n    # 取得取消完成時間並設定通知信內容\n    DateTime.GetCurrentDateTime.Local DateTimeFormat: DateTime.DateTimeFormat.DateAndTime CurrentDateTime=> ActionDateTime\n    Text.ConvertDateTimeToText.FromCustomDateTime DateTime: ActionDateTime CustomFormat: $'''yyyy/MM/dd HH:mm:ss''' Result=> ActionTime\n    SET CancelResult TO ActionTime\n    SET MailSubject TO $'''訂單取消完成通知（%ActionTime%）'''\n    SET MailBody TO $'''<html><head><meta charset=\\\"UTF-8\\\"><\/head><body>您好，<br><br>系統已完成後台訂單取消作業，並已將取消時間回寫至 Excel 檔案的 C2 欄位。<br><br>執行結果：已取消<br>取消時間：%ActionTime%<br>完整訂單紀錄請見附件 Excel 檔案。<\/body><\/html>'''\nELSE\n    # --- 查無訂單：記錄狀態並設定通知信內容 ---\n    DateTime.GetCurrentDateTime.Local DateTimeFormat: DateTime.DateTimeFormat.DateAndTime CurrentDateTime=> ActionDateTime\n    Text.ConvertDateTimeToText.FromCustomDateTime DateTime: ActionDateTime CustomFormat: $'''yyyy/MM/dd HH:mm:ss''' Result=> ActionTime\n    SET CancelResult TO $'''查無訂單'''\n    SET MailSubject TO $'''訂單取消結果通知：查無訂單（%ActionTime%）'''\n    SET MailBody TO $'''<html><head><meta charset=\\\"UTF-8\\\"><\/head><body>您好，<br><br>系統於後台查詢訂單時「查無訂單」，未執行取消動作，並已將結果回寫至 Excel 檔案的 C2 欄位。<br><br>執行結果：查無訂單<br>查詢時間：%ActionTime%<br>完整訂單紀錄請見附件 Excel 檔案。<\/body><\/html>'''\nEND\n# ==========================================\n# 5. 將結果回寫至 Excel 的 C2 並存檔關閉\n# ==========================================\nExcel.LaunchExcel.LaunchAndOpenUnderExistingProcess Path: ExcelFilePath Visible: True ReadOnly: False UseMachineLocale: False Instance=> ExcelInstance\nExcel.WriteToExcel.WriteCell Instance: ExcelInstance Value: CancelResult Column: $'''C''' Row: 2\nExcel.CloseExcel.CloseAndSave Instance: ExcelInstance\nWAIT 2\n# ==========================================\n# 6. 啟動 Outlook 並寄出結果通知信（附加最新 Excel）\n# ==========================================\nOutlook.Launch Instance=> OutlookInstance\nOutlook.SendEmailThroughOutlook.SendEmail Instance: OutlookInstance Account: OutlookAccount SendTo: RecipientEmail Subject: MailSubject Body: MailBody IsBodyHtml: True IsDraft: False Attachments: ExcelFilePath"}]}, {"id": "fweb", "name": "網路門市線上取消訂單", "status": "待補程式碼", "tone": "todo", "role": "備援・前台取消", "desc": "從網路門市前台線上取消訂單。沒有及時取消、訂單已送出時，就要改到官網填客服單。", "points": ["步驟資料夾內沒有這支流程的匯出檔，匯出後放進 01-web/步驟/ 即可補上"], "files": []}, {"id": "f499", "name": "正式 4G-499 流程-到遠傳門市", "status": "待補程式碼", "tone": "todo", "role": "正式流程・4G 方案", "desc": "4G 499 方案、取貨選遠傳門市的正式流程。42 步驟截圖已存在 03_素材/02_實機截圖/4G-499流程-到遠傳門市/。", "points": ["步驟資料夾內沒有這支流程的匯出檔，匯出後放進 01-web/步驟/ 即可補上"], "files": []}];
+    function escHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function hlLine(line) {
+      if (/^\s*#/.test(line)) return '<span class="tk-c">' + escHtml(line) + '</span>';
+      const re = /(\$?'''[\s\S]*?'''|'(?:\\.|[^'\\])*')|\b(SET|TO|IF|THEN|ELSE|END|WAIT|LABEL|GOTO|CALL)\b|\b([A-Z][A-Za-z]+(?:\.[A-Z][A-Za-z]+)+)\b|(=>\s*[A-Za-z_]\w*)|(%[A-Za-z_]\w*%)/g;
+      let out = '', last = 0, m;
+      while ((m = re.exec(line))) {
+        out += escHtml(line.slice(last, m.index));
+        let t = escHtml(m[0]);
+        if (m[1]) { t = t.replace(/【[^】]*】/g, x => '<span class="tk-m">' + x + '</span>'); out += '<span class="tk-s">' + t + '</span>'; }
+        else if (m[2]) out += '<span class="tk-k">' + t + '</span>';
+        else if (m[3]) out += '<span class="tk-a">' + t + '</span>';
+        else out += '<span class="tk-v">' + t + '</span>';
+        last = m.index + m[0].length;
+      }
+      out += escHtml(line.slice(last));
+      return out.replace(/【[^】<]*】(?![^<]*<\/span>)/g, x => '<span class="tk-m">' + x + '</span>');
+    }
+    function codeBlock(code, name, small) {
+      const lines = code.split('\n');
+      return `<div class="code-box" data-code="${encodeURIComponent(code)}">
+        <div class="code-bar"><span><span class="dots"><i></i><i></i><i></i></span>${escHtml(name)}・${lines.length} 行</span>
+          <span class="code-btns">
+            <button class="code-btn" onclick="toggleCode(this,'wrap')">自動換行</button>
+            ${small ? '' : '<button class="code-btn" onclick="toggleCode(this,\'open\')">展開全部</button>'}
+            <button class="code-btn" onclick="copyCode(this)">複製</button>
+          </span></div>
+        <pre class="code-pre">${lines.map(l => '<span class="ln">' + (hlLine(l) || ' ') + '</span>').join('')}</pre>
+      </div>`;
+    }
+    function toggleCode(btn, cls) {
+      const box = btn.closest('.code-box'); const on = box.classList.toggle(cls);
+      if (cls === 'open') btn.textContent = on ? '收合' : '展開全部';
+      if (cls === 'wrap') btn.textContent = on ? '不換行' : '自動換行';
+    }
+    function copyCode(btn) {
+      const text = decodeURIComponent(btn.closest('.code-box').dataset.code);
+      const done = () => { btn.textContent = '已複製'; setTimeout(() => btn.textContent = '複製', 1500); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done)); }
+      else fallbackCopy(text, done);
+    }
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
+    }
+    function showCodeFile(fi, ti) {
+      const f = codeFlows[fi];
+      document.querySelectorAll(`#${f.id} .fc-tab`).forEach((b, i) => b.classList.toggle('active', i === ti));
+      document.getElementById(f.id + '-code').innerHTML = codeBlock(f.files[ti].code, f.files[ti].src + '.txt');
+    }
+    function renderCodeView() {
+      const main = codeFlows.filter(f => f.tone !== 'todo'), side = codeFlows.filter(f => f.tone === 'todo');
+      document.getElementById('cvMap').innerHTML = main.map((f, i) =>
+        `${i ? '<span class="cv-arrow">→</span>' : ''}<a href="#${f.id}"><span class="cv-node">${escHtml(f.name)} <span class="badge ${f.tone}">${f.status}</span></span></a>`).join('');
+      document.getElementById('cvSide').innerHTML = '<span class="cv-side-label">另有：</span>' + side.map(f =>
+        `<a href="#${f.id}"><span class="cv-node dim">${escHtml(f.name)} <span class="badge todo">${f.status}</span></span></a>`).join('');
+      document.getElementById('cvCards').innerHTML = codeFlows.map((f, fi) => `
+        <article class="flow-card ${f.tone === 'todo' ? 'todo' : ''}" id="${f.id}">
+          <div class="fc-head"><span class="fc-num">${String(fi + 1).padStart(2, '0')}</span>
+            <div><div class="fc-title">${escHtml(f.name)}</div><div class="fc-role">${escHtml(f.role)}</div></div>
+            <span class="badge ${f.tone}">${f.status}</span></div>
+          <p class="fc-desc">${escHtml(f.desc)}</p>
+          <ul class="fc-points">${f.points.map(p => '<li>' + escHtml(p) + '</li>').join('')}</ul>
+          ${f.files.length > 1 ? `<div class="fc-tabs">${f.files.map((x, ti) => `<button class="fc-tab ${ti ? '' : 'active'}" onclick="showCodeFile(${fi},${ti})">${escHtml(x.label)}</button>`).join('')}</div>` : ''}
+          ${f.files.length ? `<div id="${f.id}-code">${codeBlock(f.files[0].code, f.files[0].src + '.txt')}</div>` : '<div class="todo-note">尚未提供程式碼匯出檔。</div>'}
+          ${f.fix ? `<div class="fix-box"><div class="fix-label">✔ 修正版（取代原本的 Trim、Replace 兩行）</div>${codeBlock(f.fix, '修正片段', true)}</div>` : ''}
+        </article>`).join('');
+    }
+    renderCodeView();
+    if (location.hash === '#code') switchView('code');
+
+    // ===== 卡關與解法 =====
+    const ivIssues = [{"icon": "🖱️", "title": "下拉選單點不到", "tone": "ok", "status": "已解決", "sym": "用點選的點不到；用錄製錄得到，實際執行又抓不到而當機。", "fix": "改用「錄製」產生的動作，文字欄填完送出 {Enter} 讓欄位確認，再加 WAIT 等選單載入。1124 流程已可正式跑。"}, {"icon": "📶", "title": "網路不穩，流程卡住", "tone": "test", "status": "部分處理", "sym": "網路一慢，元素還沒出來就點下去，Power Automate 直接暫停。", "fix": "關鍵步驟前加「等待網頁包含元素」再動作。失敗自動重試、卡關寄告警信截圖：待確認是否已實作。"}, {"icon": "✉️", "title": "訂單成立後漏寄信", "tone": "ok", "status": "已解決", "sym": "訂單完成了，通知信卻沒寄出去，沒人知道這筆單要處理。", "fix": "拆出獨立的「04-訂單編號寄出」，主旨帶訂單編號並附 Excel；05 查無訂單時也會寄結果信。"}, {"icon": "🪪", "title": "不取消就測不了下一筆", "tone": "test", "status": "進行中", "sym": "測試用個人資料，系統有一證二號限制，也防一人多筆申請；不即時取消就無法測第二筆。沒取消、訂單已送出，就要到官網填客服單。", "fix": "05 自動進後台取消；備援是網路門市前台線上取消（程式碼待補）。"}, {"icon": "🔎", "title": "後台回「查無訂單」", "tone": "test", "status": "排查中", "sym": "12/11、12/12、12/14、12/15 早上四次取消都回「查無訂單」，12/16 由線上客服手動取消。", "fix": "已找到一個原因：04 先 <code>Trim</code> 再刪「訂單編號」，編號前多一格空白。修正片段在「程式碼分享」04 卡。改用訂單編號查詢：待確認。"}, {"icon": "⏰", "title": "排程觸發要人按確認", "tone": "test", "status": "待套用", "sym": "用工作排程器跑 PAD 執行網址，預設每次都跳確認視窗；螢幕鎖定時操作畫面也會失敗。", "fix": "PAD 設定關掉「外部叫用確認對話方塊」，工作設為只在登入時執行。匯入用 XML 已備好（02_程式/排程/）。"}];
+    const ivTimeline = [["11/18", "卡在選單", ""], ["11/24", "選單仍卡住；快速通關錄製完成", ""], ["11/30", "快速通關整串卡住", ""], ["12/03", "5G 599 流程卡住", ""], ["12/10", "卡關收尾，拆 7 個子流程", "ok"], ["12/11", "後台取消錯誤、抓取消時間點", ""], ["12/15", "後台取消改版", ""], ["12/16", "排程上線設定", ""]];
+    function renderIssueView() {
+      const n = s => ivIssues.filter(i => i.status === s).length;
+      document.getElementById('ivStats').innerHTML = [
+        [ivTimeline.length, '個卡關節點'], [ivIssues.length, '類問題'], [n('已解決'), '已解決'], [ivIssues.length - n('已解決'), '處理中']
+      ].map(([v, t]) => `<div class="iv-stat"><b>${v}</b><span>${t}</span></div>`).join('');
+      document.getElementById('ivTimeline').innerHTML = ivTimeline.map(([d, t, c]) =>
+        `<div class="iv-tl ${c}"><div class="d">${d}</div><div class="t">${t}</div></div>`).join('');
+      document.getElementById('ivGrid').innerHTML = ivIssues.map(i => `
+        <div class="iv-card ${i.tone === 'ok' ? '' : 'open'}">
+          <div class="iv-top"><span class="iv-icon">${i.icon}</span><span class="iv-title">${i.title}</span><span class="badge ${i.tone}">${i.status}</span></div>
+          <div class="iv-row"><em>症狀</em><div>${i.sym}</div></div>
+          <div class="iv-row fix"><em>解法</em><div>${i.fix}</div></div>
+        </div>`).join('');
+      const pct = m => (m / 60 * 100) + '%';
+      const run = [6, 16, 26, 36, 56], risk = [[5, 10], [15, 20], [25, 30], [35, 40], [55, 60]];
+      let bar = risk.map(([a, b]) => `<div class="sa-seg risk" style="left:${pct(a)};width:${pct(b - a)}"></div>`).join('');
+      bar += run.map(m => `<div class="sa-seg run" style="left:${pct(m)};width:${pct(2)}"></div>`).join('');
+      bar += `<div class="sa-seg safe" style="left:${pct(40)};width:${pct(14)}"></div><span class="sa-safe-label" style="left:${pct(47)}">無 SA 空窗</span>`;
+      bar += `<div class="sa-pin" style="left:${pct(40)}"></div><div class="sa-pin" style="left:${pct(51)}"></div>`;
+      document.getElementById('saBar').innerHTML = bar;
+      document.getElementById('saTicks').innerHTML = [0, 10, 20, 30, 40, 50, 60].map(m => `<span style="left:${pct(m)}">${String(m).padStart(2, '0')}</span>`).join('');
+      document.getElementById('saPins').innerHTML = `<span style="left:${pct(40)}">▲ 啟動<br>XX:40</span><span style="left:${pct(51)}">▲ 取消<br>約 XX:51</span>`;
+    }
+    renderIssueView();
+    if (location.hash === '#issues') switchView('issues');
+
+    // ===== 預約排程教學 =====
+    function copySchedArg(btn) {
+      const text = '/c start "" "ms-powerautomate:/console/flow/run?workflowid=123-456"';
+      const done = () => { btn.textContent = '已複製'; setTimeout(() => btn.textContent = '複製範本', 1500); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      else fallbackCopy(text, done);
+    }
+    if (location.hash === '#schedule') switchView('schedule');
+
+    // ===== 簡化報告版 =====
+    function openFold() {
+      switchView('grid');
+      const f = document.getElementById('gridFold'); f.open = true;
+      f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelector('#gridFold summary em').firstChild.textContent = '收合';
+    }
+    document.getElementById('gridFold').addEventListener('toggle', e => {
+      document.querySelector('#gridFold summary em').firstChild.textContent = e.target.open ? '收合' : '點開查看';
+    });
+  </script>
+</body>
+</html>
