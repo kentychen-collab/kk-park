@@ -202,6 +202,15 @@ h2{font-family:var(--serif);font-weight:900;font-size:var(--fs-h2);line-height:v
 .ev .left{display:inline-block;margin-left:var(--sp-8);padding:0 var(--sp-8);border-radius:var(--r-8);background:var(--accent);color:var(--on-accent);font-size:var(--fs-12);font-weight:900;vertical-align:2px}
 .ev.done .left{background:var(--surface2);color:var(--mute)}
 
+.evm{margin:var(--sp-32) 0 0;padding-bottom:var(--sp-8);font:900 var(--fs-24)/1.2 var(--serif);color:var(--accent-ink);border-bottom:1px solid var(--line)}
+.evm:first-child{margin-top:0}
+.evm+.ev{border-top:0}
+.ev .ro{margin:var(--sp-8) 0 0;font-size:var(--fs-14);font-weight:800;color:var(--ink)}
+.ev .ro i{font-style:normal;color:var(--line);margin:0 var(--sp-4)}
+.ev .kb{display:inline-block;margin-left:var(--sp-8);padding:0 var(--sp-8);border-radius:999px;border:1.5px solid var(--line);font-size:var(--fs-12);font-weight:800;color:var(--mute);vertical-align:2px}
+.ev .kb.maybe{border-color:var(--gold);color:var(--gold)}
+.ev .kb.cheer{border-color:var(--gold);color:var(--gold)}
+.ev .kb.relay{border-color:#3D8BFF;color:#3D8BFF}
 /* ===== 黑基守則 & footer ===== */
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-16)}
 .rule{border-radius:var(--r-24);padding:var(--sp-32) var(--sp-24);background:var(--surface);border:1px solid var(--line)}
@@ -214,6 +223,129 @@ h2{font-family:var(--serif);font-weight:900;font-size:var(--fs-h2);line-height:v
 .closing .btn{border-color:transparent}
 footer{padding:var(--sp-48) 0;font-size:var(--fs-14);color:var(--mute);display:flex;justify-content:space-between;gap:var(--sp-16);flex-wrap:wrap}
 
+/* ===== 下一場倒數 ===== */
+.nextup{padding:var(--sp-32) 0 0}
+.nu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-24) var(--sp-32);align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:var(--r-24);padding:var(--sp-24) var(--sp-32)}
+.nu-d{text-align:center;min-width:120px}
+.nu-d small{display:block;font-size:var(--fs-12);font-weight:900;letter-spacing:.2em;color:var(--accent-ink)}
+.nu-d b{display:block;font:900 clamp(3rem,9vw,4.5rem)/1 Inter,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.nu-d span{display:block;font-size:var(--fs-14);font-weight:800;color:var(--mute);margin-top:var(--sp-4)}
+.nu-r+.nu-r{margin-top:var(--sp-16);padding-top:var(--sp-16);border-top:1px solid var(--line)}
+.nu-r time{font-size:var(--fs-14);font-weight:800;color:var(--mute)}
+.nu-r h2{margin:var(--sp-4) 0 var(--sp-8);font-size:clamp(1.5rem,4.2vw,2.25rem);line-height:1.2}
+.nu-r h2 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+.nu-r p{margin:var(--sp-8) 0 0;font-size:var(--fs-14);color:var(--mute)}
+.nu-go{font-size:var(--fs-18);font-weight:900}
+.nu-go span{color:var(--mute);font-weight:800;font-size:var(--fs-14);margin-right:var(--sp-8)}
+.nu-foot{display:flex;flex-wrap:wrap;gap:var(--sp-8) var(--sp-16);align-items:center;margin-top:var(--sp-16);font-size:var(--fs-14);color:var(--mute)}
+.nu-foot a.btn{min-height:44px;padding:0 var(--sp-16);font-size:var(--fs-14)}
+@media (max-width:640px){.nu{grid-template-columns:1fr;padding:var(--sp-24) var(--sp-16);gap:var(--sp-16)}.nu-d{display:flex;align-items:baseline;gap:var(--sp-12);text-align:left;min-width:0}.nu-d small{order:-1}.nu-d span{margin:0}}
+/* ===== 加油牆 ===== */
+.cheer{padding:var(--sp-24) 0 0}
+.cw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--sp-24);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-24);padding:var(--sp-24) var(--sp-32)}
+.cw h3{margin:0;font-size:var(--fs-20);font-weight:900}
+.cw .hint{margin:var(--sp-4) 0 var(--sp-16);font-size:var(--fs-14);color:var(--mute)}
+.cw form{display:grid;gap:var(--sp-12)}
+.cw label{display:grid;gap:var(--sp-4);font-size:var(--fs-14);font-weight:800}
+.cw input,.cw textarea{width:100%;font:400 16px/1.5 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-8);padding:var(--sp-12)}
+.cw textarea{min-height:96px;resize:vertical}
+.cw input:focus-visible,.cw textarea:focus-visible,.cw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cw .row{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-12);background:none;border:0;padding:0;margin:0}
+.cw .row small{color:var(--mute);font-size:var(--fs-12)}
+.cw button[type=submit]{min-height:44px;padding:0 var(--sp-24);border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:800 var(--fs-16)/1 var(--font);cursor:pointer}
+.msgs{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-12);max-height:420px;overflow-y:auto;overscroll-behavior:contain;align-content:start}
+.msg{background:var(--surface2);border-radius:var(--r-16);padding:var(--sp-12) var(--sp-16)}
+.msg header{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-8)}
+.msg b{font-size:var(--fs-16);font-weight:900}
+.msg time{font-size:var(--fs-12);color:var(--mute);white-space:nowrap}
+.msg p{margin:var(--sp-4) 0 0;font-size:var(--fs-16);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg .del{margin-top:var(--sp-8);min-height:32px;padding:0 var(--sp-12);border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute);font:700 var(--fs-12)/1 var(--font);cursor:pointer}
+.msg .del:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+.msgs .empty{color:var(--mute);font-size:var(--fs-14);padding:var(--sp-12) 0}
+@media (max-width:820px){.cw{grid-template-columns:1fr;padding:var(--sp-24) var(--sp-16)}.msgs{max-height:360px}}
+/* 行事曆表：加入行事曆 */
+.ics{display:inline-flex;align-items:center;justify-content:center;margin-top:var(--sp-8);min-height:32px;padding:0 var(--sp-12);border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:800 11px/1 var(--font);white-space:nowrap;cursor:pointer}
+.ics:hover{border-color:var(--accent);color:var(--accent-ink)}
+.ics:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ===== 2027 賽事表 ===== */
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-16)}
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-24);padding:var(--sp-24) var(--sp-16) var(--sp-8)}
+.mon h3{display:flex;align-items:baseline;gap:var(--sp-8);margin:0 0 var(--sp-8);font:900 var(--fs-32)/1 var(--serif)}
+.mon h3 small{font:700 var(--fs-14)/1 var(--font);color:var(--mute)}
+.race{padding:var(--sp-12) 0;border-top:1px solid var(--line)}
+.race time{font:800 var(--fs-14)/1.3 Inter,"Noto Sans TC",sans-serif;color:var(--accent-ink)}
+.race b{display:block;font-size:var(--fs-16);font-weight:900;line-height:1.4}
+.race b a{text-decoration-color:var(--line);text-underline-offset:3px}
+.race p{margin:var(--sp-4) 0 0;font-size:var(--fs-12);color:var(--mute);line-height:1.6}
+.who{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-top:var(--sp-8)}
+.mk{display:inline-flex;align-items:center;gap:3px;min-height:24px;padding:0 var(--sp-8);border-radius:999px;font-size:var(--fs-12);font-weight:800;line-height:1;white-space:nowrap;border:1.5px solid transparent}
+.mk.go{background:var(--accent);color:var(--on-accent)}
+.mk.cheer{border-color:var(--gold);color:var(--gold)}
+.mk.relay{background:color-mix(in srgb,#3D8BFF 22%,transparent);border-color:#3D8BFF;}
+html[data-theme="light"] .mk.relay{color:#1554B8}html[data-theme="dark"] .mk.relay{color:#8DB8FF}
+.mk.maybe{border-style:dashed;border-color:var(--mute);color:var(--mute)}
+.mk.me{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--sp-8) var(--sp-16);align-items:center;font-size:var(--fs-14);color:var(--mute)}
+.trip{margin:var(--sp-12) 0 0;padding:var(--sp-12);border-radius:var(--r-8);background:var(--surface2);display:grid;gap:var(--sp-4);font-size:var(--fs-12)}
+.trip div{display:grid;grid-template-columns:4.5em 1fr;gap:var(--sp-8)}
+.trip dt{font-weight:900;color:var(--mute)}.trip dd{margin:0;font-weight:700}
+.mk.fly{border-color:var(--ink);color:var(--ink)}
+.cal thead th.tp time{color:var(--mute)}
+/* ===== 行事曆表 ===== */
+.cal-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-16);align-items:center;margin-bottom:var(--sp-16)}
+.cal-tabs{display:flex;gap:var(--sp-4);padding:var(--sp-4);border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.cal-tabs button{min-height:40px;padding:0 var(--sp-16);border:0;border-radius:999px;background:none;color:var(--mute);font:800 var(--fs-14)/1 var(--font);cursor:pointer}
+.cal-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.cal-wrap{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-16);overscroll-behavior-x:contain}
+.cal{border-collapse:separate;border-spacing:0;min-width:100%;font-size:var(--fs-14)}
+.cal th,.cal td{padding:var(--sp-8) var(--sp-12);border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cal thead th{position:sticky;top:0;background:var(--surface2);font-weight:800;min-width:112px;line-height:1.35;z-index:1}
+.cal thead th time{display:block;font:900 var(--fs-16)/1.2 Inter,sans-serif;color:var(--accent-ink)}
+.cal thead th span{display:block;font-size:var(--fs-12);color:var(--ink)}
+.cal thead th small{display:block;font-size:11px;color:var(--mute);font-weight:700}
+.cal thead th.mo{background:var(--ink);color:var(--bg);min-width:64px}
+.cal .nm{position:sticky;left:0;z-index:2;text-align:left;background:var(--surface);min-width:96px;font-weight:900;white-space:nowrap;box-shadow:1px 0 0 var(--line)}
+.cal thead .nm{z-index:3;background:var(--surface2)}
+.cal .nm small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
+.cal tr.k .nm{color:var(--accent-ink)}
+.cal tr.k td,.cal tr.k th{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.cal td.e::after{content:"·";color:var(--line);font-weight:900}
+.cal tbody tr:last-child>*{border-bottom:0}
+.cal-note{margin-top:var(--sp-12);font-size:var(--fs-14);color:var(--mute)}
+/* ===== 二月 1000K ===== */
+.k1k{display:grid;grid-template-columns:4fr 8fr;gap:var(--sp-24);align-items:start}
+.k1k-sum{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 24%,var(--surface)),var(--surface) 70%);border:1px solid var(--line);border-radius:var(--r-24);padding:var(--sp-32) var(--sp-24)}
+.k1k-sum .tot{font:900 clamp(3rem,8vw,5rem)/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.k1k-sum .tot small{font-size:var(--fs-24);margin-left:var(--sp-4)}
+.k1k-sum p{margin:var(--sp-12) 0 0;color:var(--mute);font-size:var(--fs-14)}
+.cum{margin-top:var(--sp-24);display:grid;gap:var(--sp-8)}
+.cum div{display:grid;grid-template-columns:44px 1fr 56px;gap:var(--sp-8);align-items:center;font-size:var(--fs-12);font-weight:800}
+.cum i{display:block;height:10px;border-radius:999px;background:var(--surface2);position:relative;overflow:hidden}
+.cum i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--blob3))}
+.cum span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cum-goal{font-size:var(--fs-12);color:var(--mute);margin-top:var(--sp-4)}
+.wk{display:grid;gap:var(--sp-12)}
+.wkr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-16);padding:var(--sp-16)}
+.wkr.light{border-style:dashed}
+.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-12);flex-wrap:wrap}
+.wkh b{font-size:var(--fs-16);font-weight:900}
+.wkh b small{font-weight:700;color:var(--mute);margin-left:var(--sp-8);font-size:var(--fs-14)}
+.wkh em{font:900 var(--fs-24)/1 Inter,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
+.wkh em small{font-size:var(--fs-14);color:var(--mute);margin-left:2px}
+.wbar{height:8px;border-radius:999px;background:var(--surface2);margin:var(--sp-12) 0;overflow:hidden}
+.wbar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:var(--accent)}
+.wkr.light .wbar i{background:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp-4)}
+.day{border-radius:var(--r-8);background:var(--surface2);padding:var(--sp-4);text-align:center;min-height:52px;display:flex;flex-direction:column;justify-content:center}
+.day time{font:800 11px/1.2 Inter,sans-serif;color:var(--mute)}
+.day b{font:900 var(--fs-14)/1.2 Inter,sans-serif}
+.day.ride{background:color-mix(in srgb,var(--accent) 18%,var(--surface2))}
+.day.race{background:var(--accent);color:var(--on-accent)}.day.race time{color:inherit;opacity:.8}
+.day.wkd{grid-column:span 5;background:none;border:1.5px dashed var(--line)}
+.day.wkd b{font-size:var(--fs-14)}
+.wkr p{margin:var(--sp-8) 0 0;font-size:var(--fs-12);color:var(--mute)}
+@media (max-width:1024px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.k1k{grid-template-columns:1fr}}
+@media (max-width:640px){.months{grid-template-columns:1fr}.cal th,.cal td{padding:var(--sp-8)}.cal thead th{min-width:92px}.cal .nm{min-width:76px}}
 /* 動效前置：只有 Motion 成功載入才隱藏，避免內容消失 */
 .motion-on [data-reveal]{opacity:0;transform:translateY(24px)}
 
@@ -263,13 +395,41 @@ footer{padding:var(--sp-48) 0;font-size:var(--fs-14);color:var(--mute);display:f
   <div class="wrap">
     <a class="logo" href="#top"><b>KK</b><span>園區 4.0</span></a>
     <nav class="tabs" aria-label="首頁分區">
-      <a href="#values">園區精神</a><a href="#board">戰力榜</a><a href="#members">成員</a><a href="#pages">頁面</a><a href="#events">戰報</a>
+      <a href="#values">園區精神</a><a href="#board">戰力榜</a><a href="#members">成員</a><a href="#calendar">行事曆</a><a href="#pages">頁面</a><a href="#events">戰報</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切換白底／深色"><span aria-hidden="true" id="themeIco">☀</span><span class="t" id="themeTxt">白底</span></button>
   </div>
 </header>
 
 <main id="top">
+  <!-- 下一場倒數 -->
+  <section class="nextup" id="nextup" aria-label="下一場賽事倒數">
+    <div class="wrap">
+      <div class="nu">
+        <div class="nu-d"><small>NEXT RACE</small><b id="nuD">D-</b><span id="nuDl"></span></div>
+        <div id="nuBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加油牆 -->
+  <section class="cheer" id="cheer" aria-label="加油牆">
+    <div class="wrap">
+      <div class="cw">
+        <div>
+          <h3>加油牆</h3>
+          <p class="hint" id="cwHint">幫下一場出賽的人留句話。</p>
+          <form id="cwForm" autocomplete="off">
+            <label for="cwName">暱稱<input id="cwName" name="cwName" maxlength="20" required placeholder="例如：阿彬啦啦隊"></label>
+            <label for="cwText">留言<textarea id="cwText" name="cwText" maxlength="200" required placeholder="例如：渣打全馬破五，衝！"></textarea></label>
+            <div class="row"><small id="cwCount">0 / 200</small><button type="submit">送出加油</button></div>
+          </form>
+        </div>
+        <ul class="msgs" id="cwList" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
   <!-- HERO -->
   <section class="hero" style="padding-top:var(--sp-96)">
     <div class="shader" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -411,11 +571,58 @@ footer{padding:var(--sp-48) 0;font-size:var(--fs-14);color:var(--mute);display:f
     <div class="wrap">
       <div class="sec-h" data-reveal>
         <div><div class="eyebrow">FIELD REPORTS</div><h2>戰報與下一場</h2></div>
-        <p>倒數天數以今天自動計算。</p>
+        <p>2027 上半年出征表：誰下場、誰加油、誰接力、誰陪騎，一次列清楚。倒數天數以今天自動計算。</p>
       </div>
       <div class="tl">
-        <div class="tl-col" data-reveal><h3>NEXT｜即將出征</h3><div id="next"></div></div>
+        <div class="tl-col" data-reveal><h3>NEXT｜2027 上半年即將出征</h3><div id="next"></div></div>
         <div class="tl-col" data-reveal><h3>DONE｜已完成</h3><div id="done"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2027 上半年賽事表 -->
+  <section id="races">
+    <div class="wrap">
+      <div class="sec-h" data-reveal>
+        <div><div class="eyebrow">2027 H1 RACES</div><h2>2027 上半年賽事表</h2></div>
+        <p>1 到 4 月共 12 場，澎湖 226 附交通與住宿。名字旁的標記：誰出賽、誰當加油團、誰接力、誰還在考慮陪騎。</p>
+      </div>
+      <div class="legend" id="legend" style="margin-bottom:var(--sp-16)"></div>
+      <div class="months" id="months"></div>
+    </div>
+  </section>
+
+  <!-- 大家的行事曆表 -->
+  <section id="calendar">
+    <div class="wrap">
+      <div class="sec-h" data-reveal>
+        <div><div class="eyebrow">CALENDAR</div><h2>大家的行事曆表</h2></div>
+        <p>橫看日期與賽事，直看成員。手機可左右滑動，成員欄固定不動。</p>
+      </div>
+      <div class="cal-bar">
+        <div class="cal-tabs" role="tablist" aria-label="選擇月份" id="calTabs"></div>
+        <div class="legend" id="legend2"></div>
+      </div>
+      <div class="cal-wrap" id="calWrap" tabindex="0" aria-label="2027 年 1 到 4 月行事曆表，可左右捲動"></div>
+      <p class="cal-note">每場賽事欄位下方的「＋行事曆」會下載 .ics 檔，手機點開即可存進 Google／Apple 行事曆（全天事件）。✈ 已訂＝機票已訂好（4/9 立榮去程、4/12 華信回程）。園外：Small、社長、阿霞、大可愛、魚崽不在 26 人名冊內，一起列出方便對照。</p>
+    </div>
+  </section>
+
+  <!-- 二月 1000K -->
+  <section id="k1000">
+    <div class="wrap">
+      <div class="sec-h" data-reveal>
+        <div><div class="eyebrow">MAJOR TAYLOR 1000K</div><h2>K 的二月 1000K 課表</h2></div>
+        <p>Major Taylor 騎車挑戰，2 月 28 天騎滿 1,000 公里。第 2 週配合 HARCO 減量，第 4 週把東三塔陪騎算進去。</p>
+      </div>
+      <div class="k1k">
+        <div class="k1k-sum" data-reveal>
+          <div class="tot"><span id="k1kTot"></span><small>km</small></div>
+          <p>2/1（一）到 2/28（日），剛好四個完整週。平日夜騎每次 30K，長距離放週末。</p>
+          <div class="cum" id="cum"></div>
+          <div class="cum-goal">累計里程，紅條滿格＝1,010K；第 4 週週日破 1,000K。</div>
+        </div>
+        <div class="wk" id="weeks"></div>
       </div>
     </div>
   </section>
@@ -443,19 +650,14 @@ footer{padding:var(--sp-48) 0;font-size:var(--fs-14);color:var(--mute);display:f
 
 <footer class="wrap">
   <span>© 2026 KK 園區 4.0 內臟增值委員會</span>
-  <span>資料來源：KK 園區名冊正本・kk-power 戰力表（2026-12-12）</span>
+  <span>資料來源：KK 園區名冊正本・kk-power 戰力表（2026-12-12）・2027 賽事表（2026-12-25）</span>
 </footer>
 
 <script>
 /* ===== 資料：由 kk-power.html 的 const M / KM 換算後匯出（已依戰力排序） ===== */
-const MEMBERS = [{"id": "08", "name": "彭馨慧", "title": "千里馬妻", "dept": "絕望傳承：千里馬家族", "type": "情報販子", "score": 100, "km": 0, "feats": [], "trait": "家裡的後勤指揮官，每次出發都準備三份補給表。", "news": "", "photo": "kk-assets/08.jpg", "cut": "kk-assets/08/cut-1.webp", "mascot": ""}, {"id": "10", "name": "Sam", "title": "終極絞肉機", "dept": "瘋子級暴力破風部", "type": "情報販子", "score": 99, "km": 5620, "feats": ["226 x10", "中雙塔", "環台賽", "東三", "西三", "四極點"], "trait": "D槽異動的神秘人物，隨身帶著自製電解質飲料到處傳教。", "news": "", "photo": "kk-assets/10.jpg", "cut": "kk-assets/10/cut-1.webp", "mascot": "kk-assets/10/mascot.png"}, {"id": "18", "name": "莎拉", "title": "226 外掛", "dept": "戰略核武外掛與高價值資產", "type": "扮豬吃老虎", "score": 99, "km": 1296, "feats": ["226（2026 CT 13:04:56）", "226（2026 IRONMAN 澎湖 14:13:25）", "113 墾丁", "42K x8", "北高", "越野跑", "泳渡基隆嶼", "泳渡日月潭", "泳渡澎湖灣 5K"], "trait": "226 超外掛，別人在喘氣，她在看風景。", "news": "11/1：完成 Ironman 113（墾丁）", "photo": "kk-assets/18.jpg", "cut": "kk-assets/18/web-sara-run.webp", "mascot": "kk-assets/18/sticker_photo1_01.png"}, {"id": "06", "name": "Jerry", "title": "千里馬", "dept": "絕望傳承：千里馬家族", "type": "強大卻卑鄙", "score": 92, "km": 3960, "feats": ["360 x2", "環島 x3", "玉山"], "trait": "跨國境的物理兵器，據說騎到一半會自己充電。", "news": "11/1：騎車 145K", "photo": "kk-assets/06.jpg", "cut": "kk-assets/06/cut-1.webp", "mascot": "kk-assets/06/mascot.png"}, {"id": "09", "name": "順子", "title": "絞肉鐵衛", "dept": "瘋子級暴力破風部", "type": "強大卻卑鄙", "score": 92, "km": 3925, "feats": ["226 x2", "113", "中雙塔", "環台賽", "東三", "西三", "四極點"], "trait": "絞肉鐵衛，「鐵衛」這個稱號是他自己取的。", "news": "11/1：完成 Ironman 113", "photo": "kk-assets/09.jpg", "cut": "kk-assets/09/cut-1.webp", "mascot": "kk-assets/09/mascot.png"}, {"id": "25", "name": "Benson", "title": "13 號新進員工", "dept": "新進員工試用期", "type": "空白牌騙子", "score": 90, "km": 256, "feats": ["113 x2", "玉山單攻（2026/11/23）", "HARCO 2026 台北 個人組 34:47（總排 79/351）"], "trait": "報到第一天直接被送去單攻玉山，體驗園區最樸實無華的試用期。", "news": "", "photo": "kk-assets/25.jpg", "cut": "kk-assets/25/cut-1.webp", "mascot": ""}, {"id": "19", "name": "水母", "title": "A 級鐵肺豬仔", "dept": "戰略核武外掛與高價值資產", "type": "扮豬吃老虎", "score": 85, "km": 1805, "feats": ["113 x4", "515 x5", "東三", "雙塔", "越野跑", "泳渡基隆嶼"], "trait": "鐵肺豬仔，平地像魚，上坡就變成水母飄起來。", "news": "10/31、11/1：二進七星山、跑陽明山 5K", "photo": "kk-assets/19.jpg", "cut": "kk-assets/19/cut-1.webp", "mascot": "kk-assets/19/mascot.png"}, {"id": "01", "name": "阿彬", "title": "無情首腦", "dept": "核心決策與行政樞紐", "type": "強大卻卑鄙", "score": 84, "km": 1530, "feats": ["226（11:57:53）", "113 x3", "雙塔", "北高", "西進武嶺", "玉山"], "trait": "路線畫得比地圖還細，唯一怕的是等高線會來跟他抗議。", "news": "11/1：騎車 150K", "photo": "kk-assets/01.jpg", "cut": "kk-assets/01/cut-1.webp", "mascot": "kk-assets/01/mascot.png"}, {"id": "20", "name": "雅菁", "title": "頂級耐力豬仔", "dept": "戰略核武外掛與高價值資產", "type": "空白牌騙子", "score": 84, "km": 1575, "feats": ["IRONMAN 70.3 墾丁", "113 x2", "515 x2", "21K x3", "環島"], "trait": "耐力怪獸，裝死的功力一流，醒來還能再騎一輪。", "news": "11/1：完成 Ironman 113，成績 08:19:08", "photo": "kk-assets/20.jpg", "cut": "kk-assets/20/cut-1.webp", "mascot": "kk-assets/20/mascot.png"}, {"id": "22", "name": "碗公", "title": "連坐夫妻", "dept": "絕望傳承：連坐法受害夫妻", "type": "空白牌騙子", "score": 84, "km": 1503, "feats": ["四極點", "北高", "515", "泳渡日月潭", "42K x3", "萬金石馬拉松", "玉山 x10"], "trait": "練武奇才，據說在山頂打過一套太極，連風都讓他三分。", "news": "", "photo": "kk-assets/22.jpg", "cut": "kk-assets/22/cut-1.webp", "mascot": "kk-assets/22/mascot.png"}, {"id": "04", "name": "Mei", "title": "詐騙夫妻", "dept": "海陸雙棲詐騙誘捕部", "type": "扮豬吃老虎", "score": 83, "km": 1331, "feats": ["226 x2", "IRONMAN 澎湖 226", "113 x2", "42K x8", "富士山馬拉松", "大阪馬拉松", "泳渡基隆嶼"], "trait": "笑容超甜，講「今天輕鬆騎」時，周圍的人會默默開始祈禱。", "news": "", "photo": "kk-assets/04.jpg", "cut": "kk-assets/04/cut-1.webp", "mascot": "kk-assets/04/mascot.png"}, {"id": "05", "name": "腥大叔", "title": "詐騙夫妻", "dept": "海陸雙棲詐騙誘捕部", "type": "強大卻卑鄙", "score": 83, "km": 1331, "feats": ["226 x2", "IRONMAN 澎湖 226", "113 x2", "42K x8", "富士山馬拉松", "大阪馬拉松", "泳渡基隆嶼"], "trait": "平常是溫柔大哥，過了某個坡度會換一張臉。", "news": "", "photo": "kk-assets/05.jpg", "cut": "kk-assets/05/cut-1.webp", "mascot": "kk-assets/05/mascot.png"}, {"id": "11", "name": "Max", "title": "重裝壓陣車手", "dept": "瘋子級暴力破風部", "type": "強大卻卑鄙", "score": 82, "km": 1251, "feats": ["226 x3", "113 x5", "泳渡澎湖灣", "泳渡日月潭"], "trait": "壓陣專員，大家都說他是最溫柔的壓力。", "news": "", "photo": "kk-assets/11.jpg", "cut": "kk-assets/11/cut-1.webp", "mascot": "kk-assets/11/mascot.png"}, {"id": "02", "name": "小雅", "title": "決策首腦", "dept": "核心決策與行政樞紐", "type": "扮豬吃老虎", "score": 81, "km": 1096, "feats": ["北高", "雙塔", "113", "515 x2"], "trait": "說話輕聲細語，但她的決策能讓人腿軟三天。", "news": "", "photo": "kk-assets/02.jpg", "cut": "kk-assets/02/cut-1.webp", "mascot": "kk-assets/02/mascot.png"}, {"id": "14", "name": "David 正哥", "title": "Hash Virus 會長", "dept": "絕望傳承：Hash 角頭父子檔", "type": "扮豬吃老虎", "score": 81, "km": 1119, "feats": ["226", "113 x2", "雪巴", "北南", "西進武嶺", "如來神掌", "超馬", "雪山", "玉山"], "trait": "Hash Virus 會長，據說他的補給包永遠多放一根香蕉。", "news": "", "photo": "kk-assets/14.jpg", "cut": "kk-assets/14/cut-1.webp", "mascot": "kk-assets/14/mascot.png"}, {"id": "21", "name": "小宛", "title": "連坐夫妻", "dept": "絕望傳承：連坐法受害夫妻", "type": "空白牌騙子", "score": 80, "km": 968, "feats": ["42K x5", "萬金石馬拉松", "北高", "515", "泳渡日月潭", "玉山 x10"], "trait": "買一送一的痛苦擔當，崩潰表情拿過三次金獎。", "news": "11/1：騎車 150K", "photo": "kk-assets/21.jpg", "cut": "kk-assets/21/cut-1.webp", "mascot": "kk-assets/21/mascot.png"}, {"id": "03", "name": "Zoe", "title": "冷血秘書長", "dept": "核心決策與行政樞紐", "type": "扮豬吃老虎", "score": 79, "km": 926, "feats": ["113 x8", "雪山"], "trait": "計算機不離手，連補給站的熱湯都要先算成本。", "news": "10/31、11/1：二進七星山、騎車 145K", "photo": "kk-assets/03.jpg", "cut": "kk-assets/03/cut-1.webp", "mascot": "kk-assets/03/mascot.png"}, {"id": "00", "name": "Kenty", "title": "文書／魔王", "dept": "殘酷影像與檔案管理部", "type": "情報販子", "score": 78, "km": 3627, "feats": ["226 x2", "環台賽", "三塔", "東三", "四極點", "泳渡基隆嶼", "玉山"], "trait": "舉相機的時候最溫和，相機一放下就是園區的攝影狙擊手。", "news": "10/31、11/1：二進七星山、騎車 145K", "photo": "kk-assets/00.jpg", "cut": "kk-assets/00/cut-1.webp", "mascot": "kk-assets/00/mascot.png"}, {"id": "16", "name": "Ryan", "title": "長距離拉扯專員", "dept": "瘋子級暴力破風部", "type": "強大卻卑鄙", "score": 76, "km": 620, "feats": ["雙塔", "如來神掌"], "trait": "長距離拉扯專員，最大的興趣是問你要不要再一圈。", "news": "", "photo": "kk-assets/16.jpg", "cut": "kk-assets/16/cut-1.webp", "mascot": "kk-assets/16/mascot.png"}, {"id": "07", "name": "Daniel Yang", "title": "千里馬之子", "dept": "絕望傳承：千里馬家族", "type": "強大卻卑鄙", "score": 75, "km": 540, "feats": ["180 x3"], "trait": "父親的基因複製品，連喘氣的節奏都一模一樣。", "news": "", "photo": "kk-assets/07.jpg", "cut": "kk-assets/07/cut-1.webp", "mascot": "kk-assets/07/mascot.png"}, {"id": "15", "name": "阿俊", "title": "正哥子", "dept": "絕望傳承：Hash 角頭父子檔", "type": "扮豬吃老虎", "score": 72, "km": 403, "feats": ["113 x2", "雪山", "武嶺", "如來神掌"], "trait": "大二的正哥子，年輕人的體力是老爸的參考答案。", "news": "", "photo": "kk-assets/15.jpg", "cut": "", "mascot": ""}, {"id": "23", "name": "Rick", "title": "新鮮肝臟", "dept": "戰略核武外掛與高價值資產", "type": "空白牌騙子", "score": 71, "km": 360, "feats": ["北高 14h"], "trait": "碗公的朋友，北高 14 小時後仍能笑著說「還好」。", "news": "", "photo": "kk-assets/23.jpg", "cut": "kk-assets/23/cut-1.webp", "mascot": ""}, {"id": "12", "name": "大旺", "title": "絞肉父子", "dept": "絕望傳承：無情絞肉父子檔", "type": "強大卻卑鄙", "score": 69, "km": 269, "feats": ["雪巴", "武嶺", "如來神掌", "42K x2"], "trait": "父子檔的爸爸，最愛說「再一坡就到了」，每次都騙人。", "news": "11/1：澎湖跑 42K", "photo": "kk-assets/12.jpg", "cut": "kk-assets/12/cut-1.webp", "mascot": "kk-assets/12/mascot.png"}, {"id": "13", "name": "小旺", "title": "絞肉父子", "dept": "絕望傳承：無情絞肉父子檔", "type": "強大卻卑鄙", "score": 69, "km": 269, "feats": ["雪巴", "武嶺", "如來神掌", "42K x2"], "trait": "父子檔的兒子，嘴巴很硬，腿比爸爸還誠實。", "news": "11/1：澎湖跑 42K", "photo": "kk-assets/13.jpg", "cut": "kk-assets/13/cut-1.webp", "mascot": "kk-assets/13/mascot.png"}, {"id": "17", "name": "Ady", "title": "海外引進傭兵", "dept": "瘋子級暴力破風部", "type": "空白牌騙子", "score": 65, "km": 163, "feats": ["21K", "42K", "萬眾騎 BIKE 中彰"], "trait": "海外傭兵，帶來最新國際痛苦指標，據說會用英文喊加油。", "news": "", "photo": "", "cut": "", "mascot": ""}, {"id": "24", "name": "阿彬哥", "title": "親屬連坐受害者", "dept": "絕望傳承：首腦家屬", "type": "空白牌騙子", "score": 52, "km": 30, "feats": ["玉山單攻（2026/11/23）"], "trait": "被親弟弟阿彬推入園區的無辜苦主，依然順利完成高海拔考驗。", "news": "", "photo": "kk-assets/24.jpg", "cut": "kk-assets/24/cut-1.webp", "mascot": ""}];
+const MEMBERS = [{"id": "08", "name": "彭馨慧", "title": "千里馬妻", "dept": "絕望傳承：千里馬家族", "type": "情報販子", "score": 100, "km": 0, "feats": [], "trait": "家裡的後勤指揮官，每次出發都準備三份補給表。", "news": "", "photo": "kk-assets/08.jpg", "cut": "kk-assets/08/cut-1.webp", "mascot": ""}, {"id": "10", "name": "Sam", "title": "終極絞肉機", "dept": "瘋子級暴力破風部", "type": "情報販子", "score": 99, "km": 5620, "feats": ["226 x10", "中雙塔", "環台賽", "東三", "西三", "四極點"], "trait": "D槽異動的神秘人物，隨身帶著自製電解質飲料到處傳教。", "news": "", "photo": "kk-assets/10.jpg", "cut": "kk-assets/10/cut-1.webp", "mascot": "kk-assets/10/mascot.png"}, {"id": "18", "name": "莎拉", "title": "226 外掛", "dept": "戰略核武外掛與高價值資產", "type": "扮豬吃老虎", "score": 99, "km": 1296, "feats": ["226（2026 CT 13:04:56）", "226（2026 IRONMAN 澎湖 14:13:25）", "113 墾丁", "42K x8", "北高", "越野跑", "泳渡基隆嶼", "泳渡日月潭", "泳渡澎湖灣 5K"], "trait": "226 超外掛，別人在喘氣，她在看風景。", "news": "11/1：完成 Ironman 113（墾丁）", "photo": "kk-assets/18.jpg", "cut": "kk-assets/18/web-sara-run.webp", "mascot": "kk-assets/18/sticker_photo1_01.png"}, {"id": "06", "name": "Jerry", "title": "千里馬", "dept": "絕望傳承：千里馬家族", "type": "強大卻卑鄙", "score": 92, "km": 3960, "feats": ["360 x2", "環島 x3", "玉山"], "trait": "跨國境的物理兵器，據說騎到一半會自己充電。", "news": "11/1：騎車 145K", "photo": "kk-assets/06.jpg", "cut": "kk-assets/06/cut-1.webp", "mascot": "kk-assets/06/mascot.png"}, {"id": "09", "name": "順子", "title": "絞肉鐵衛", "dept": "瘋子級暴力破風部", "type": "強大卻卑鄙", "score": 92, "km": 3925, "feats": ["226 x2", "113", "中雙塔", "環台賽", "東三", "西三", "四極點"], "trait": "絞肉鐵衛，「鐵衛」這個稱號是他自己取的。", "news": "11/1：完成 Ironman 113", "photo": "kk-assets/09.jpg", "cut": "kk-assets/09/cut-1.webp", "mascot": "kk-assets/09/mascot.png"}, {"id": "00", "name": "Kenty", "title": "文書／魔王", "dept": "殘酷影像與檔案管理部", "type": "情報販子", "score": 91, "km": 3627, "feats": ["226 x2", "環台賽", "三塔", "東三", "四極點", "泳渡基隆嶼", "玉山"], "trait": "舉相機的時候最溫和，相機一放下就是園區的攝影狙擊手。", "news": "10/31、11/1：二進七星山、騎車 145K", "photo": "kk-assets/00.jpg", "cut": "kk-assets/00/cut-1.webp", "mascot": "kk-assets/00/mascot.png"}, {"id": "25", "name": "Benson", "title": "13 號新進員工", "dept": "新進員工試用期", "type": "空白牌騙子", "score": 90, "km": 256, "feats": ["113 x2", "玉山單攻（2026/11/23）", "HARCO 2026 台北 個人組 34:47（總排 79/351）"], "trait": "報到第一天直接被送去單攻玉山，體驗園區最樸實無華的試用期。", "news": "", "photo": "kk-assets/25.jpg", "cut": "kk-assets/25/cut-1.webp", "mascot": ""}, {"id": "19", "name": "水母", "title": "A 級鐵肺豬仔", "dept": "戰略核武外掛與高價值資產", "type": "扮豬吃老虎", "score": 85, "km": 1805, "feats": ["113 x4", "515 x5", "東三", "雙塔", "越野跑", "泳渡基隆嶼"], "trait": "鐵肺豬仔，平地像魚，上坡就變成水母飄起來。", "news": "10/31、11/1：二進七星山、跑陽明山 5K", "photo": "kk-assets/19.jpg", "cut": "kk-assets/19/cut-1.webp", "mascot": "kk-assets/19/mascot.png"}, {"id": "01", "name": "阿彬", "title": "無情首腦", "dept": "核心決策與行政樞紐", "type": "強大卻卑鄙", "score": 84, "km": 1530, "feats": ["226（11:57:53）", "113 x3", "雙塔", "北高", "西進武嶺", "玉山"], "trait": "路線畫得比地圖還細，唯一怕的是等高線會來跟他抗議。", "news": "11/1：騎車 150K", "photo": "kk-assets/01.jpg", "cut": "kk-assets/01/cut-1.webp", "mascot": "kk-assets/01/mascot.png"}, {"id": "20", "name": "雅菁", "title": "頂級耐力豬仔", "dept": "戰略核武外掛與高價值資產", "type": "空白牌騙子", "score": 84, "km": 1575, "feats": ["IRONMAN 70.3 墾丁", "113 x2", "515 x2", "21K x3", "環島"], "trait": "耐力怪獸，裝死的功力一流，醒來還能再騎一輪。", "news": "11/1：完成 Ironman 113，成績 08:19:08", "photo": "kk-assets/20.jpg", "cut": "kk-assets/20/cut-1.webp", "mascot": "kk-assets/20/mascot.png"}, {"id": "22", "name": "碗公", "title": "連坐夫妻", "dept": "絕望傳承：連坐法受害夫妻", "type": "空白牌騙子", "score": 84, "km": 1503, "feats": ["四極點", "北高", "515", "泳渡日月潭", "42K x3", "萬金石馬拉松", "玉山 x10"], "trait": "練武奇才，據說在山頂打過一套太極，連風都讓他三分。", "news": "", "photo": "kk-assets/22.jpg", "cut": "kk-assets/22/cut-1.webp", "mascot": "kk-assets/22/mascot.png"}, {"id": "04", "name": "Mei", "title": "詐騙夫妻", "dept": "海陸雙棲詐騙誘捕部", "type": "扮豬吃老虎", "score": 83, "km": 1331, "feats": ["226 x2", "IRONMAN 澎湖 226", "113 x2", "42K x8", "富士山馬拉松", "大阪馬拉松", "泳渡基隆嶼"], "trait": "笑容超甜，講「今天輕鬆騎」時，周圍的人會默默開始祈禱。", "news": "", "photo": "kk-assets/04.jpg", "cut": "kk-assets/04/cut-1.webp", "mascot": "kk-assets/04/mascot.png"}, {"id": "05", "name": "腥大叔", "title": "詐騙夫妻", "dept": "海陸雙棲詐騙誘捕部", "type": "強大卻卑鄙", "score": 83, "km": 1331, "feats": ["226 x2", "IRONMAN 澎湖 226", "113 x2", "42K x8", "富士山馬拉松", "大阪馬拉松", "泳渡基隆嶼"], "trait": "平常是溫柔大哥，過了某個坡度會換一張臉。", "news": "", "photo": "kk-assets/05.jpg", "cut": "kk-assets/05/cut-1.webp", "mascot": "kk-assets/05/mascot.png"}, {"id": "11", "name": "Max", "title": "重裝壓陣車手", "dept": "瘋子級暴力破風部", "type": "強大卻卑鄙", "score": 82, "km": 1251, "feats": ["226 x3", "113 x5", "泳渡澎湖灣", "泳渡日月潭"], "trait": "壓陣專員，大家都說他是最溫柔的壓力。", "news": "", "photo": "kk-assets/11.jpg", "cut": "kk-assets/11/cut-1.webp", "mascot": "kk-assets/11/mascot.png"}, {"id": "03", "name": "Zoe", "title": "冷血秘書長", "dept": "核心決策與行政樞紐", "type": "扮豬吃老虎", "score": 82, "km": 1179, "feats": ["113 x8", "42K x6", "雪山"], "trait": "計算機不離手，連補給站的熱湯都要先算成本。", "news": "10/31、11/1：二進七星山、騎車 145K", "photo": "kk-assets/03.jpg", "cut": "kk-assets/03/cut-1.webp", "mascot": "kk-assets/03/mascot.png"}, {"id": "02", "name": "小雅", "title": "決策首腦", "dept": "核心決策與行政樞紐", "type": "扮豬吃老虎", "score": 81, "km": 1096, "feats": ["北高", "雙塔", "113", "515 x2"], "trait": "說話輕聲細語，但她的決策能讓人腿軟三天。", "news": "", "photo": "kk-assets/02.jpg", "cut": "kk-assets/02/cut-1.webp", "mascot": "kk-assets/02/mascot.png"}, {"id": "14", "name": "David 正哥", "title": "Hash Virus 會長", "dept": "絕望傳承：Hash 角頭父子檔", "type": "扮豬吃老虎", "score": 81, "km": 1119, "feats": ["226", "113 x2", "雪巴", "北南", "西進武嶺", "如來神掌", "超馬", "雪山", "玉山"], "trait": "Hash Virus 會長，據說他的補給包永遠多放一根香蕉。", "news": "", "photo": "kk-assets/14.jpg", "cut": "kk-assets/14/cut-1.webp", "mascot": "kk-assets/14/mascot.png"}, {"id": "21", "name": "小宛", "title": "連坐夫妻", "dept": "絕望傳承：連坐法受害夫妻", "type": "空白牌騙子", "score": 80, "km": 968, "feats": ["42K x5", "萬金石馬拉松", "北高", "515", "泳渡日月潭", "玉山 x10"], "trait": "買一送一的痛苦擔當，崩潰表情拿過三次金獎。", "news": "11/1：騎車 150K", "photo": "kk-assets/21.jpg", "cut": "kk-assets/21/cut-1.webp", "mascot": "kk-assets/21/mascot.png"}, {"id": "16", "name": "Ryan", "title": "長距離拉扯專員", "dept": "瘋子級暴力破風部", "type": "強大卻卑鄙", "score": 76, "km": 620, "feats": ["雙塔", "如來神掌"], "trait": "長距離拉扯專員，最大的興趣是問你要不要再一圈。", "news": "", "photo": "kk-assets/16.jpg", "cut": "kk-assets/16/cut-1.webp", "mascot": "kk-assets/16/mascot.png"}, {"id": "07", "name": "Daniel Yang", "title": "千里馬之子", "dept": "絕望傳承：千里馬家族", "type": "強大卻卑鄙", "score": 75, "km": 540, "feats": ["180 x3"], "trait": "父親的基因複製品，連喘氣的節奏都一模一樣。", "news": "", "photo": "kk-assets/07.jpg", "cut": "kk-assets/07/cut-1.webp", "mascot": "kk-assets/07/mascot.png"}, {"id": "15", "name": "阿俊", "title": "正哥子", "dept": "絕望傳承：Hash 角頭父子檔", "type": "扮豬吃老虎", "score": 72, "km": 403, "feats": ["113 x2", "雪山", "武嶺", "如來神掌"], "trait": "大二的正哥子，年輕人的體力是老爸的參考答案。", "news": "", "photo": "kk-assets/15.jpg", "cut": "", "mascot": ""}, {"id": "23", "name": "Rick", "title": "新鮮肝臟", "dept": "戰略核武外掛與高價值資產", "type": "空白牌騙子", "score": 71, "km": 360, "feats": ["北高 14h"], "trait": "碗公的朋友，北高 14 小時後仍能笑著說「還好」。", "news": "", "photo": "kk-assets/23.jpg", "cut": "kk-assets/23/cut-1.webp", "mascot": ""}, {"id": "12", "name": "大旺", "title": "絞肉父子", "dept": "絕望傳承：無情絞肉父子檔", "type": "強大卻卑鄙", "score": 69, "km": 269, "feats": ["雪巴", "武嶺", "如來神掌", "42K x2"], "trait": "父子檔的爸爸，最愛說「再一坡就到了」，每次都騙人。", "news": "11/1：澎湖跑 42K", "photo": "kk-assets/12.jpg", "cut": "kk-assets/12/cut-1.webp", "mascot": "kk-assets/12/mascot.png"}, {"id": "13", "name": "小旺", "title": "絞肉父子", "dept": "絕望傳承：無情絞肉父子檔", "type": "強大卻卑鄙", "score": 69, "km": 269, "feats": ["雪巴", "武嶺", "如來神掌", "42K x2"], "trait": "父子檔的兒子，嘴巴很硬，腿比爸爸還誠實。", "news": "11/1：澎湖跑 42K", "photo": "kk-assets/13.jpg", "cut": "kk-assets/13/cut-1.webp", "mascot": "kk-assets/13/mascot.png"}, {"id": "17", "name": "Ady", "title": "海外引進傭兵", "dept": "瘋子級暴力破風部", "type": "空白牌騙子", "score": 65, "km": 163, "feats": ["21K", "42K", "萬眾騎 BIKE 中彰"], "trait": "海外傭兵，帶來最新國際痛苦指標，據說會用英文喊加油。", "news": "", "photo": "", "cut": "", "mascot": ""}, {"id": "24", "name": "阿彬哥", "title": "親屬連坐受害者", "dept": "絕望傳承：首腦家屬", "type": "空白牌騙子", "score": 52, "km": 30, "feats": ["玉山單攻（2026/11/23）"], "trait": "被親弟弟阿彬推入園區的無辜苦主，依然順利完成高海拔考驗。", "news": "", "photo": "kk-assets/24.jpg", "cut": "kk-assets/24/cut-1.webp", "mascot": ""}];
 
 const EVENTS = [
-  { d:'2027-01-10', t:'渣打台北公益馬拉松', p:'Kenty 全馬，這一場目標 5 小時內。', href:'113/kenty-rpg.html' },
-  { d:'2027-02-13', t:'HARCO', p:'Kenty、莎拉。' },
-  { d:'2027-03-12', t:'HYROX', p:'莎拉 226 備賽中的穿插賽。' },
-  { d:'2027-03-27', t:'普悠瑪 226', p:'莎拉目標 Sub 12:30（CT 13:04:56）。', href:'113/226.html' },
-  { d:'2027-03-28', t:'普悠瑪 113', p:'小宛目標 7.5 小時、宛公 6 小時。', href:'113/index.html' },
   { d:'2026-11-23', t:'玉山單攻', p:'13 人生還｜30.11 km｜爬升 1,781 m｜15:30:34。' },
   { d:'2026-11-06', t:'四極點 620K', p:'活動紀錄與拍攝說明書。', href:'https://kentychen-collab.github.io/kk-park/1106-620k.html' },
   { d:'2026-11-01', t:'週末戰報', p:'莎拉、雅菁（08:19:08）、順子完成 113；大旺、小旺、豆腐澎湖 42K。' },
@@ -533,25 +735,219 @@ $('#chips').addEventListener('click', e => {
   if (window.Motion && !reduce) Motion.animate(shown, { opacity:[0,1], transform:['scale(.94)','scale(1)'] }, { delay: Motion.stagger(0.03), type:'spring', stiffness:260, damping:22 });
 });
 
-/* ===== 戰報 ===== */
+/* ===== 2027 上半年賽事（2026-12-25 更新；K＝Kenty） =====
+   角色：go 出賽、cheer 加油團、relay 接力、maybe 陪騎考慮中 */
 const today = new Date(); today.setHours(0,0,0,0);
+const ROLE = { go:'出賽', cheer:'加油團', relay:'接力', maybe:'陪騎考慮中', fly:'機票已訂' };
+const ROLE_S = { go:'出賽', cheer:'加油', relay:'接力', maybe:'陪騎?', fly:'✈ 已訂' };
+const RACES = [
+  { d:'2027-01-10', t:'渣打馬全馬', s:'渣打全馬', info:'總統府前 05:00 起跑', note:'K 這一場目標 5 小時內。', href:'113/kenty-rpg.html', who:{ '阿彬':'go', 'K':'go' } },
+  { d:'2027-01-16', end:'2027-01-18', t:'東四極 730', s:'東四極 730', info:'富貴角出發，1/18（一）06:00 國聖燈塔關門', who:{ '順子':'go', 'Small':'go', '社長':'go', 'K':'maybe' } },
+  { d:'2027-01-24', t:'FunRox 體驗賽', s:'FunRox', info:'', who:{ 'K':'go', '魚崽':'go' } },
+  { d:'2027-02-13', t:'HARCO 八項混合挑戰', s:'HARCO', info:'', who:{ '順子':'go', 'K':'go', '莎拉':'go' } },
+  { d:'2027-02-27', t:'瘋系列東三塔', s:'東三塔', info:'K 若陪騎，約 150K 算進 1000K 課表', who:{ '阿霞':'go', '大可愛':'go', 'K':'maybe' } },
+  { d:'2027-03-07', t:'雪巴陽明山站', s:'雪巴陽明山', info:'154 公里、爬升 4,200 m，至善國中起終點', who:{ '阿彬':'go' } },
+  { d:'2027-03-13', t:'LAVA 51.5', s:'LAVA 51.5', info:'', who:{ '順子':'go' } },
+  { d:'2027-03-14', t:'LAVA 180K', s:'LAVA 180K', info:'', who:{ 'Zoe':'go', '順子':'go' } },
+  { d:'2027-03-14', t:'HYROX 台北站・男子雙人', s:'HYROX 雙人', info:'南港展覽館（賽事 3/12–14）', who:{ '阿彬':'go', 'Benson':'go' } },
+  { d:'2027-03-27', t:'普悠瑪 113K', s:'普悠瑪 113', info:'台東活水湖 06:00', note:'小宛目標 7.5 小時、宛公 6 小時。', href:'113/index.html', who:{ '莎拉':'go', '小宛':'go', '宛公':'go', '順子':'go', 'K':'cheer' } },
+  { d:'2027-04-09', kind:'trip', s:'立榮 18:00', t:'澎湖去程', who:{ 'K':'fly', 'Zoe':'fly', '水母':'fly' } },
+  { d:'2027-04-11', t:'澎湖 IRONMAN 226', s:'澎湖 226', info:'', who:{ 'Sam':'go', '順子':'go', '阿彬':'go', 'Zoe':'go', 'K':'cheer', '雅菁':'cheer', '水母':'cheer' },
+    trip:[['去程','4/9（五）立榮 18:00'],['回程','4/12（一）華信 21:10'],['住宿','澎湖福朋喜來登 4/9–4/12，3 晚（K、Zoe、水母）'],['單車托運','城哥負責，每人 2,200 元'],['開車','Sam 哥開車，車上可載 6 台單車']] },
+  { d:'2027-04-12', kind:'trip', s:'華信 21:10', t:'澎湖回程', who:{ 'K':'fly', 'Zoe':'fly', '水母':'fly' } },
+  { d:'2027-04-24', t:'CT 226', s:'CT 226', info:'台東活水湖', note:'莎拉目標 Sub 12:30（上一場 CT 13:04:56）。', href:'113/226.html', who:{ '順子':'go', '莎拉':'go', 'K':'relay', 'Zoe':'relay' } }
+];
+const PEOPLE = ['K','阿彬','順子','莎拉','Zoe','Benson','小宛','宛公','Sam','水母','雅菁','Small','社長','阿霞','大可愛','魚崽'];
+const GUEST = new Set(['Small','社長','阿霞','大可愛','魚崽']);
+const WD = '日一二三四五六';
+const dt = s => new Date(s + 'T00:00:00');
+const md = s => { const d = dt(s); return `${d.getMonth()+1}/${d.getDate()}`; };
+const dateLabel = r => r.end ? `${md(r.d)}（${WD[dt(r.d).getDay()]}）–${md(r.end)}（${WD[dt(r.end).getDay()]}）` : `${md(r.d)}（${WD[dt(r.d).getDay()]}）`;
+const mk = (n, role, short) => `<span class="mk ${role}${n === 'K' ? ' me' : ''}" title="${esc(n)}：${ROLE[role]}">${esc(n)}${role === 'go' ? '' : '・' + (short ? ROLE_S[role] : ROLE[role])}</span>`;
+const legendHTML = ['go','cheer','relay','maybe'].map(r => `<span class="mk ${r}">${ROLE[r]}</span>`).join('') + '<span>外框加圈＝K</span>';
+$('#legend').innerHTML = legendHTML; $('#legend2').innerHTML = Object.keys(ROLE).map(r => `<span class="mk ${r}">${ROLE_S[r]}</span>`).join('');
+
+/* 戰報倒數也吃同一份賽事資料 */
+RACES.filter(r => !r.kind).forEach(r => EVENTS.push({ d:r.d, t:r.t, href:r.href, who:r.who, p:[r.info, r.note].filter(Boolean).join('。') }));
+
+/* 賽事表：逐月 */
+const MONTHS = [1,2,3,4];
+$('#months').innerHTML = MONTHS.map(m => {
+  const rs = RACES.filter(r => !r.kind && dt(r.d).getMonth() + 1 === m);
+  return `<div class="mon" data-reveal><h3>${m} 月<small>${rs.length} 場</small></h3>` + rs.map(r => {
+    const title = r.href ? `<a href="${r.href}">${esc(r.t)}</a>` : esc(r.t);
+    const order = ['go','relay','cheer','maybe'];
+    const who = Object.entries(r.who).sort((a, b) => order.indexOf(a[1]) - order.indexOf(b[1])).map(([n, ro]) => mk(n, ro)).join('');
+    return `<div class="race"><time datetime="${r.d}">${dateLabel(r)}</time><b>${title}</b>${r.info ? `<p>${esc(r.info)}</p>` : ''}${r.note ? `<p>${esc(r.note)}</p>` : ''}<div class="who">${who}</div>${r.trip ? `<dl class="trip">${r.trip.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}</div>`;
+  }).join('') + '</div>';
+}).join('');
+
+/* 行事曆表：月份切換，成員欄 sticky */
+const calTabsEl = $('#calTabs'), calWrap = $('#calWrap');
+const TABS = [...MONTHS.map(m => [String(m), `${m} 月`]), ['all', '1–4 月']];
+const drawCal = key => {
+  const rs = RACES.filter(r => key === 'all' || String(dt(r.d).getMonth() + 1) === key);
+  let head = '<th class="nm" scope="col">成員</th>', lastM = 0;
+  rs.forEach(r => {
+    const m = dt(r.d).getMonth() + 1;
+    if (key === 'all' && m !== lastM) { head += `<th class="mo" scope="col">${m} 月</th>`; lastM = m; }
+    head += `<th scope="col"${r.kind ? ' class="tp"' : ''}><time datetime="${r.d}">${r.end ? md(r.d) + '–' + dt(r.end).getDate() : md(r.d)}</time><small>週${WD[dt(r.d).getDay()]}</small><span>${esc(r.s)}</span>${r.kind ? '' : `<button type="button" class="ics" data-i="${RACES.indexOf(r)}" aria-label="把 ${esc(r.t)} 加入行事曆">＋行事曆</button>`}</th>`;
+  });
+  const rows = PEOPLE.filter(n => key === 'all' || rs.some(r => r.who[n]) || n === 'K').map(n => {
+    let cells = '', lm = 0, cnt = 0;
+    rs.forEach(r => {
+      const m = dt(r.d).getMonth() + 1;
+      if (key === 'all' && m !== lm) { cells += '<td class="e" aria-hidden="true"></td>'; lm = m; }
+      const ro = r.who[n]; if (ro && !r.kind) cnt++;
+      cells += ro ? `<td>${`<span class="mk ${ro}" title="${ROLE[ro]}">${ROLE_S[ro]}</span>`}</td>` : '<td class="e"><span class="sr">無</span></td>';
+    });
+    return `<tr class="${n === 'K' ? 'k' : ''}"><th class="nm" scope="row">${esc(n)}<small>${GUEST.has(n) ? '園外' : cnt + ' 場'}</small></th>${cells}</tr>`;
+  }).join('');
+  calWrap.innerHTML = `<table class="cal"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+  calWrap.scrollLeft = 0;
+};
+const firstTab = (() => { const up = RACES.filter(r => !r.kind).find(r => dt(r.end || r.d) >= today); return up ? String(dt(up.d).getMonth() + 1) : '1'; })();
+calTabsEl.innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" data-k="${k}" aria-selected="${k === firstTab}">${l}</button>`).join('');
+calTabsEl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  calTabsEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
+  drawCal(b.dataset.k);
+});
+drawCal(firstTab);
+
+/* ===== 下一場倒數 ===== */
+{
+  const races = RACES.filter(r => !r.kind);
+  const live = races.filter(r => dt(r.end || r.d) >= today);
+  const body = $('#nuBody');
+  if (!live.length) { $('#nuD').textContent = '—'; body.innerHTML = '<div class="nu-r"><h2>2027 上半年賽事都跑完了</h2></div>'; }
+  else {
+    const first = live[0].d, now = live.filter(r => r.d === first);
+    const diff = Math.round((dt(first) - today) / 864e5);
+    $('#nuD').textContent = diff > 0 ? `D-${diff}` : 'D-DAY';
+    $('#nuDl').textContent = diff > 0 ? `還有 ${diff} 天` : (dt(first) < today ? '進行中' : '就是今天');
+    const names = ro => r => Object.entries(r.who).filter(x => x[1] === ro).map(x => esc(x[0])).join('、');
+    body.innerHTML = now.map(r => {
+      const go = names('go')(r), oth = [['relay','接力'],['cheer','加油團'],['maybe','陪騎考慮中']].map(([ro, l]) => names(ro)(r) ? `${l}：${names(ro)(r)}` : '').filter(Boolean).join('｜');
+      return `<div class="nu-r"><time datetime="${r.d}">${dt(r.d).getFullYear()}・${dateLabel(r)}</time>
+        <h2>${r.href ? `<a href="${r.href}">${esc(r.t)}</a>` : esc(r.t)}</h2>
+        <div class="nu-go"><span>出賽</span>${go || '—'}</div>${oth ? `<p>${oth}</p>` : ''}${r.info ? `<p>${esc(r.info)}</p>` : ''}</div>`;
+    }).join('') + `<div class="nu-foot"><a class="btn" href="#cheer">去加油牆留言 ↓</a>${live[now.length] ? `<span>再下一場：${md(live[now.length].d)} ${esc(live[now.length].t)}</span>` : ''}</div>`;
+    $('#cwHint').textContent = `幫 ${md(first)} ${now.map(r => r.t).join('、')} 出賽的人留句話。`;
+  }
+}
+
+/* ===== 加油牆（只存在這台裝置的瀏覽器 localStorage） ===== */
+{
+  const KEY = 'kk-cheer-wall-v1', ME = 'kk-cheer-me';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} };
+  let me; try { me = localStorage.getItem(ME); if (!me) { me = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(ME, me); } } catch (e) { me = 'local'; }
+  let msgs = load();
+  const fmt = t => { const d = new Date(t); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+  const draw = () => {
+    $('#cwList').innerHTML = msgs.length ? msgs.slice().sort((a, b) => b.t - a.t).map(m => `<li class="msg"><header><b>${esc(m.n)}</b><time>${fmt(m.t)}</time></header><p>${esc(m.x)}</p>${m.o === me ? `<button type="button" class="del" data-id="${esc(m.id)}">刪除我的留言</button>` : ''}</li>`).join('') : '<li class="empty">還沒有人留言，搶頭香。</li>';
+  };
+  const f = $('#cwForm'), nm = $('#cwName'), tx = $('#cwText');
+  try { nm.value = localStorage.getItem('kk-cheer-name') || ''; } catch (e) {}
+  tx.addEventListener('input', () => { $('#cwCount').textContent = `${tx.value.length} / 200`; });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = nm.value.trim(), x = tx.value.trim(); if (!n || !x) return;
+    msgs.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n: n.slice(0, 20), x: x.slice(0, 200), t: Date.now(), o: me });
+    save(msgs); try { localStorage.setItem('kk-cheer-name', n); } catch (e) {}
+    tx.value = ''; $('#cwCount').textContent = '0 / 200'; draw(); $('#cwList').scrollTop = 0;
+  });
+  $('#cwList').addEventListener('click', e => {
+    const b = e.target.closest('.del'); if (!b) return;
+    msgs = msgs.filter(m => !(m.id === b.dataset.id && m.o === me)); save(msgs); draw();
+  });
+  addEventListener('storage', e => { if (e.key === KEY) { msgs = load(); draw(); } });
+  draw();
+}
+
+/* ===== 一鍵加入行事曆（.ics，全天事件） ===== */
+const icsText = r => {
+  const ymd = d => `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const end = dt(r.end || r.d); end.setDate(end.getDate() + 1);
+  const escI = v => String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const go = Object.entries(r.who).filter(x => x[1] === 'go').map(x => x[0]).join('、');
+  const oth = Object.entries(r.who).filter(x => x[1] !== 'go').map(([n, ro]) => `${n}（${ROLE[ro]}）`).join('、');
+  const fold = line => { const enc = new TextEncoder(); let out = '', cur = '', n = 0; for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 73) { out += cur + '\r\n '; cur = ''; n = 1; } cur += ch; n += b; } return out + cur; };
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//KK Park//Race Calendar//ZH-TW','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+    `UID:kk-${r.d}-${encodeURIComponent(r.s).replace(/%/g, '')}@kentychen-collab.github.io`, `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${ymd(dt(r.d))}`, `DTEND;VALUE=DATE:${ymd(end)}`,
+    `SUMMARY:${escI(`${r.t}｜${go || '—'}`)}`,
+    `DESCRIPTION:${escI([`出賽：${go || '—'}`, oth && `其他：${oth}`, r.info, r.note, 'KK 園區 4.0'].filter(Boolean).join('\n'))}`,
+    'TRANSP:TRANSPARENT','END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+};
+const saveIcs = r => {
+  const txt = icsText(r), name = `KK-${r.d}-${r.s.replace(/[^\w\u4e00-\u9fff.-]+/g, '')}.ics`;
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) { location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(txt); return; }
+  const url = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+};
+calWrap.addEventListener('click', e => { const b = e.target.closest('.ics'); if (b) saveIcs(RACES[+b.dataset.i]); });
+
+/* 二月 1000K */
+const WEEKS = [
+  { n:1, from:'2027-02-01', km:270, wkd:'平日夜騎 30K×3', sat:100, sun:80, note:'' },
+  { n:2, from:'2027-02-08', km:170, wkd:'平日夜騎 30K×3', sat:'HARCO', sun:80, light:true, note:'HARCO 週減量：2/13（六）比 HARCO，2/14（日）輕鬆 80K。' },
+  { n:3, from:'2027-02-15', km:310, wkd:'平日夜騎 30K×3', sat:120, sun:100, note:'全月最重的一週。' },
+  { n:4, from:'2027-02-22', km:260, wkd:'平日夜騎 30K×2', sat:150, sun:50, satTag:'東三塔', note:'2/27（六）東三塔陪騎約 150K；如果不陪騎，要另外補一趟長距離才湊得到 1,000K。2/28（日）輕鬆 50K 收尾。' }
+];
+const TOT = WEEKS.reduce((a, w) => a + w.km, 0);
+$('#k1kTot').textContent = TOT.toLocaleString();
+const wmax = Math.max(...WEEKS.map(w => w.km));
+let run = 0;
+$('#cum').innerHTML = WEEKS.map(w => { run += w.km; return `<div><span>第${w.n}週</span><i style="--w:${(run / TOT * 100).toFixed(1)}%"></i><span>${run.toLocaleString()}</span></div>`; }).join('');
+const addD = (s, k) => { const d = dt(s); d.setDate(d.getDate() + k); return d; };
+const dlab = d => `${d.getMonth()+1}/${d.getDate()}`;
+$('#weeks').innerHTML = WEEKS.map(w => {
+  const sat = addD(w.from, 5), sun = addD(w.from, 6), end = sun;
+  const satCell = typeof w.sat === 'number'
+    ? `<div class="day ride${w.satTag ? ' race' : ''}"><time>六 ${dlab(sat)}</time><b>${w.sat}K</b>${w.satTag ? `<time>${w.satTag}</time>` : ''}</div>`
+    : `<div class="day race"><time>六 ${dlab(sat)}</time><b>${w.sat}</b></div>`;
+  return `<div class="wkr${w.light ? ' light' : ''}" data-reveal>
+    <div class="wkh"><b>第 ${w.n} 週<small>${dlab(dt(w.from))}–${dlab(end)}</small></b><em>${w.km}<small>K</small></em></div>
+    <div class="wbar"><i style="--w:${(w.km / wmax * 100).toFixed(1)}%"></i></div>
+    <div class="days"><div class="day wkd"><time>一～五 ${dlab(dt(w.from))}–${dlab(addD(w.from, 4))}</time><b>${w.wkd}</b></div>${satCell}<div class="day ride"><time>日 ${dlab(sun)}</time><b>${w.sun}K</b></div></div>
+    ${w.note ? `<p>${esc(w.note)}</p>` : ''}</div>`;
+}).join('');
+
+/* ===== 戰報 ===== */
 const evHTML = e => {
   const d = new Date(e.d + 'T00:00:00'), diff = Math.round((d - today) / 864e5);
   const tag = diff > 0 ? `<span class="left">D-${diff}</span>` : diff === 0 ? `<span class="left">今天</span>` : '';
   const title = e.href ? `<a href="${e.href}"${/^https?:/.test(e.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(e.t)}</a>` : esc(e.t);
-  return `<div class="ev${diff < 0 ? ' done' : ''}"><time datetime="${e.d}">${d.getMonth()+1}/${d.getDate()}<small>${d.getFullYear()}</small></time>
-    <div><b>${title}</b>${tag}<p>${esc(e.p)}</p></div></div>`;
+  let roles = '', kb = '';
+  if (e.who) {
+    const W = Object.entries(e.who), pick = ro => W.filter(x => x[1] === ro).map(x => esc(x[0]));
+    roles = [['go','出賽'],['relay','接力'],['cheer','加油團']].map(([ro, l]) => pick(ro).length ? `${l}：${pick(ro).join('、')}` : '').filter(Boolean);
+    if (pick('maybe').length) roles.push(`陪騎：${pick('maybe').join('、')}（考慮中）`);
+    roles = `<p class="ro">${roles.join('<i>｜</i>')}</p>`;
+    const k = e.who.K; if (k) kb = `<span class="kb ${k}">${k === 'maybe' ? '陪騎考慮中' : 'K ' + ROLE[k]}</span>`;
+  }
+  return `<div class="ev${diff < 0 ? ' done' : ''}"><time datetime="${e.d}">${d.getMonth()+1}/${d.getDate()}<small>${d.getFullYear()} 週${'日一二三四五六'[d.getDay()]}</small></time>
+    <div><b>${title}</b>${tag}${kb}${roles}${e.p ? `<p>${esc(e.p)}${/[。）]$/.test(e.p) ? '' : '。'}</p>` : ''}</div></div>`;
 };
 const sorted = EVENTS.slice().sort((a, b) => a.d.localeCompare(b.d));
-$('#next').innerHTML = sorted.filter(e => new Date(e.d + 'T00:00:00') >= today).map(evHTML).join('') || '<p>目前沒有排定的出征。</p>';
+{ let lastM = '';
+  $('#next').innerHTML = sorted.filter(e => new Date(e.d + 'T00:00:00') >= today).map(e => {
+    const d = new Date(e.d + 'T00:00:00'), key = `${d.getFullYear()} 年 ${d.getMonth()+1} 月`;
+    const h = key !== lastM ? `<h4 class="evm">${key}</h4>` : ''; lastM = key; return h + evHTML(e);
+  }).join('') || '<p>目前沒有排定的出征。</p>'; }
 $('#done').innerHTML = sorted.filter(e => new Date(e.d + 'T00:00:00') < today).reverse().map(evHTML).join('');
 
 /* ===== 分區高亮 ===== */
 const tabs = [...document.querySelectorAll('.tabs a')];
 const io = new IntersectionObserver(es => es.forEach(en => {
-  if (en.isIntersecting) tabs.forEach(t => t.setAttribute('aria-current', t.getAttribute('href') === '#' + en.target.id));
+  if (en.isIntersecting) { const id = ['races','calendar','k1000'].includes(en.target.id) ? 'calendar' : en.target.id; tabs.forEach(t => t.setAttribute('aria-current', t.getAttribute('href') === '#' + id)); }
 }), { rootMargin: '-40% 0px -55% 0px' });
-['values','board','members','pages','events'].forEach(id => io.observe(document.getElementById(id)));
+['values','board','members','pages','events','races','calendar','k1000'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 /* 排行長條進場（不依賴 Motion） */
 new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); o.disconnect(); } }), { threshold: .2 }).observe($('#list'));
