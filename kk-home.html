@@ -267,6 +267,31 @@ footer{padding:var(--sp-48) 0;font-size:var(--fs-14);color:var(--mute);display:f
 .ics{display:inline-flex;align-items:center;justify-content:center;margin-top:var(--sp-8);min-height:32px;padding:0 var(--sp-12);border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:800 11px/1 var(--font);white-space:nowrap;cursor:pointer}
 .ics:hover{border-color:var(--accent);color:var(--accent-ink)}
 .ics:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 秒數倒數 */
+.clk{display:flex;gap:var(--sp-4);margin-top:var(--sp-12);justify-content:center}
+.clk span{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:var(--sp-4);border-radius:var(--r-8);background:var(--surface2)}
+.clk b{font:900 var(--fs-24)/1.1 Inter,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.clk i{font-style:normal;font-size:11px;font-weight:800;color:var(--mute)}
+.clk .s{background:var(--accent);color:var(--on-accent)}.clk .s i{color:inherit;opacity:.85}
+.clk .go{background:none;font-weight:900;color:var(--accent-ink)}
+@media (max-width:640px){.nu-d{flex-wrap:wrap}.clk{flex-basis:100%;justify-content:flex-start;margin-top:var(--sp-4)}.clk span{min-width:56px}}
+/* 加油牆開合 */
+.cwd{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-24)}
+.cwd>summary{display:flex;align-items:center;gap:var(--sp-12);min-height:56px;padding:var(--sp-12) var(--sp-24);cursor:pointer;list-style:none}
+.cwd>summary::-webkit-details-marker{display:none}
+.cwd>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-24)}
+.cwt{font-size:var(--fs-18);font-weight:900}
+.cwn{font-size:var(--fs-14);color:var(--mute)}
+.cwa{margin-left:auto;font-size:var(--fs-14);font-weight:800;color:var(--accent-ink);white-space:nowrap}
+.cwd .cw{border:0;border-top:1px solid var(--line);border-radius:0 0 var(--r-24) var(--r-24);background:none}
+@media (max-width:640px){.cwd>summary{padding:var(--sp-12) var(--sp-16)}}
+/* 個人倒數標籤 */
+.row .nm .cdt,.mem .tx .cdt{display:inline-block;width:max-content;max-width:100%;margin:var(--sp-4) 0 0;padding:1px var(--sp-8);border-radius:999px;border:1px solid var(--line);font-size:var(--fs-12);font-weight:800;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);background:none}
+.row .nm .cdt{margin-left:var(--sp-8)}
+.row .nm .cdt.hot,.mem .tx .cdt.hot{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-size:var(--fs-14);font-weight:900;padding:2px var(--sp-12)}
+.row .nm .cdt.mid,.mem .tx .cdt.mid{border-color:var(--accent);color:var(--accent-ink)}
+.row .nm .cdt.low,.mem .tx .cdt.low{font-weight:700}
+@media (max-width:640px){.row .nm .cdt{display:block;margin:var(--sp-4) 0 0}}
 /* ===== 2027 賽事表 ===== */
 .months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-16)}
 .mon{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-24);padding:var(--sp-24) var(--sp-16) var(--sp-8)}
@@ -406,7 +431,7 @@ html[data-theme="light"] .mk.relay{color:#1554B8}html[data-theme="dark"] .mk.rel
   <section class="nextup" id="nextup" aria-label="下一場賽事倒數">
     <div class="wrap">
       <div class="nu">
-        <div class="nu-d"><small>NEXT RACE</small><b id="nuD">D-</b><span id="nuDl"></span></div>
+        <div class="nu-d"><small>NEXT RACE</small><b id="nuD">D-</b><span id="nuDl"></span><div class="clk" id="nuClk" aria-hidden="true"></div></div>
         <div id="nuBody"></div>
       </div>
     </div>
@@ -415,6 +440,8 @@ html[data-theme="light"] .mk.relay{color:#1554B8}html[data-theme="dark"] .mk.rel
   <!-- 加油牆 -->
   <section class="cheer" id="cheer" aria-label="加油牆">
     <div class="wrap">
+      <details class="cwd" id="cwd">
+      <summary><span class="cwt">加油牆</span><span class="cwn" id="cwN">0 則留言</span><span class="cwa">展開留言 ＋</span></summary>
       <div class="cw">
         <div>
           <h3>加油牆</h3>
@@ -427,6 +454,7 @@ html[data-theme="light"] .mk.relay{color:#1554B8}html[data-theme="dark"] .mk.rel
         </div>
         <ul class="msgs" id="cwList" aria-live="polite"></ul>
       </div>
+      </details>
     </div>
   </section>
 
@@ -737,11 +765,13 @@ $('#chips').addEventListener('click', e => {
 
 /* ===== 2027 上半年賽事（2026-12-25 更新；K＝Kenty） =====
    角色：go 出賽、cheer 加油團、relay 接力、maybe 陪騎考慮中 */
-const today = new Date(); today.setHours(0,0,0,0);
+/* 「今天」一律用台灣時間（UTC+8），在國外打開也一樣 */
+const twNow = () => new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000);
+const today = twNow(); today.setHours(0,0,0,0);
 const ROLE = { go:'出賽', cheer:'加油團', relay:'接力', maybe:'陪騎考慮中', fly:'機票已訂' };
 const ROLE_S = { go:'出賽', cheer:'加油', relay:'接力', maybe:'陪騎?', fly:'✈ 已訂' };
 const RACES = [
-  { d:'2027-01-10', t:'渣打馬全馬', s:'渣打全馬', info:'總統府前 05:00 起跑', note:'K 這一場目標 5 小時內。', href:'113/kenty-rpg.html', who:{ '阿彬':'go', 'K':'go' } },
+  { d:'2027-01-10', t:'渣打馬全馬', s:'渣打全馬', info:'總統府前 05:00 起跑', note:'K 這一場目標 5 小時內。', href:'113/kenty-rpg.html', time:'05:00', who:{ 'Ryan':'go', '阿彬':'go', 'K':'go' } },
   { d:'2027-01-16', end:'2027-01-18', t:'東四極 730', s:'東四極 730', info:'富貴角出發，1/18（一）06:00 國聖燈塔關門', who:{ '順子':'go', 'Small':'go', '社長':'go', 'K':'maybe' } },
   { d:'2027-01-24', t:'FunRox 體驗賽', s:'FunRox', info:'', who:{ 'K':'go', '魚崽':'go' } },
   { d:'2027-02-13', t:'HARCO 八項混合挑戰', s:'HARCO', info:'', who:{ '順子':'go', 'K':'go', '莎拉':'go' } },
@@ -750,14 +780,16 @@ const RACES = [
   { d:'2027-03-13', t:'LAVA 51.5', s:'LAVA 51.5', info:'', who:{ '順子':'go' } },
   { d:'2027-03-14', t:'LAVA 180K', s:'LAVA 180K', info:'', who:{ 'Zoe':'go', '順子':'go' } },
   { d:'2027-03-14', t:'HYROX 台北站・男子雙人', s:'HYROX 雙人', info:'南港展覽館（賽事 3/12–14）', who:{ '阿彬':'go', 'Benson':'go' } },
-  { d:'2027-03-27', t:'普悠瑪 113K', s:'普悠瑪 113', info:'台東活水湖 06:00', note:'小宛目標 7.5 小時、宛公 6 小時。', href:'113/index.html', who:{ '莎拉':'go', '小宛':'go', '宛公':'go', '順子':'go', 'K':'cheer' } },
+  { d:'2027-03-27', t:'普悠瑪 113K', s:'普悠瑪 113', info:'台東活水湖 06:00', time:'06:00', note:'小宛目標 7.5 小時、宛公 6 小時。', href:'113/index.html', who:{ '莎拉':'go', '小宛':'go', '宛公':'go', '順子':'go', 'K':'cheer' } },
   { d:'2027-04-09', kind:'trip', s:'立榮 18:00', t:'澎湖去程', who:{ 'K':'fly', 'Zoe':'fly', '水母':'fly' } },
   { d:'2027-04-11', t:'澎湖 IRONMAN 226', s:'澎湖 226', info:'', who:{ 'Sam':'go', '順子':'go', '阿彬':'go', 'Zoe':'go', 'K':'cheer', '雅菁':'cheer', '水母':'cheer' },
     trip:[['去程','4/9（五）立榮 18:00'],['回程','4/12（一）華信 21:10'],['住宿','澎湖福朋喜來登 4/9–4/12，3 晚（K、Zoe、水母）'],['單車托運','城哥負責，每人 2,200 元'],['開車','Sam 哥開車，車上可載 6 台單車']] },
   { d:'2027-04-12', kind:'trip', s:'華信 21:10', t:'澎湖回程', who:{ 'K':'fly', 'Zoe':'fly', '水母':'fly' } },
   { d:'2027-04-24', t:'CT 226', s:'CT 226', info:'台東活水湖', note:'莎拉目標 Sub 12:30（上一場 CT 13:04:56）。', href:'113/226.html', who:{ '順子':'go', '莎拉':'go', 'K':'relay', 'Zoe':'relay' } }
 ];
-const PEOPLE = ['K','阿彬','順子','莎拉','Zoe','Benson','小宛','宛公','Sam','水母','雅菁','Small','社長','阿霞','大可愛','魚崽'];
+const PEOPLE = ['K','阿彬','Ryan','順子','莎拉','Zoe','Benson','小宛','宛公','Sam','水母','雅菁','Small','社長','阿霞','大可愛','魚崽'];
+/* 賽事表名字 → 名冊編號（K＝Kenty、宛公＝碗公）。新增賽事時名字已在這裡就不用改 */
+const MID = { K:'00', '阿彬':'01', 'Zoe':'03', '順子':'09', 'Sam':'10', 'Ryan':'16', '莎拉':'18', '水母':'19', '雅菁':'20', '小宛':'21', '宛公':'22', 'Benson':'25' };
 const GUEST = new Set(['Small','社長','阿霞','大可愛','魚崽']);
 const WD = '日一二三四五六';
 const dt = s => new Date(s + 'T00:00:00');
@@ -815,6 +847,28 @@ calTabsEl.addEventListener('click', e => {
 });
 drawCal(firstTab);
 
+/* ===== 個人下一場倒數（出賽、接力、加油團；陪騎不算） =====
+   掛在戰力榜與成員牆的名字下方，不蓋照片 */
+{
+  const ROLE_TAG = { go:'', relay:'・接力', cheer:'・加油' };
+  const nextOf = id => RACES.filter(r => !r.kind && dt(r.end || r.d) >= today)
+    .flatMap(r => Object.entries(r.who).filter(([n, ro]) => MID[n] === id && ro in ROLE_TAG).map(([, ro]) => ({ r, ro })))
+    .sort((a, b) => a.r.d.localeCompare(b.r.d))[0];
+  const tag = id => {
+    const x = nextOf(id); if (!x) return null;
+    const n = Math.round((dt(x.r.d) - today) / 864e5);
+    const el = document.createElement('span');
+    el.className = 'cdt ' + (n <= 7 ? 'hot' : n < 30 ? 'mid' : 'low');
+    el.title = `${x.r.t}｜${md(x.r.d)}`;
+    el.textContent = `${x.r.s} ${n > 0 ? 'D-' + n : (dt(x.r.d) < today ? '進行中' : '今天')}${ROLE_TAG[x.ro]}`;
+    return el;
+  };
+  document.querySelectorAll('#list .row, #wall .mem').forEach(a => {
+    const id = (a.getAttribute('href') || '').split('#')[1], t = id && tag(id); if (!t) return;
+    a.querySelector('.nm span, .tx b').after(t);
+  });
+}
+
 /* ===== 下一場倒數 ===== */
 {
   const races = RACES.filter(r => !r.kind);
@@ -828,12 +882,24 @@ drawCal(firstTab);
     $('#nuDl').textContent = diff > 0 ? `還有 ${diff} 天` : (dt(first) < today ? '進行中' : '就是今天');
     const names = ro => r => Object.entries(r.who).filter(x => x[1] === ro).map(x => esc(x[0])).join('、');
     body.innerHTML = now.map(r => {
-      const go = names('go')(r), oth = [['relay','接力'],['cheer','加油團'],['maybe','陪騎考慮中']].map(([ro, l]) => names(ro)(r) ? `${l}：${names(ro)(r)}` : '').filter(Boolean).join('｜');
+      const go = names('go')(r), oth = [['relay','接力'],['cheer','加油團']].map(([ro, l]) => names(ro)(r) ? `${l}：${names(ro)(r)}` : '').filter(Boolean).join('｜');
       return `<div class="nu-r"><time datetime="${r.d}">${dt(r.d).getFullYear()}・${dateLabel(r)}</time>
         <h2>${r.href ? `<a href="${r.href}">${esc(r.t)}</a>` : esc(r.t)}</h2>
         <div class="nu-go"><span>出賽</span>${go || '—'}</div>${oth ? `<p>${oth}</p>` : ''}${r.info ? `<p>${esc(r.info)}</p>` : ''}</div>`;
-    }).join('') + `<div class="nu-foot"><a class="btn" href="#cheer">去加油牆留言 ↓</a>${live[now.length] ? `<span>再下一場：${md(live[now.length].d)} ${esc(live[now.length].t)}</span>` : ''}</div>`;
+    }).join('') + `<div class="nu-foot"><a class="btn" href="#cheer" id="toCheer">去加油牆留言 ↓</a>${live[now.length] ? `<span>再下一場：${md(live[now.length].d)} ${esc(live[now.length].t)}</span>` : ''}</div>`;
     $('#cwHint').textContent = `幫 ${md(first)} ${now.map(r => r.t).join('、')} 出賽的人留句話。`;
+    /* 秒數倒數：有 time 用鳴槍時間，沒有就算到當天 00:00（台灣時間） */
+    const start = new Date(`${first}T${now[0].time || '00:00'}:00+08:00`), clk = $('#nuClk');
+    const p2 = n => String(n).padStart(2, '0');
+    const tick = () => {
+      const ms = start - Date.now();
+      if (ms <= 0) { clk.innerHTML = '<span class="go">已鳴槍・衝！</span>'; return false; }
+      const t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+      clk.innerHTML = `<span><b>${d}</b><i>天</i></span><span><b>${p2(h)}</b><i>時</i></span><span><b>${p2(m)}</b><i>分</i></span><span class="s"><b>${p2(sec)}</b><i>秒</i></span>`;
+      return true;
+    };
+    if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 1000); }
+    if (now[0].time) $('#nuDl').textContent = `${now[0].time} 鳴槍・${$('#nuDl').textContent}`;
   }
 }
 
@@ -846,6 +912,7 @@ drawCal(firstTab);
   let msgs = load();
   const fmt = t => { const d = new Date(t); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
   const draw = () => {
+    $('#cwN').textContent = `${msgs.length} 則留言`;
     $('#cwList').innerHTML = msgs.length ? msgs.slice().sort((a, b) => b.t - a.t).map(m => `<li class="msg"><header><b>${esc(m.n)}</b><time>${fmt(m.t)}</time></header><p>${esc(m.x)}</p>${m.o === me ? `<button type="button" class="del" data-id="${esc(m.id)}">刪除我的留言</button>` : ''}</li>`).join('') : '<li class="empty">還沒有人留言，搶頭香。</li>';
   };
   const f = $('#cwForm'), nm = $('#cwName'), tx = $('#cwText');
@@ -865,6 +932,12 @@ drawCal(firstTab);
   addEventListener('storage', e => { if (e.key === KEY) { msgs = load(); draw(); } });
   draw();
 }
+
+{ const d = $('#cwd'), a = $('#toCheer');
+  const sync = () => { d.querySelector('.cwa').textContent = d.open ? '收合 －' : '展開留言 ＋'; };
+  d.addEventListener('toggle', sync); sync();
+  if (a) a.addEventListener('click', () => { d.open = true; });
+  if (location.hash === '#cheer') d.open = true; }
 
 /* ===== 一鍵加入行事曆（.ics，全天事件） ===== */
 const icsText = r => {
